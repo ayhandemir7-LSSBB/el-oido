@@ -17,3 +17,7 @@ __pycache__/
 
 # Notebook backups
 _backup_*/
+
+# Local file lists (describe your own audio files)
+data/file_check.csv
+data/rename_log.csv
