@@ -29,7 +29,22 @@ Tested on macOS with an Apple chip. Other systems should work but are not tested
 8. Start the practice app: `.venv/bin/python practice/app.py`.
 
 ## Setup
-EO-02 fills this section with the exact commands that worked.
+Commands that worked on a MacBook Air (Apple chip), run in the VS Code terminal:
+
+```bash
+brew install python@3.12 ffmpeg node@24
+echo 'export PATH="/opt/homebrew/opt/node@24/bin:$PATH"' >> ~/.zshrc
+npm install -g n8n
+NODES_EXCLUDE="[]" n8n start
+python3.12 -m venv .venv
+```
+
+- `brew install`: Python 3.12, ffmpeg and Node 24.
+- `echo ... >> ~/.zshrc`: puts Node 24 on your PATH; open a new terminal after it.
+- `npm install -g n8n`: installs n8n (npm, not Docker).
+- `NODES_EXCLUDE="[]" n8n start`: starts n8n with Execute Command on; open http://localhost:5678 and create the owner account. Keep this terminal open.
+- `python3.12 -m venv .venv`: run it in the repo root.
+- In VS Code pick `.venv` as the kernel and run `notebooks/EO-02_install.ipynb`.
 
 ## Folders
 ```

@@ -38,11 +38,16 @@ secrets/        Google key file, git-ignored, off limits
 
 ## Pipeline rules
 - Every pipeline step runs for ONE song id (`--id N`), skips songs already done (prints SKIP), and redoes with `--force`. EO-10 patterns is the one cross-song step.
-- The n8n webhook takes `{"id": N, "force": false, "from_step": null}`; `from_step` re-runs from that step on (used after the "1" changes).
+- The n8n webhook takes `{"id": N, "force": false, "from_step": null, "skip_cloud": false}`; `from_step` re-runs from that step on (used after the "1" changes); `skip_cloud` skips the cloud layers.
 - New songs come in through `src/songs.py` `add_song()`.
 - Analysis uses only layers rated `keep` in `data/layer_review.csv`.
 - Ayhan's fixes always win over guesses on re-runs (review CSVs, shift of the "1", sheet Notes column, Choreo tab).
 - One song failing never stops the others; print a clear message.
+
+## n8n rule
+- Ayhan runs n8n in his own window. Notebooks never start, call or test n8n.
+- For n8n, a notebook only writes the workflow JSON into `n8n/` for Ayhan to import, and checks the file itself (valid JSON, expected nodes, no credentials or personal paths).
+- App code may call the webhook at runtime. Notebook checks for that code use a fake request function; the real end-to-end test is a manual check by Ayhan, listed in the spec.
 
 ## Portability rules
 1. No personal settings in code. Everything personal lives in `.env` (see `.env.example`).
@@ -63,6 +68,7 @@ Every "Done when" check in the card's spec prints PASS; Ayhan's manual checks ar
 ## Never do
 - `git commit`, `push`, `reset`, `merge` (Ayhan does git)
 - open, print or edit `.env` or anything in `secrets/`
+- start, call or test n8n from a notebook
 - put audio, stems or clips in git
 - hard-delete audio, layers or results (move them to a `_removed/` folder)
 - change files outside the card's scope, or files Ayhan excluded
