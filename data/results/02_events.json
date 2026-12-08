@@ -1,0 +1,2122 @@
+{
+ "id": 2,
+ "events": [
+  {
+   "id": "e001",
+   "time": 2.252,
+   "end": null,
+   "bar": 0,
+   "count": "7&",
+   "type": "hit",
+   "strength": 0.53,
+   "lanes": [
+    "congas",
+    "piano",
+    "piano2",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, piano, piano2, timbal together (+5.5 dB)"
+  },
+  {
+   "id": "e002",
+   "time": 2.763,
+   "end": 4.574,
+   "bar": 1,
+   "count": "1",
+   "type": "break",
+   "strength": 0.83,
+   "lanes": [
+    "maracas",
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, congas out; bass, piano, piano2 play"
+  },
+  {
+   "id": "e003",
+   "time": 4.574,
+   "end": null,
+   "bar": 1,
+   "count": "7",
+   "type": "hit",
+   "strength": 0.61,
+   "lanes": [
+    "bass",
+    "maracas",
+    "piano2",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, piano2, timbal together (+5.5 dB)"
+  },
+  {
+   "id": "e004",
+   "time": 6.2,
+   "end": null,
+   "bar": 2,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.53,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, timbal together (+3.9 dB)"
+  },
+  {
+   "id": "e005",
+   "time": 6.699,
+   "end": null,
+   "bar": 2,
+   "count": "5&",
+   "type": "hit",
+   "strength": 0.45,
+   "lanes": [
+    "congas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, piano, piano2, vibes together (+4.1 dB)"
+  },
+  {
+   "id": "e006",
+   "time": 7.802,
+   "end": 8.104,
+   "bar": 3,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e007",
+   "time": 8.429,
+   "end": 8.754,
+   "bar": 3,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e008",
+   "time": 8.754,
+   "end": null,
+   "bar": 3,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.41,
+   "lanes": [
+    "congas",
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, timbal together (+3.3 dB)"
+  },
+  {
+   "id": "e009",
+   "time": 10.031,
+   "end": 11.285,
+   "bar": 3,
+   "count": "8",
+   "type": "bass_out",
+   "strength": 0.87,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 4 beats"
+  },
+  {
+   "id": "e010",
+   "time": 10.031,
+   "end": 10.333,
+   "bar": 3,
+   "count": "8",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 1",
+   "land_count": 1
+  },
+  {
+   "id": "e011",
+   "time": 11.285,
+   "end": null,
+   "bar": 4,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.41,
+   "lanes": [
+    "congas",
+    "maracas",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, piano together (+3.3 dB)"
+  },
+  {
+   "id": "e012",
+   "time": 12.237,
+   "end": 12.562,
+   "bar": 4,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e013",
+   "time": 13.514,
+   "end": 13.839,
+   "bar": 5,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e014",
+   "time": 14.002,
+   "end": null,
+   "bar": 5,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.58,
+   "lanes": [
+    "bass",
+    "congas",
+    "lead",
+    "maracas",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, lead, maracas, piano2 together (+3.2 dB)"
+  },
+  {
+   "id": "e015",
+   "time": 16.045,
+   "end": 16.37,
+   "bar": 6,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e016",
+   "time": 16.533,
+   "end": null,
+   "bar": 6,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.57,
+   "lanes": [
+    "bass",
+    "congas",
+    "lead",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, lead, piano2, vibes together (+3.0 dB)"
+  },
+  {
+   "id": "e017",
+   "time": 18.576,
+   "end": 18.878,
+   "bar": 7,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e018",
+   "time": 19.853,
+   "end": 20.155,
+   "bar": 7,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e019",
+   "time": 20.155,
+   "end": null,
+   "bar": 7,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.75,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano2",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano2, timbal together (+6.7 dB)"
+  },
+  {
+   "id": "e020",
+   "time": 21.13,
+   "end": 21.432,
+   "bar": 8,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e021",
+   "time": 21.618,
+   "end": null,
+   "bar": 8,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.66,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, vibes together (+4.9 dB)"
+  },
+  {
+   "id": "e022",
+   "time": 22.384,
+   "end": 22.709,
+   "bar": 8,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e023",
+   "time": 22.709,
+   "end": null,
+   "bar": 8,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.69,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, timbal, vibes together (+3.7 dB)"
+  },
+  {
+   "id": "e024",
+   "time": 23.638,
+   "end": 23.963,
+   "bar": 9,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e025",
+   "time": 23.975,
+   "end": null,
+   "bar": 9,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.54,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, vibes together (+4.1 dB)"
+  },
+  {
+   "id": "e026",
+   "time": 24.462,
+   "end": null,
+   "bar": 9,
+   "count": "5&",
+   "type": "hit",
+   "strength": 0.68,
+   "lanes": [
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, piano, piano2, timbal, vibes together (+5.2 dB)"
+  },
+  {
+   "id": "e027",
+   "time": 26.169,
+   "end": 26.471,
+   "bar": 10,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e028",
+   "time": 26.657,
+   "end": null,
+   "bar": 10,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.63,
+   "lanes": [
+    "bass",
+    "congas",
+    "lead",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, lead, piano2, vibes together (+4.3 dB)"
+  },
+  {
+   "id": "e029",
+   "time": 29.187,
+   "end": null,
+   "bar": 11,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.6,
+   "lanes": [
+    "bass",
+    "congas",
+    "lead",
+    "maracas",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, lead, maracas, vibes together (+3.7 dB)"
+  },
+  {
+   "id": "e030",
+   "time": 31.231,
+   "end": 31.533,
+   "bar": 12,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e031",
+   "time": 32.485,
+   "end": 32.81,
+   "bar": 12,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e032",
+   "time": 32.996,
+   "end": null,
+   "bar": 12,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.61,
+   "lanes": [
+    "bass",
+    "maracas",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, piano2, timbal, vibes together (+3.9 dB)"
+  },
+  {
+   "id": "e033",
+   "time": 35.329,
+   "end": null,
+   "bar": 13,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.81,
+   "lanes": [
+    "bass",
+    "congas",
+    "lead",
+    "maracas",
+    "piano2",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, lead, maracas, piano2, timbal together (+6.2 dB)"
+  },
+  {
+   "id": "e034",
+   "time": 36.78,
+   "end": null,
+   "bar": 14,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.43,
+   "lanes": [
+    "congas",
+    "maracas",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, piano2 together (+3.7 dB)"
+  },
+  {
+   "id": "e035",
+   "time": 39.311,
+   "end": null,
+   "bar": 15,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.52,
+   "lanes": [
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, piano, piano2, vibes together (+3.7 dB)"
+  },
+  {
+   "id": "e036",
+   "time": 40.403,
+   "end": null,
+   "bar": 15,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.58,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, vibes together (+3.3 dB)"
+  },
+  {
+   "id": "e037",
+   "time": 41.378,
+   "end": null,
+   "bar": 16,
+   "count": "3",
+   "type": "hit",
+   "strength": 0.79,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, timbal, vibes together (+5.8 dB)"
+  },
+  {
+   "id": "e038",
+   "time": 41.912,
+   "end": null,
+   "bar": 16,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.79,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, timbal, vibes together (+5.9 dB)"
+  },
+  {
+   "id": "e039",
+   "time": 42.609,
+   "end": null,
+   "bar": 16,
+   "count": "6&",
+   "type": "hit",
+   "strength": 0.79,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, timbal, vibes together (+5.7 dB)"
+  },
+  {
+   "id": "e040",
+   "time": 42.701,
+   "end": 44.397,
+   "bar": 16,
+   "count": "7",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 5 beats"
+  },
+  {
+   "id": "e041",
+   "time": 42.934,
+   "end": null,
+   "bar": 16,
+   "count": "7&",
+   "type": "hit",
+   "strength": 0.6,
+   "lanes": [
+    "congas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, piano, piano2, timbal, vibes together (+5.4 dB)"
+  },
+  {
+   "id": "e042",
+   "time": 43.398,
+   "end": 44.002,
+   "bar": 17,
+   "count": "1",
+   "type": "stop",
+   "strength": 1.0,
+   "lanes": [
+    "bass",
+    "coro",
+    "maracas",
+    "timbal",
+    "lead",
+    "vibes",
+    "piano",
+    "congas",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 1.9 beats"
+  },
+  {
+   "id": "e043",
+   "time": 44.048,
+   "end": 44.397,
+   "bar": 17,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e044",
+   "time": 44.071,
+   "end": null,
+   "bar": 17,
+   "count": "3",
+   "type": "hit",
+   "strength": 0.71,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, timbal, vibes together (+4.1 dB)"
+  },
+  {
+   "id": "e045",
+   "time": 44.768,
+   "end": null,
+   "bar": 17,
+   "count": "5",
+   "type": "hit",
+   "strength": 0.7,
+   "lanes": [
+    "bass",
+    "congas",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, piano2, timbal, vibes together (+5.7 dB)"
+  },
+  {
+   "id": "e046",
+   "time": 45.256,
+   "end": null,
+   "bar": 17,
+   "count": "6&",
+   "type": "hit",
+   "strength": 0.85,
+   "lanes": [
+    "bass",
+    "congas",
+    "coro",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, coro, piano, piano2, timbal, vibes together (+7.1 dB)"
+  },
+  {
+   "id": "e047",
+   "time": 45.906,
+   "end": null,
+   "bar": 17,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.74,
+   "lanes": [
+    "bass",
+    "congas",
+    "coro",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, coro, piano2, timbal, vibes together (+4.9 dB)"
+  },
+  {
+   "id": "e048",
+   "time": 46.254,
+   "end": 46.463,
+   "bar": 18,
+   "count": "1&",
+   "type": "stop",
+   "strength": 0.96,
+   "lanes": [
+    "bass",
+    "coro",
+    "maracas",
+    "timbal",
+    "lead",
+    "vibes",
+    "piano",
+    "congas",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 0.6 beats"
+  },
+  {
+   "id": "e049",
+   "time": 46.393,
+   "end": 47.067,
+   "bar": 18,
+   "count": "2",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal",
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal, congas out; bass, piano, piano2 play"
+  },
+  {
+   "id": "e050",
+   "time": 47.415,
+   "end": null,
+   "bar": 18,
+   "count": "5",
+   "type": "hit",
+   "strength": 0.75,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano2, timbal, vibes together (+4.9 dB)"
+  },
+  {
+   "id": "e051",
+   "time": 47.903,
+   "end": null,
+   "bar": 18,
+   "count": "6&",
+   "type": "hit",
+   "strength": 0.69,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, timbal together (+5.4 dB)"
+  },
+  {
+   "id": "e052",
+   "time": 48.553,
+   "end": null,
+   "bar": 18,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.6,
+   "lanes": [
+    "bass",
+    "congas",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, piano2, timbal, vibes together (+3.8 dB)"
+  },
+  {
+   "id": "e053",
+   "time": 48.715,
+   "end": 49.017,
+   "bar": 19,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e054",
+   "time": 49.18,
+   "end": null,
+   "bar": 19,
+   "count": "2&",
+   "type": "hit",
+   "strength": 0.54,
+   "lanes": [
+    "bass",
+    "congas",
+    "lead",
+    "piano",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, lead, piano, piano2 together (+4.1 dB)"
+  },
+  {
+   "id": "e055",
+   "time": 54.695,
+   "end": null,
+   "bar": 21,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.58,
+   "lanes": [
+    "bass",
+    "congas",
+    "coro",
+    "lead",
+    "piano",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, coro, lead, piano, piano2 together (+3.3 dB)"
+  },
+  {
+   "id": "e056",
+   "time": 58.143,
+   "end": 58.445,
+   "bar": 22,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e057",
+   "time": 59.884,
+   "end": null,
+   "bar": 23,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.58,
+   "lanes": [
+    "bass",
+    "congas",
+    "coro",
+    "lead",
+    "piano",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, coro, lead, piano, piano2 together (+3.3 dB)"
+  },
+  {
+   "id": "e058",
+   "time": 62.206,
+   "end": null,
+   "bar": 24,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.51,
+   "lanes": [
+    "bass",
+    "congas",
+    "coro",
+    "piano",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, coro, piano, piano2 together (+3.6 dB)"
+  },
+  {
+   "id": "e059",
+   "time": 73.166,
+   "end": 73.468,
+   "bar": 28,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e060",
+   "time": 73.468,
+   "end": null,
+   "bar": 28,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.41,
+   "lanes": [
+    "congas",
+    "maracas",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, piano together (+3.2 dB)"
+  },
+  {
+   "id": "e061",
+   "time": 76.15,
+   "end": null,
+   "bar": 29,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.43,
+   "lanes": [
+    "congas",
+    "maracas",
+    "piano",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, piano, piano2 together (+3.7 dB)"
+  },
+  {
+   "id": "e062",
+   "time": 77.206,
+   "end": null,
+   "bar": 30,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.69,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, timbal together (+5.4 dB)"
+  },
+  {
+   "id": "e063",
+   "time": 77.857,
+   "end": null,
+   "bar": 30,
+   "count": "6",
+   "type": "hit",
+   "strength": 0.5,
+   "lanes": [
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, piano, piano2, timbal together (+3.3 dB)"
+  },
+  {
+   "id": "e064",
+   "time": 78.785,
+   "end": 79.087,
+   "bar": 31,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e065",
+   "time": 79.25,
+   "end": null,
+   "bar": 31,
+   "count": "2&",
+   "type": "hit",
+   "strength": 0.57,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, vibes together (+3.0 dB)"
+  },
+  {
+   "id": "e066",
+   "time": 79.412,
+   "end": 79.714,
+   "bar": 31,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e067",
+   "time": 79.9,
+   "end": null,
+   "bar": 31,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.51,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano together (+3.6 dB)"
+  },
+  {
+   "id": "e068",
+   "time": 81.27,
+   "end": 81.572,
+   "bar": 32,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e069",
+   "time": 86.866,
+   "end": 87.168,
+   "bar": 34,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e070",
+   "time": 87.377,
+   "end": null,
+   "bar": 34,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.51,
+   "lanes": [
+    "congas",
+    "maracas",
+    "piano",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, piano, vibes together (+3.5 dB)"
+  },
+  {
+   "id": "e071",
+   "time": 87.98,
+   "end": null,
+   "bar": 34,
+   "count": "6&",
+   "type": "hit",
+   "strength": 0.64,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, vibes together (+4.4 dB)"
+  },
+  {
+   "id": "e072",
+   "time": 88.12,
+   "end": 88.422,
+   "bar": 34,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e073",
+   "time": 88.445,
+   "end": null,
+   "bar": 34,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.66,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano2, timbal, vibes together (+3.2 dB)"
+  },
+  {
+   "id": "e074",
+   "time": 89.861,
+   "end": null,
+   "bar": 35,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.45,
+   "lanes": [
+    "congas",
+    "maracas",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, vibes together (+4.0 dB)"
+  },
+  {
+   "id": "e075",
+   "time": 90.953,
+   "end": null,
+   "bar": 35,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.52,
+   "lanes": [
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, maracas, piano, piano2, vibes together (+3.8 dB)"
+  },
+  {
+   "id": "e076",
+   "time": 92.206,
+   "end": null,
+   "bar": 36,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.57,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, timbal, vibes together (+3.1 dB)"
+  },
+  {
+   "id": "e077",
+   "time": 94.447,
+   "end": null,
+   "bar": 37,
+   "count": "3",
+   "type": "hit",
+   "strength": 0.66,
+   "lanes": [
+    "bass",
+    "congas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, piano, piano2, timbal, vibes together (+4.8 dB)"
+  },
+  {
+   "id": "e078",
+   "time": 94.993,
+   "end": null,
+   "bar": 37,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.57,
+   "lanes": [
+    "congas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, piano, piano2, timbal, vibes together (+4.6 dB)"
+  },
+  {
+   "id": "e079",
+   "time": 95.62,
+   "end": null,
+   "bar": 37,
+   "count": "6&",
+   "type": "hit",
+   "strength": 0.52,
+   "lanes": [
+    "congas",
+    "coro",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, coro, piano2, vibes together (+3.8 dB)"
+  },
+  {
+   "id": "e080",
+   "time": 95.991,
+   "end": null,
+   "bar": 37,
+   "count": "7&",
+   "type": "hit",
+   "strength": 0.77,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, timbal, vibes together (+5.5 dB)"
+  },
+  {
+   "id": "e081",
+   "time": 96.084,
+   "end": 97.779,
+   "bar": 37,
+   "count": "8",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 5 beats"
+  },
+  {
+   "id": "e082",
+   "time": 96.409,
+   "end": 97.036,
+   "bar": 38,
+   "count": "1",
+   "type": "stop",
+   "strength": 1.0,
+   "lanes": [
+    "bass",
+    "coro",
+    "maracas",
+    "timbal",
+    "lead",
+    "vibes",
+    "piano",
+    "congas",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 1.9 beats"
+  },
+  {
+   "id": "e083",
+   "time": 97.454,
+   "end": null,
+   "bar": 38,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.71,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, vibes together (+5.9 dB)"
+  },
+  {
+   "id": "e084",
+   "time": 97.802,
+   "end": null,
+   "bar": 38,
+   "count": "5",
+   "type": "hit",
+   "strength": 0.77,
+   "lanes": [
+    "bass",
+    "congas",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, piano2, timbal, vibes together (+7.1 dB)"
+  },
+  {
+   "id": "e085",
+   "time": 98.104,
+   "end": 99.637,
+   "bar": 38,
+   "count": "6",
+   "type": "bass_out",
+   "strength": 0.91,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 5 beats"
+  },
+  {
+   "id": "e086",
+   "time": 98.267,
+   "end": null,
+   "bar": 38,
+   "count": "6&",
+   "type": "hit",
+   "strength": 0.89,
+   "lanes": [
+    "bass",
+    "congas",
+    "maracas",
+    "piano",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, maracas, piano, piano2, timbal, vibes together (+7.9 dB)"
+  },
+  {
+   "id": "e087",
+   "time": 98.731,
+   "end": null,
+   "bar": 38,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.64,
+   "lanes": [
+    "congas",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, piano2, timbal, vibes together (+6.1 dB)"
+  },
+  {
+   "id": "e088",
+   "time": 99.242,
+   "end": 99.521,
+   "bar": 39,
+   "count": "1&",
+   "type": "stop",
+   "strength": 1.0,
+   "lanes": [
+    "bass",
+    "coro",
+    "maracas",
+    "timbal",
+    "lead",
+    "vibes",
+    "piano",
+    "congas",
+    "piano2"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 0.9 beats"
+  },
+  {
+   "id": "e089",
+   "time": 99.335,
+   "end": 100.287,
+   "bar": 39,
+   "count": "2",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal",
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal, congas out; piano, piano2 play"
+  },
+  {
+   "id": "e090",
+   "time": 99.962,
+   "end": 105.999,
+   "bar": 39,
+   "count": "4",
+   "type": "bass_out",
+   "strength": 0.98,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 19 beats"
+  },
+  {
+   "id": "e091",
+   "time": 101.912,
+   "end": 102.237,
+   "bar": 40,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e092",
+   "time": 103.166,
+   "end": 103.491,
+   "bar": 40,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e093",
+   "time": 105.674,
+   "end": 105.999,
+   "bar": 41,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e094",
+   "time": 105.999,
+   "end": null,
+   "bar": 41,
+   "count": "7",
+   "type": "hit",
+   "strength": 0.65,
+   "lanes": [
+    "bass",
+    "congas",
+    "coro",
+    "maracas",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, coro, maracas, piano2, timbal, vibes together (+3.1 dB)"
+  },
+  {
+   "id": "e095",
+   "time": 106.44,
+   "end": null,
+   "bar": 41,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.58,
+   "lanes": [
+    "congas",
+    "lead",
+    "piano",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, lead, piano, timbal, vibes together (+3.3 dB)"
+  },
+  {
+   "id": "e096",
+   "time": 106.696,
+   "end": 107.044,
+   "bar": 42,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e097",
+   "time": 107.996,
+   "end": 108.298,
+   "bar": 42,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e098",
+   "time": 108.623,
+   "end": 108.925,
+   "bar": 42,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e099",
+   "time": 109.111,
+   "end": null,
+   "bar": 42,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.58,
+   "lanes": [
+    "bass",
+    "congas",
+    "lead",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, lead, piano2, vibes together (+3.2 dB)"
+  },
+  {
+   "id": "e100",
+   "time": 110.364,
+   "end": null,
+   "bar": 43,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.5,
+   "lanes": [
+    "bass",
+    "congas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, piano, piano2, vibes together (+3.3 dB)"
+  },
+  {
+   "id": "e101",
+   "time": 110.504,
+   "end": 110.806,
+   "bar": 43,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e102",
+   "time": 112.849,
+   "end": null,
+   "bar": 44,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.51,
+   "lanes": [
+    "bass",
+    "congas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, piano, piano2, vibes together (+3.5 dB)"
+  },
+  {
+   "id": "e103",
+   "time": 113.638,
+   "end": 113.94,
+   "bar": 44,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e104",
+   "time": 114.242,
+   "end": 114.544,
+   "bar": 45,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e105",
+   "time": 115.171,
+   "end": null,
+   "bar": 45,
+   "count": "4",
+   "type": "hit",
+   "strength": 0.49,
+   "lanes": [
+    "bass",
+    "congas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, piano, piano2, vibes together (+3.1 dB)"
+  },
+  {
+   "id": "e106",
+   "time": 115.496,
+   "end": 115.798,
+   "bar": 45,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e107",
+   "time": 117.818,
+   "end": null,
+   "bar": 46,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.51,
+   "lanes": [
+    "bass",
+    "congas",
+    "piano",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, piano, piano2, vibes together (+3.4 dB)"
+  },
+  {
+   "id": "e108",
+   "time": 119.211,
+   "end": 119.513,
+   "bar": 47,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e109",
+   "time": 119.815,
+   "end": 120.117,
+   "bar": 47,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "congas"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "congas roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e110",
+   "time": 120.117,
+   "end": 121.371,
+   "bar": 47,
+   "count": "4",
+   "type": "bass_out",
+   "strength": 0.81,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 4 beats"
+  },
+  {
+   "id": "e111",
+   "time": 120.906,
+   "end": null,
+   "bar": 47,
+   "count": "6&",
+   "type": "hit",
+   "strength": 0.57,
+   "lanes": [
+    "bass",
+    "congas",
+    "coro",
+    "piano2",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, congas, coro, piano2, vibes together (+3.1 dB)"
+  },
+  {
+   "id": "e112",
+   "time": 123.809,
+   "end": null,
+   "bar": 48,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.42,
+   "lanes": [
+    "congas",
+    "piano2",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, piano2, timbal together (+3.4 dB)"
+  },
+  {
+   "id": "e113",
+   "time": 124.134,
+   "end": 124.436,
+   "bar": 49,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e114",
+   "time": 126.421,
+   "end": null,
+   "bar": 49,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.49,
+   "lanes": [
+    "congas",
+    "piano2",
+    "timbal",
+    "vibes"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, piano2, timbal, vibes together (+3.1 dB)"
+  },
+  {
+   "id": "e115",
+   "time": 127.176,
+   "end": 127.478,
+   "bar": 50,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.38,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e116",
+   "time": 128.685,
+   "end": null,
+   "bar": 50,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.82,
+   "lanes": [
+    "congas",
+    "coro",
+    "lead",
+    "maracas",
+    "piano2",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "congas, coro, lead, maracas, piano2, timbal together (+6.4 dB)"
+  }
+ ],
+ "rejected": [],
+ "thresholds": {
+  "STOP_DB": -25,
+  "STOP_MIN_BEATS": 0.5,
+  "BREAK_DROP_DB": -15,
+  "BREAK_MIN_BEATS": 2,
+  "MELODIC_ON_DB": -30,
+  "BASS_SILENT_DB": -30,
+  "BASS_OUT_MIN_BEATS": 4,
+  "ONSET_DELTA": 0.1,
+  "HIT_WINDOW_MS": 60,
+  "HIT_MIN_LANES": 3,
+  "HIT_JUMP_DB": 3,
+  "HIT_BRASS_JUMP_DB": 1.5,
+  "HIT_LOCAL_BEATS": 8,
+  "HIT_MIN_GAP_BEATS": 1,
+  "BIG_HIT_LANES": 6,
+  "HIT_FULL_DB": 10,
+  "LEVEL_FULL_DB": 30,
+  "ROLL_HITS_PER_BEAT": 3,
+  "ROLL_MIN_BEATS": 1
+ },
+ "counts_per_type": {
+  "stop": 4,
+  "break": 3,
+  "bass_out": 6,
+  "hit": 66,
+  "roll": 37
+ },
+ "labels": "times measured from audio; strength and types are guesses until reviewed"
+}
