@@ -1,0 +1,11 @@
+# El Oído: Python packages (installed and checked in EO-02; versions get pinned once EO-02 passes)
+demucs
+audio-separator
+librosa
+soundfile
+pandas
+requests
+python-dotenv
+gspread
+gradio
+ipykernel

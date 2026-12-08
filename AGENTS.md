@@ -1,0 +1,70 @@
+# AGENTS.md: El Oído
+
+## What this is
+Personal app to learn the 54 songs of the Salsanama musicality competition by ear: layers per song, beats and the "1" (On2 counts), breaks and hits, sections, a song map, patterns across songs, and a practice app used on the phone at home. Owner: Ayhan. Cards live in `board.md`, one spec per card in `specs/`.
+
+## Stack
+Python 3.12 (`.venv`) in VS Code notebooks · Demucs (`htdemucs_6s`) · audio-separator (karaoke, DrumSep) · MVSep API (cloud layers, optional) · librosa · pandas · gspread (Google Sheet, optional) · Gradio (practice app) · n8n self-hosted with npm (Execute Command on)
+
+## Run commands
+- Python: `.venv/bin/python`
+- One step for one song: `.venv/bin/python src/<step>.py --id 2 [--force]`
+- n8n: `NODES_EXCLUDE="[]" n8n start`, then http://localhost:5678
+- Practice app: `.venv/bin/python practice/app.py`
+
+## Repo map
+```
+specs/          one spec per card (read yours first)
+notebooks/      one task notebook per card
+src/            pipeline scripts (one step per file)
+n8n/            workflow exports (no credentials)
+data/           songs.csv, review CSVs, logs
+data/results/   per-song JSON and MD files, patterns
+practice/       Gradio practice app
+brand/          logo.png, favicon.png (placeholder logo; keep these paths)
+audio/          bought songs, git-ignored
+stems/          layer files, git-ignored
+secrets/        Google key file, git-ignored, off limits
+.claude/        subagents, guard hook, settings
+```
+
+## How we work
+1. Ayhan names the card. Read this file and `specs/<card>.md` first. Read only the files the spec names.
+2. Set the card to In progress in `board.md` and add a line to the comm log.
+3. Deliver ONE task notebook: `notebooks/<card>_<short_name>.ipynb`. Cells, in order: check folder · back up files you will change · create (write repo files with `%%writefile`) · verify (every "Done when" item prints PASS or FAIL) · prove existing behaviour is unchanged when touching working code · undo · print the git commands (never run them).
+4. Ayhan runs the notebook. Do not run its write cells unless he asks.
+5. Ask the `reviewer` subagent to check the notebook against the spec, then set the card to Review with a 3-line report in the comm log: what changed, risks, open questions.
+6. Only Ayhan sets Approved and Done.
+
+## Pipeline rules
+- Every pipeline step runs for ONE song id (`--id N`), skips songs already done (prints SKIP), and redoes with `--force`. EO-10 patterns is the one cross-song step.
+- The n8n webhook takes `{"id": N, "force": false, "from_step": null}`; `from_step` re-runs from that step on (used after the "1" changes).
+- New songs come in through `src/songs.py` `add_song()`.
+- Analysis uses only layers rated `keep` in `data/layer_review.csv`.
+- Ayhan's fixes always win over guesses on re-runs (review CSVs, shift of the "1", sheet Notes column, Choreo tab).
+- One song failing never stops the others; print a clear message.
+
+## Portability rules
+1. No personal settings in code. Everything personal lives in `.env` (see `.env.example`).
+2. Play links are built from `APP_BASE_URL`.
+3. Every user brings their own music and accounts. Audio, layers and clips never go in git.
+4. Optional parts switch off cleanly: no `MVSEP_API_KEY` means cloud layers SKIP; no `GOOGLE_SHEET_ID` means maps stay files only.
+5. Detect the device (mps, cuda, cpu). Never hard-code one.
+6. Paths are relative to the repo root. n8n exports hold no credentials; `REPO_PATH` is set once at the top.
+
+## Code style
+- Beginner-friendly, few lines, `#` comments. Smallest change that meets the spec. No extra features, files or options.
+- Settings from `.env` with python-dotenv.
+- Label numbers as measured, estimate or guess. Never invent results.
+
+## Definition of done
+Every "Done when" check in the card's spec prints PASS; Ayhan's manual checks are recorded; the reviewer has checked the notebook against the spec; no secret appears in any output.
+
+## Never do
+- `git commit`, `push`, `reset`, `merge` (Ayhan does git)
+- open, print or edit `.env` or anything in `secrets/`
+- put audio, stems or clips in git
+- hard-delete audio, layers or results (move them to a `_removed/` folder)
+- change files outside the card's scope, or files Ayhan excluded
+- invent numbers, results or song facts
+- use em dashes in docs

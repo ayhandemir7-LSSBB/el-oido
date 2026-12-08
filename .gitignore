@@ -1,0 +1,19 @@
+# Music and layers stay on the laptop (folders kept with .gitkeep)
+audio/*
+!audio/.gitkeep
+stems/*
+!stems/.gitkeep
+
+# Secrets
+.env
+secrets/*
+!secrets/.gitkeep
+
+# Python and tools
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Notebook backups
+_backup_*/
