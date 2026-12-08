@@ -5,7 +5,7 @@ Agents move a card up to Review. Only Ayhan sets Approved and Done.
 
 | Card | Title | Day | Status | Notebook |
 |---|---|---|---|---|
-| EO-01 | Bootstrap repo | Tue 8 Dec | In progress | notebooks/EO-01_bootstrap.ipynb |
+| EO-01 | Bootstrap repo | Tue 8 Dec | Approved | notebooks/EO-01_bootstrap.ipynb |
 | EO-02 | Install tools | Tue 8 Dec | Review | notebooks/EO-02_install.ipynb |
 | EO-03 | Song list + file check | Tue 8 Dec | To do | notebooks/EO-03_songs.ipynb |
 | EO-04 | Local layers | Wed 9 Dec | To do | notebooks/EO-04_local_layers.ipynb |
@@ -28,3 +28,4 @@ Newest at the bottom. Format: `YYYY-MM-DD · card · who · message`
 - 2026-12-08 · EO-01 · Claude (chat) · Specs agreed in chat; bootstrap notebook written in chat. Ayhan runs it.
 - 2026-12-08 · EO-02 · Claude Code · Review: notebooks/EO-02_install.ipynb written (builder) and checked (reviewer), small fixes applied. Risk: plain audio-separator may lack onnxruntime, so its import check can FAIL. Open: change it to audio-separator[cpu]? .venv not seen in repo root.
 - 2026-12-08 · CHG-01 · Claude Code · Review: notebooks/CHG-01_n8n_rule.ipynb written (builder) and checked (reviewer). New n8n rule in AGENTS.md; EO-02, EO-05, EO-09, EO-11, EO-12 specs and EO-02 notebook updated.
+- 2026-12-08 · EO-01 · Claude Code · Ayhan reviewed EO-01 and set it to Approved (recorded on his word).
