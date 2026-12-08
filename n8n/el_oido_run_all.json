@@ -3,13 +3,13 @@
   "nodes": [
     {
       "parameters": {},
-      "id": "ee32ec98-34f5-56ec-b593-5e683f62d655",
+      "id": "5e997a53-affe-41ef-843a-00f5d981afd7",
       "name": "Start",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
         0,
-        0
+        144
       ]
     },
     {
@@ -19,77 +19,76 @@
             {
               "id": "27f86ed0-90af-51be-8463-1dce7e9a6a6a",
               "name": "REPO_PATH",
-              "value": "SET_ME: full path to your el-oido folder",
+              "value": "/Users/macbook-air/Desktop/EL-oido/el-oido",
               "type": "string"
             }
           ]
         },
         "options": {}
       },
-      "id": "44f2fd97-2199-56ad-b766-63ced0b27c63",
+      "id": "6a514c92-6330-439e-adca-491e44e172ab",
       "name": "Settings",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        220,
-        0
+        224,
+        144
       ]
     },
     {
       "parameters": {
         "command": "=cd \"{{ $json.REPO_PATH }}\" && .venv/bin/python src/run_step.py --songs"
       },
-      "id": "9a4058e8-2f82-5a78-a68d-1d71c844b9ea",
+      "id": "caa9e12a-92ef-4228-ad82-70a432594a56",
       "name": "List songs",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        440,
-        0
+        448,
+        144
       ]
     },
     {
       "parameters": {
         "jsCode": "// run_step.py --songs prints a JSON list of song ids (pilots first): one item per id\nconst ids = JSON.parse($input.first().json.stdout.trim().split('\\n').pop());\nreturn ids.map(id => ({ json: { id } }));"
       },
-      "id": "88c12ef3-cd55-57e0-a007-e73f584f7dd6",
+      "id": "4dcf601d-72b9-471d-a20c-ed8ba5c4b842",
       "name": "One item per id",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        660,
-        0
+        656,
+        144
       ]
     },
     {
       "parameters": {
-        "batchSize": 1,
         "options": {}
       },
-      "id": "4f1968ce-b698-54b2-a143-904bdcda0f91",
+      "id": "8c838ccf-e388-4655-ad4b-e0e1a2ae7df5",
       "name": "Loop Over Items",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
         880,
-        0
+        144
       ]
     },
     {
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "",
+          "value": "HqmLFWTPrbJ8OzzN",
           "mode": "list",
+          "cachedResultUrl": "/workflow/HqmLFWTPrbJ8OzzN",
           "cachedResultName": "El Oído: Run song"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "id": "={{ $json.id }}",
-            "force": "={{ false }}",
-            "from_step": "={{ null }}",
-            "skip_cloud": "={{ false }}"
+            "force": false,
+            "skip_cloud": false,
+            "id": "={{ $json.id }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -100,8 +99,7 @@
               "defaultMatch": false,
               "display": true,
               "canBeUsedToMatch": true,
-              "type": "number",
-              "removed": false
+              "type": "number"
             },
             {
               "id": "force",
@@ -110,8 +108,7 @@
               "defaultMatch": false,
               "display": true,
               "canBeUsedToMatch": true,
-              "type": "boolean",
-              "removed": false
+              "type": "boolean"
             },
             {
               "id": "from_step",
@@ -119,9 +116,7 @@
               "required": false,
               "defaultMatch": false,
               "display": true,
-              "canBeUsedToMatch": true,
-              "type": "any",
-              "removed": false
+              "canBeUsedToMatch": true
             },
             {
               "id": "skip_cloud",
@@ -130,24 +125,23 @@
               "defaultMatch": false,
               "display": true,
               "canBeUsedToMatch": true,
-              "type": "boolean",
-              "removed": false
+              "type": "boolean"
             }
           ],
           "attemptToConvertTypes": false,
-          "convertFieldsToString": false
+          "convertFieldsToString": true
         },
         "options": {
           "waitForSubWorkflow": true
         }
       },
-      "id": "c8157c67-47af-5821-b844-6f8c19fd22a5",
+      "id": "ad689577-e716-4214-91d7-108328e961ae",
       "name": "Run song",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1100,
-        100
+        1104,
+        256
       ],
       "onError": "continueRegularOutput"
     },
@@ -155,16 +149,17 @@
       "parameters": {
         "jsCode": "// done / failed / skipped counts and the failed ids (invalid or missing answers count as failed)\n// One answer per loop item, in the same order as the ids, so a failed id comes from the loop item\nconst ids = $('One item per id').all().map(item => item.json.id);\nconst runs = $input.all().map((item, i) => ({ ...item.json, id: ids[i] }));\nconst done = runs.filter(r => r.status === 'done').length;\nconst skipped = runs.filter(r => r.status === 'skipped').length;\nconst failedIds = runs.filter(r => r.status !== 'done' && r.status !== 'skipped').map(r => r.id);\nreturn [{ json: { songs: runs.length, done, failed: failedIds.length, skipped, failed_ids: failedIds } }];"
       },
-      "id": "aa29b703-c269-5c05-b973-65876a64bb8d",
+      "id": "4e5b0205-e420-419b-9917-2ef2adf13e6d",
       "name": "Counts",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1100,
-        -150
+        1104,
+        0
       ]
     }
   ],
+  "pinData": {},
   "connections": {
     "Start": {
       "main": [
@@ -240,9 +235,16 @@
       ]
     }
   },
-  "pinData": {},
+  "active": false,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate"
   },
-  "active": false
+  "versionId": "00c3bf71-5034-4eb9-b0cb-6d05d4f57973",
+  "meta": {
+    "instanceId": "de24b52fccda13bd0d0dba4a9223016aa51a0253311a81c52a466dcdf8010a5a"
+  },
+  "nodeGroups": [],
+  "id": "vHYEsmdymmklwpmG",
+  "tags": []
 }

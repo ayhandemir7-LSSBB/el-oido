@@ -7,18 +7,23 @@
         "path": "el-oido/run",
         "authentication": "headerAuth",
         "responseMode": "lastNode",
-        "responseData": "firstEntryJson",
         "options": {}
       },
-      "id": "730411f6-2735-5225-a045-34b28a175eed",
+      "id": "42bca08c-d4f7-4d4e-b802-3c65385d3a68",
       "name": "Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [
-        0,
-        0
+        10896,
+        4672
       ],
-      "webhookId": "2a7bd236-0537-5bb4-8129-d91eb4a36b52"
+      "webhookId": "ecaf3d74-6609-4ac8-a326-1367dac751ee",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "vyFE2WPdWCyfpRcM",
+          "name": "X-El-Oido-Secret"
+        }
+      }
     },
     {
       "parameters": {
@@ -43,13 +48,65 @@
           ]
         }
       },
-      "id": "48e50f22-10c0-5143-9a75-8086b2bdc9a7",
+      "id": "2c71316c-88be-4c8b-ae35-93cdbcd9e8c2",
       "name": "When Executed by Another Workflow",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
       "position": [
-        0,
-        220
+        10960,
+        5120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "01f91015-5604-4354-a254-2d103d1e8f2e",
+      "name": "Test run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        10720,
+        5344
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e01",
+              "name": "id",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e02",
+              "name": "force",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e03",
+              "name": "from_step",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e04",
+              "name": "skip_cloud",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3d0b226f-4458-4796-bc1a-1fb2c4e098dc",
+      "name": "Test input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        10960,
+        5344
       ]
     },
     {
@@ -59,7 +116,7 @@
             {
               "id": "27f86ed0-90af-51be-8463-1dce7e9a6a6a",
               "name": "REPO_PATH",
-              "value": "SET_ME: full path to your el-oido folder",
+              "value": "/Users/macbook-air/Desktop/EL-oido/el-oido",
               "type": "string"
             },
             {
@@ -77,7 +134,7 @@
             {
               "id": "71c9c3a1-a5aa-530d-ab1f-70e242bbe754",
               "name": "from_step",
-              "value": "={{ ($json.body ?? $json).from_step }}",
+              "value": "={{ ($json.body ?? $json).from_step ?? '' }}",
               "type": "string"
             },
             {
@@ -92,26 +149,26 @@
           "ignoreConversionErrors": true
         }
       },
-      "id": "44f2fd97-2199-56ad-b766-63ced0b27c63",
+      "id": "0c376d4f-c610-4c6b-8246-f08e1d94bb45",
       "name": "Settings",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        240,
-        100
+        11200,
+        4992
       ]
     },
     {
       "parameters": {
         "jsCode": "// Check the inputs before anything reaches the shell\nconst STEPS = ['local', 'cloud', 'layers', 'beats', 'events', 'sections', 'map'];\nconst s = $input.first().json;\nconst id = s.id;\nconst fromStep = s.from_step === '' || s.from_step === undefined ? null : s.from_step;\nconst force = s.force ?? false;            // missing = false\nconst skipCloud = s.skip_cloud ?? false;   // missing = false\nlet error = null;\nif (!String(s.REPO_PATH).startsWith('/')) error = 'REPO_PATH in the Settings node must be the full path of your el-oido folder';\nelse if (!Number.isInteger(id) || id < 1) error = 'id must be a whole number';\nelse if (fromStep !== null && !STEPS.includes(fromStep)) error = 'from_step must be null or one of ' + STEPS.join(', ');\nelse if (typeof force !== 'boolean' || typeof skipCloud !== 'boolean') error = 'force and skip_cloud must be true or false';\n// The argument string for run_step.py, built only from checked values\nlet args = '';\nif (!error) {\n  args = '--id ' + id + (force ? ' --force' : '') + (fromStep ? ' --from-step ' + fromStep : '') + (skipCloud ? ' --skip-cloud' : '');\n}\nreturn [{ json: { ok: !error, error, id, args } }];"
       },
-      "id": "a1b36351-7974-5081-9b05-00418a96b454",
+      "id": "1690d131-de79-4c72-b2dd-83b2eb5f1c00",
       "name": "Check input",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        460,
-        100
+        11424,
+        4992
       ]
     },
     {
@@ -139,26 +196,26 @@
         },
         "options": {}
       },
-      "id": "eaee2e5a-c469-5682-9fc0-73010d9e3f3c",
+      "id": "b8b1601b-b923-4cec-b4cf-fd743a68d279",
       "name": "Input ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        680,
-        100
+        11648,
+        4992
       ]
     },
     {
       "parameters": {
         "command": "=cd \"{{ $('Settings').first().json.REPO_PATH }}\" && .venv/bin/python src/run_step.py local {{ $('Check input').first().json.args }}"
       },
-      "id": "81e15a55-89a9-5e3c-aa59-ff83a4cae575",
+      "id": "de284ec9-d6a6-49a0-8ba1-3c88f27295ae",
       "name": "Run local",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        900,
-        100
+        11856,
+        4992
       ],
       "onError": "continueRegularOutput"
     },
@@ -195,26 +252,26 @@
         },
         "options": {}
       },
-      "id": "7233ddf2-28e6-586e-bcc0-bc471fff7c70",
+      "id": "11f25d7a-076f-4e1a-a457-c198d3608904",
       "name": "local ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1120,
-        100
+        12080,
+        4992
       ]
     },
     {
       "parameters": {
         "command": "=cd \"{{ $('Settings').first().json.REPO_PATH }}\" && .venv/bin/python src/run_step.py cloud {{ $('Check input').first().json.args }}"
       },
-      "id": "cfc6caf7-0af3-5468-95f5-bcda7e3d4295",
+      "id": "528eb195-f34e-438a-bbe9-fa7c13f98302",
       "name": "Run cloud",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1340,
-        100
+        12304,
+        4992
       ],
       "onError": "continueRegularOutput"
     },
@@ -251,26 +308,26 @@
         },
         "options": {}
       },
-      "id": "f62a0c7c-96d9-5d55-865a-308d4d6c48d3",
+      "id": "4cac83eb-9ac5-4c46-9f6d-7b2165aa441e",
       "name": "cloud ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1560,
-        100
+        12528,
+        4992
       ]
     },
     {
       "parameters": {
         "command": "=cd \"{{ $('Settings').first().json.REPO_PATH }}\" && .venv/bin/python src/run_step.py layers {{ $('Check input').first().json.args }}"
       },
-      "id": "16d594b4-1f21-5d1a-989f-f2d9262e07bc",
+      "id": "482c3815-6cfc-4fe3-9229-0f1f68338297",
       "name": "Run layers",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        1780,
-        100
+        12736,
+        4992
       ],
       "onError": "continueRegularOutput"
     },
@@ -307,26 +364,26 @@
         },
         "options": {}
       },
-      "id": "10cf43af-fb98-54ca-bc29-10f63c5cd9d9",
+      "id": "289e9020-9ea3-491a-8947-90d95515343a",
       "name": "layers ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2000,
-        100
+        12960,
+        4992
       ]
     },
     {
       "parameters": {
         "command": "=cd \"{{ $('Settings').first().json.REPO_PATH }}\" && .venv/bin/python src/run_step.py beats {{ $('Check input').first().json.args }}"
       },
-      "id": "8ee4da13-05ff-591a-8ae1-a39f1bf28765",
+      "id": "54f3e986-7d9c-47c7-bda2-092904f0c939",
       "name": "Run beats",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2220,
-        100
+        13184,
+        4992
       ],
       "onError": "continueRegularOutput"
     },
@@ -363,26 +420,26 @@
         },
         "options": {}
       },
-      "id": "e506ef39-1934-5e25-813f-a00b5d6be2d4",
+      "id": "1ff86fef-4565-4e18-9337-07f23719e0a5",
       "name": "beats ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2440,
-        100
+        13408,
+        4992
       ]
     },
     {
       "parameters": {
         "command": "=cd \"{{ $('Settings').first().json.REPO_PATH }}\" && .venv/bin/python src/run_step.py events {{ $('Check input').first().json.args }}"
       },
-      "id": "b034998d-890a-5134-ab26-d0528dab0e6d",
+      "id": "9ec93534-ba86-4a8d-a630-8ff453929921",
       "name": "Run events",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        2660,
-        100
+        13616,
+        4992
       ],
       "onError": "continueRegularOutput"
     },
@@ -419,26 +476,26 @@
         },
         "options": {}
       },
-      "id": "5e945ef1-9c1b-5351-bc87-8d6e3008db78",
+      "id": "6c31c079-93a8-4a99-bcee-750c457f9557",
       "name": "events ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2880,
-        100
+        13840,
+        4992
       ]
     },
     {
       "parameters": {
         "command": "=cd \"{{ $('Settings').first().json.REPO_PATH }}\" && .venv/bin/python src/run_step.py sections {{ $('Check input').first().json.args }}"
       },
-      "id": "c3ccb345-6779-5950-b936-2dcb9eadb950",
+      "id": "a8dd7824-50cf-4c07-976a-eaddfcfbbb51",
       "name": "Run sections",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3100,
-        100
+        14064,
+        4992
       ],
       "onError": "continueRegularOutput"
     },
@@ -475,26 +532,26 @@
         },
         "options": {}
       },
-      "id": "5e3bce3c-fb3a-50e3-a67a-a4c30a8336c4",
+      "id": "49a05caf-2464-4358-8100-ea19ad0f5a3d",
       "name": "sections ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3320,
-        100
+        14288,
+        4992
       ]
     },
     {
       "parameters": {
         "command": "=cd \"{{ $('Settings').first().json.REPO_PATH }}\" && .venv/bin/python src/run_step.py map {{ $('Check input').first().json.args }}"
       },
-      "id": "5d26c14a-cf6a-534b-b2e3-7be17bbbfbf0",
+      "id": "4ec354e9-ca70-4f1c-942d-31807a8cbfe6",
       "name": "Run map",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        3540,
-        100
+        14496,
+        4992
       ],
       "onError": "continueRegularOutput"
     },
@@ -531,29 +588,30 @@
         },
         "options": {}
       },
-      "id": "bfb48085-51e4-5ad1-aca7-4aa57e7e4e7f",
+      "id": "b4e9f591-bc6e-4ff9-87a1-299a14dbe973",
       "name": "map ok?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3760,
-        100
+        14720,
+        4992
       ]
     },
     {
       "parameters": {
         "jsCode": "// The answer: overall status, status per step that ran, the failed step and its last lines\nconst STEPS = ['local', 'cloud', 'layers', 'beats', 'events', 'sections', 'map'];\nconst input = $('Check input').first().json;\nif (!input.ok) {\n  return [{ json: { id: input.id ?? null, status: 'invalid', error: input.error, steps: {}, failed_step: null, last_lines: [] } }];\n}\nfunction output(node) {\n  // The output of a step node, or null when the node did not run\n  try { return $(node).first().json; } catch (e) { return null; }\n}\nconst steps = {};\nlet failedStep = null;\nlet lastLines = [];\nfor (const step of STEPS) {\n  const out = output('Run ' + step);\n  if (!out) break;\n  const text = String(out.stdout || out.error || '');\n  const found = text.match(/STATUS (done|skip|failed)\\s*$/);\n  steps[step] = found ? found[1] : 'failed';\n  if (steps[step] === 'failed') {\n    failedStep = step;\n    lastLines = text.split('\\n').slice(-10);\n    break;\n  }\n}\nconst all = Object.values(steps);\nconst status = failedStep ? 'failed' : all.length && all.every(s => s === 'skip') ? 'skipped' : 'done';\nreturn [{ json: { id: input.id, status, steps, failed_step: failedStep, last_lines: lastLines } }];"
       },
-      "id": "f7c25d9d-44d9-575a-965b-ee56dc03aab7",
+      "id": "8827b5d4-a46e-4137-a1b2-b39be7e32020",
       "name": "Reply",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3980,
-        300
+        14944,
+        5200
       ]
     }
   ],
+  "pinData": {},
   "connections": {
     "Webhook": {
       "main": [
@@ -819,12 +877,41 @@
           }
         ]
       ]
+    },
+    "Test run": {
+      "main": [
+        [
+          {
+            "node": "Test input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test input": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "pinData": {},
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "callerPolicy": "workflowsFromSameOwner"
+    "binaryMode": "separate"
   },
-  "active": false
+  "versionId": "a57a038d-411d-431f-903f-f12fd95ee945",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de24b52fccda13bd0d0dba4a9223016aa51a0253311a81c52a466dcdf8010a5a"
+  },
+  "nodeGroups": [],
+  "id": "HqmLFWTPrbJ8OzzN",
+  "tags": []
 }
