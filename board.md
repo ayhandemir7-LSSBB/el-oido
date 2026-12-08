@@ -19,6 +19,7 @@ Agents move a card up to Review. Only Ayhan sets Approved and Done.
 | EO-11 | Practice mode | Fri 11 Dec | To do | notebooks/EO-11_practice.ipynb |
 | EO-12 | Add a song from the app | Sat 12 Dec or later | To do | notebooks/EO-12_add_song.ipynb |
 | CHG-01 | n8n out of notebooks | Tue 8 Dec | Approved | notebooks/CHG-01_n8n_rule.ipynb |
+| CHG-02 | Layer choice for new songs (spec edits) | Tue 8 Dec | Review | notebooks/CHG-02_layer_rule.ipynb |
 
 Pilot songs: #2 Yo Vine Pa' Ver, #18 Mi Música, #49 Timbalero.
 
@@ -44,3 +45,8 @@ Newest at the bottom. Format: `YYYY-MM-DD · card · who · message`
 - 2026-12-08 · EO-04b · Claude Code · Open: a re-run now calls the key check even when all 7 layers exist (card says key check first); 3 pilots x 7 jobs = 21 separations, within the free 50 a day (spec note, not in the API docs).
 - 2026-12-08 · EO-04b · Claude Code · Ayhan ran notebooks/EO-04b_cloud_layers.ipynb: all checks PASS, pilots #2, #18, #49 have 7 of 7 cloud layers; committed; EO-04b set to Approved (recorded on his word). Measured on the run: MVSep file entry keys are bytes, download, image, peaks, size, type, url; an invalid token gives HTTP 400 (not 401); credits left stayed 0 on the free account during all 21 jobs, so the credit numbers are an estimate of paid cost only; #49 piano (8.3 min song) took the longest, within the 30 min limit.
 - 2026-12-08 · EO-04b · Claude Code · Push refused: commit 7ecfb93 held the notebook with the 14 audio players saved (170 MB, GitHub limit 100 MB). Outputs cleared (41 KB). Cause: the git cell's audio check also matched its own code, so it always FAILed and was easy to ignore; it now looks only in saved outputs (PASS on the cleared file, FAIL on the 170 MB one). Ayhan: notebooks stay in git. The same check in EO-04's notebook may have the same flaw (not changed).
+- 2026-12-08 · CHG-02 · Claude Code · In progress: builder writes notebooks/CHG-02_layer_rule.ipynb (spec edits EO-05 to EO-08, EO-11, EO-12, one AGENTS.md line); no MVSep or n8n calls.
+- 2026-12-08 · CHG-02 · reviewer · OK
+- 2026-12-08 · CHG-02 · Claude Code · Review: notebooks/CHG-02_layer_rule.ipynb written (builder), checked (reviewer: OK, no must-fix). Run on a copy: 5 of 5 PASS, re-run SKIPs and passes. When Ayhan runs it: EO-05 gets "Layer choice (src/layers.py)" and Done when 8 to 12 (card a to e); EO-06, EO-07, EO-08, EO-11, EO-12 edited as the card says; one AGENTS.md line swapped. Not run in the repo yet.
+- 2026-12-08 · CHG-02 · Claude Code · Risks: edits are exact text swaps, so any change to these specs before the run makes cell 3 print FAIL (run undo); check 5 passes on the In progress line alone; check 1 searches key phrases only, not every EO-05 line.
+- 2026-12-08 · CHG-02 · Claude Code · Open: builder fits (reviewer OK): layers file added to EO-08 Input, layer_flags.csv to EO-11 Input, EO-11 "plain Gradio" sentence replaced by "restyling (the look comes from practice/ui)". Old rule text left: EO-05 Input still says "kept layers"; specs/EO-04.md still says "Analysis uses only `keep` layers" (off limits here). EO-11 names brand/favicon.png twice.
