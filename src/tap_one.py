@@ -30,9 +30,12 @@ FIXES_HEADER = ["song_id", "kind", "value", "at"]
 
 
 def real_post(url, payload):
-    # The real webhook call (the notebook passes a fake one instead)
+    # The real webhook call (the notebook passes a fake one instead). Run song answers when it has finished,
+    # so the timeout is long. The header secret is sent when N8N_WEBHOOK_SECRET is set in .env.
     import requests
-    return requests.post(url, json=payload, timeout=10)
+    secret = os.getenv("N8N_WEBHOOK_SECRET", "").strip()
+    headers = {"X-El-Oido-Secret": secret} if secret else {}
+    return requests.post(url, json=payload, headers=headers, timeout=600)
 
 
 def rerun_beats(song_id):
@@ -98,7 +101,11 @@ def save_taps(song_id, taps, post, fixes_csv=bt.FIXES_CSV, rerun=rerun_beats, ur
     try:
         r = post(url, {"id": song_id, "from_step": "events"})
         status = getattr(r, "status_code", 200)
-        lines.append("n8n is rebuilding events, sections and the map." if status < 400 else
+        try:
+            reply = r.json().get("status", "unknown")   # Run song's reply: done, skipped, failed or invalid
+        except Exception:
+            reply = "unknown"
+        lines.append(f"n8n rebuilt events, sections and the map: {reply}." if status < 400 else
                      f"n8n answered with error {status}: the tap is saved, start the rebuild in n8n.")
     except Exception:
         lines.append("n8n is not reachable (is it running?): the tap is saved, start the rebuild when n8n runs.")

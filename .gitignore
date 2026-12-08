@@ -23,6 +23,7 @@ data/_backup/
 data/file_check.csv
 data/rename_log.csv
 data/cloud_log.csv
+data/run_log.csv
 
 # Airtable sync hashes (describe your own base)
 data/airtable_sync.csv

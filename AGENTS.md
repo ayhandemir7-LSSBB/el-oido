@@ -38,7 +38,7 @@ secrets/        private files, git-ignored, off limits
 
 ## Pipeline rules
 - Every pipeline step runs for ONE song id (`--id N`), skips songs already done (prints SKIP), and redoes with `--force`. EO-10 patterns is the one cross-song step.
-- The n8n webhook takes `{"id": N, "force": false, "from_step": null, "skip_cloud": false}`; `from_step` re-runs from that step on (used after the "1" changes); `skip_cloud` skips the cloud layers.
+- The n8n webhook takes `{"id": N, "force": false, "from_step": null, "skip_cloud": false}`; `from_step` re-runs from that step on (used after the "1" changes; one of `local`, `cloud`, `layers`, `beats`, `events`, `sections`, `map`); `skip_cloud` skips the cloud layers. Webhook calls send the header `X-El-Oido-Secret` with `N8N_WEBHOOK_SECRET`.
 - New songs come in through `src/songs.py` `add_song()`.
 - Analysis uses the layers chosen by `src/layers.py`: Ayhan's rating in `data/layer_review.csv` first, else the defaults in specs/EO-05.md.
 - Ayhan's fixes always win over guesses on re-runs (review CSVs, shift of the "1", Airtable Notes fields, Choreo table).

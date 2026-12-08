@@ -1,0 +1,248 @@
+{
+  "name": "El Oído: Run all",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ee32ec98-34f5-56ec-b593-5e683f62d655",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "27f86ed0-90af-51be-8463-1dce7e9a6a6a",
+              "name": "REPO_PATH",
+              "value": "SET_ME: full path to your el-oido folder",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "44f2fd97-2199-56ad-b766-63ced0b27c63",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "command": "=cd \"{{ $json.REPO_PATH }}\" && .venv/bin/python src/run_step.py --songs"
+      },
+      "id": "9a4058e8-2f82-5a78-a68d-1d71c844b9ea",
+      "name": "List songs",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// run_step.py --songs prints a JSON list of song ids (pilots first): one item per id\nconst ids = JSON.parse($input.first().json.stdout.trim().split('\\n').pop());\nreturn ids.map(id => ({ json: { id } }));"
+      },
+      "id": "88c12ef3-cd55-57e0-a007-e73f584f7dd6",
+      "name": "One item per id",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "4f1968ce-b698-54b2-a143-904bdcda0f91",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "El Oído: Run song"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "force": "={{ false }}",
+            "from_step": "={{ null }}",
+            "skip_cloud": "={{ false }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "force",
+              "displayName": "force",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean",
+              "removed": false
+            },
+            {
+              "id": "from_step",
+              "displayName": "from_step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "any",
+              "removed": false
+            },
+            {
+              "id": "skip_cloud",
+              "displayName": "skip_cloud",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "c8157c67-47af-5821-b844-6f8c19fd22a5",
+      "name": "Run song",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1100,
+        100
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// done / failed / skipped counts and the failed ids (invalid or missing answers count as failed)\n// One answer per loop item, in the same order as the ids, so a failed id comes from the loop item\nconst ids = $('One item per id').all().map(item => item.json.id);\nconst runs = $input.all().map((item, i) => ({ ...item.json, id: ids[i] }));\nconst done = runs.filter(r => r.status === 'done').length;\nconst skipped = runs.filter(r => r.status === 'skipped').length;\nconst failedIds = runs.filter(r => r.status !== 'done' && r.status !== 'skipped').map(r => r.id);\nreturn [{ json: { songs: runs.length, done, failed: failedIds.length, skipped, failed_ids: failedIds } }];"
+      },
+      "id": "aa29b703-c269-5c05-b973-65876a64bb8d",
+      "name": "Counts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -150
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "List songs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List songs": {
+      "main": [
+        [
+          {
+            "node": "One item per id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per id": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Counts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run song",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run song": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
