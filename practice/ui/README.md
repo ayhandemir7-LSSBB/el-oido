@@ -63,7 +63,7 @@ Bars and counts are worked out from `beats` and `one_beat`, so a shift of the "1
 ## How the pieces work in the browser
 - The player sends an `eo-time` event while it plays; the lanes flow right to left under a fixed playhead and the count card follows.
 - Lanes view: about 4 bars of 8 counts on screen, playhead a third from the left (more of what is coming than what is gone), a faint line on every "1". Change `WINDOW_BARS` and `PLAYHEAD` at the top of `components.py`.
-- The moments list sends `eo-seek`; the player starts on the "1" of the 8-count before the moment's own 8-count (8 to 15 counts to get ready; `LEAD_BARS` in `components.py`). Sheet play links (EO-08) should use the same start: `components.lead_in(song, t)`.
+- The moments list sends `eo-seek`; the player starts on the "1" of the 8-count before the moment's own 8-count (8 to 15 counts to get ready; `LEAD_BARS` in `components.py`). Airtable play links (EO-08) should use the same start: `components.lead_in(song, t)`.
 - −4×8 and −2×8 jump back four or two 8-counts, always landing on a "1".
 - The count card has Hide / Show: folded, it is one line (no numbers, no shift buttons). The choice is kept in that browser (localStorage) and stays when the song changes.
 - Mute and solo: the lanes call `mix_layers` in Python (a Gradio server function) and send `eo-mix`; a second (spare) player loads the mix while the music keeps playing, then takes over at the same point, speed and loop, with no gap. With any solo on, only the soloed lanes play. With all lanes on, the original file plays. A new mix takes a few seconds the first time (3 to 5 s measured on the test machine, likely less on the M5), then it is saved.

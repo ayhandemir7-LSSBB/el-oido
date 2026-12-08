@@ -9,23 +9,27 @@ Python 3.12 (`.venv`) in VS Code notebooks · Demucs (`htdemucs_6s`) · audio-se
 ## Run commands
 - Python: `.venv/bin/python`
 - One step for one song: `.venv/bin/python src/<step>.py --id 2 [--force]`
+- One step with a log row (what n8n runs): `.venv/bin/python src/run_step.py <step> --id 2 [--force] [--from-step S] [--skip-cloud]`; steps local, cloud, layers, beats, events, sections, map; one row per call in `data/run_log.csv`
 - n8n: `NODES_EXCLUDE="[]" n8n start`, then http://localhost:5678
-- Practice app: `.venv/bin/python practice/app.py`
+- Practice app: `.venv/bin/python practice/app.py` (EO-11, port 7860)
+- Tap page: `.venv/bin/python src/tap_one.py`, then http://localhost:7862
+- UI preview: `.venv/bin/python practice/ui/preview.py`, then http://localhost:7861
 
 ## Repo map
 ```
-specs/          one spec per card (read yours first)
-notebooks/      one task notebook per card
-src/            pipeline scripts (one step per file)
-n8n/            workflow exports (no credentials)
-data/           songs.csv, review CSVs, logs
-data/results/   per-song JSON and MD files, patterns
-practice/       Gradio practice app
-brand/          logo.png, favicon.png (placeholder logo; keep these paths)
-audio/          bought songs, git-ignored
-stems/          layer files, git-ignored
-secrets/        private files, git-ignored, off limits
-.claude/        subagents, guard hook, settings
+specs/            one spec per card (read yours first)
+notebooks/        one task notebook per card
+src/              one step per file: split_local, split_cloud, layers, beats, events, sections, song_map; run_step (runs and logs one step); songs (song list, add_song); tap_one (tap page)
+n8n/              el_oido_run_song.json, el_oido_run_all.json (no credentials)
+data/             songs.csv, review files, logs
+data/results/     NN_layers, NN_beats, NN_events, NN_sections (.json), NN_map.md; NN_map.json stays local
+practice/         practice app (EO-11)
+practice/ui/      the look: theme, components, mixer, preview, sample map, README (data contract)
+brand/            logo.png and favicon.png (final logo, D10; keep these paths)
+audio/            your songs (git-ignored)
+stems/NN/         local/ and cloud/ layers, mixes/ (saved Solo/Mute mixes), git-ignored
+secrets/          private files (git-ignored, off limits)
+.claude/          subagents, guard hook, settings
 ```
 
 ## How we work

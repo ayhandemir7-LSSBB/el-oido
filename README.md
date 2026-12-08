@@ -7,9 +7,12 @@ A personal tool to learn the songs of a salsa musicality competition by ear. For
 - splits the song into layers (lead, coro, drums, bass, piano, brass, congas and more),
 - finds the beats and the "1", with counts written On2 style (2 and 6 marked),
 - marks breaks, big hits, rolls and sections (intro, verse, montuno, mambo, solo, ending),
-- builds a song map, finds patterns across songs, and runs a practice app you open on your phone at home.
+- builds a song map: a readable file per song, plus a song map in Airtable (optional) with play links that open the practice app at that moment,
+- finds patterns across songs,
+- runs a practice app you open on your phone at home, with flowing layer lanes and Solo/Mute per layer.
 
-Status: in development (December 2026). Cards: `board.md`. Specs: `specs/`.
+## Status
+December 2026. EO-01 to EO-09 are built and tested on the pilot songs #2, #18 and #49. Next: EO-10 patterns, EO-11 practice app, EO-12 add a song. Cards: `board.md`. Specs: `specs/`.
 
 ## No music in this repo
 Audio, layers and clips stay on your own laptop (`audio/` and `stems/` are git-ignored). Bring your own bought songs.
@@ -21,12 +24,15 @@ Tested on macOS with an Apple chip. Other systems should work but are not tested
 2. In the terminal: `brew install python@3.12 ffmpeg node@24`, then put Node 24 on your PATH (see `specs/EO-02.md`).
 3. `npm install -g n8n`, then start it with `NODES_EXCLUDE="[]" n8n start`.
 4. `python3.12 -m venv .venv`, then run `notebooks/EO-02_install.ipynb` (it installs `requirements.txt` and checks every tool).
-5. Copy `.env.example` to `.env` and fill in what you use. Optional parts can stay empty:
-   - no `MVSEP_API_KEY`: cloud layers are skipped
-   - no `AIRTABLE_TOKEN`: song maps stay as files
-6. Put your songs in `audio/` and run `notebooks/EO-03_songs.ipynb` to match them to `data/songs.csv`, or add your own songs with `add_song()`.
-7. Import the workflows from `n8n/`, set `REPO_PATH` once, and run "El Oído: Run all".
-8. Start the practice app: `.venv/bin/python practice/app.py`.
+5. Copy `.env.example` to `.env` and fill in what you use (see Settings). Optional parts can stay empty.
+6. Put your songs in `audio/` and run `notebooks/EO-03_songs.ipynb` to match them to `data/songs.csv`, or add your own songs with `add_song()` in `src/songs.py`.
+7. n8n (details in the n8n section below):
+   - import `n8n/el_oido_run_song.json` and `n8n/el_oido_run_all.json`
+   - set `REPO_PATH` in the Settings node of both workflows
+   - make the Header Auth credential (Name `X-El-Oido-Secret`, Value = `N8N_WEBHOOK_SECRET`) and pick it in Run song's Webhook node
+   - in Run all, node Run song: pick "El Oído: Run song" from the list and map `id`
+   - publish Run song, then run "El Oído: Run all"
+8. Practice app (once EO-11 is built): `.venv/bin/python practice/app.py`.
 
 ## Setup
 Commands that worked on a MacBook Air (Apple chip), run in the VS Code terminal:
@@ -46,17 +52,106 @@ python3.12 -m venv .venv
 - `python3.12 -m venv .venv`: run it in the repo root.
 - In VS Code pick `.venv` as the kernel and run `notebooks/EO-02_install.ipynb`.
 
+## Settings
+Your settings live in `.env` (a copy of `.env.example`; never commit it). An empty optional key switches its part off.
+
+| Key | What it does | When empty |
+|---|---|---|
+| `APP_BASE_URL` | Address of the practice app (your laptop's local name, port 7860); the play links in the song maps and Airtable are built from it | play links stay empty; `src/song_map.py` prints a WARNING |
+| `APP_PASSWORD` | Password for the practice app (anyone on your Wi-Fi could open it) | not used yet: the practice app (EO-11) is not built |
+| `MVSEP_API_KEY` | Your MVSep key for the cloud layers (`src/split_cloud.py`) | the cloud step prints SKIP |
+| `AIRTABLE_TOKEN` | Your Airtable personal access token (`src/song_map.py`) | Airtable prints SKIP; song maps stay files only |
+| `AIRTABLE_BASE_ID` | Your Airtable base id | Airtable prints SKIP |
+| `N8N_WEBHOOK_URL` | Run song's webhook; the tap page calls it after a tap | the tap page saves the tap and re-runs beats; run events, sections and the map yourself |
+| `N8N_WEBHOOK_SECRET` | Value of the `X-El-Oido-Secret` header, the same value as the n8n Header Auth credential | the tap page sends no header, so Run song's webhook refuses the call |
+
+## The pipeline
+Seven steps per song, in this order. Every step runs for one song id, prints SKIP when its output is already there, and redoes with `--force`.
+
+| # | from_step | Script | What it writes |
+|---|---|---|---|
+| 1 | `local` | `src/split_local.py` | `stems/NN/local/`: Demucs 6 stems (vocals, drums, bass, piano, guitar, other), lead and coro (karaoke model), drum parts kit_*.mp3 (DrumSep) |
+| 2 | `cloud` | `src/split_cloud.py` | `stems/NN/cloud/`: 7 MVSep layers (brass, woodwind, violin, piano, congas, bells, percussion); one row per job in `data/cloud_log.csv` |
+| 3 | `layers` | `src/layers.py` | `data/results/NN_layers.json` (keep or drop per layer, lanes, mix_lanes, flags); this song's rows in `data/layer_flags.csv` |
+| 4 | `beats` | `src/beats.py` | `data/results/NN_beats.json` (beats, BPM, counts, the "1"); `stems/NN/check_click.mp3` (the song with a click on every 1 and a soft click on 2 and 6) |
+| 5 | `events` | `src/events.py` | `data/results/NN_events.json` (stops, breaks, bass out, hits and rolls, on the count) |
+| 6 | `sections` | `src/sections.py` | `data/results/NN_sections.json` (sections, singer entries, call and response, lead instrument) |
+| 7 | `map` | `src/song_map.py` | `data/results/NN_map.json` and NN_map.md; the Songs row and Moments rows in Airtable (optional); `data/airtable_sync.csv` |
+
+Three ways to run:
+
+1. **One step:** `.venv/bin/python src/run_step.py STEP --id N [--force] [--from-step S] [--skip-cloud]`, with STEP one of the from_step names. `--from-step S` skips the steps before S and forces S and later; `--skip-cloud` skips the cloud step. It adds one row per call to `data/run_log.csv` (song, step, status, seconds, when) and ends with `STATUS done`, `STATUS skip` or `STATUS failed`. `run_step.py --songs` prints the song ids with audio, pilots first. A script also runs on its own (`.venv/bin/python src/beats.py --id 2 --force`), without a log row.
+2. **One song:** n8n "El Oído: Run song", from its Test run trigger (the song id is in the Test input node) or its webhook: POST `http://localhost:5678/webhook/el-oido/run` with the header `X-El-Oido-Secret` and `{"id": 2, "force": false, "from_step": null, "skip_cloud": false}`. n8n answers when the last step has finished: status done, skipped, failed (with the failed step and its last lines) or invalid.
+3. **All songs:** n8n "El Oído: Run all" (Start trigger): lists the songs with audio (`run_step.py --songs`) and calls Run song for each, one at a time.
+
+## Your fixes win
+Re-runs always use your fixes over the guesses.
+
+| Fix | What you write | Read by |
+|---|---|---|
+| `data/layer_review.csv` | keep or drop per layer (song_id, layer, source, rating, note, lane) | `src/layers.py`; without a row, the defaults in `specs/EO-05.md` |
+| `data/events_review.csv` | wrong or missed events (song_id, event_id, time, type, verdict, note) | `src/events.py`, `src/song_map.py` |
+| `data/sections_review.csv` | ok or fix per section (fix_label, fix_start_bar) | `src/sections.py`, `src/song_map.py` |
+| `data/one_fixes.csv` | taps and shifts of the "1" (song_id, kind, value, at) | `src/beats.py` |
+| Airtable Notes (Songs and Moments) | your notes | `src/song_map.py` reads them into NN_map.json and never overwrites them; a new Note reaches the map only when the map step re-runs (`from_step` map or `--force`) |
+
+After a fix, re-run from that step on: `--from-step` with run_step.py, or `from_step` in the webhook.
+
+**Tap page:** `.venv/bin/python src/tap_one.py`, then http://localhost:7862 on the laptop. Unsure songs come first. Tap at least 4 times on the "1"; Save writes the taps to `data/one_fixes.csv`, re-runs beats.py and calls Run song with `"from_step": "events"` (needs `N8N_WEBHOOK_URL`; sends the header when `N8N_WEBHOOK_SECRET` is set).
+
+## n8n
+- Run n8n on your Mac: n8n Cloud has no Execute Command node.
+- Start it with `NODES_EXCLUDE="[]" n8n start` (else the Execute Command nodes show as "?") and open http://localhost:5678.
+- Import both files (Workflows, Import from File): `n8n/el_oido_run_song.json` and `n8n/el_oido_run_all.json`.
+- Set `REPO_PATH` (the full path of your el-oido folder) in the Settings node of both workflows.
+- Make a Header Auth credential: Name `X-El-Oido-Secret`, Value = your `N8N_WEBHOOK_SECRET`. Copy the value with `printf %s "$N8N_WEBHOOK_SECRET" | pbcopy` (prints nothing) and paste it. Pick the credential in Run song's Webhook node.
+- In Run all, node Run song: pick "El Oído: Run song" from the list (its inputs id, force, from_step and skip_cloud show up) and map `id` into its id input.
+- Publish Run song.
+- If the secret is rejected: make a new Header Auth credential, pick it in the Webhook node and re-publish Run song (editing a credential does not enable Publish).
+- Notebooks never start, call or test n8n.
+
+## Airtable (optional)
+- A base with two tables, Songs and Moments; the fields are in `specs/EO-08.md`. `src/song_map.py` writes these field names: Songs: Song, ID, Title, Artist, BPM, Length, First vocal, Mambo at, Breaks, Status, 1 confirmed, Play, Last built, plus your Notes. Moments: Moment, Key, Song ID, Song (link to Songs), Time, Bar, Count, Type, Detail, Strength, Lanes, Play, plus your Notes.
+- The table ids sit at the top of `src/song_map.py` (SONGS_TABLE, MOMENTS_TABLE); a new base has its own ids.
+- Personal access token with the scopes data.records:read, data.records:write and schema.bases:read, and access to your base. Put it in `AIRTABLE_TOKEN`, the base id in `AIRTABLE_BASE_ID`.
+- Free plan limits: 1,000 records per base and 1,000 API calls per month. So song_map.py writes at most 15 Moments per song, and only when the rows changed (hash in `data/airtable_sync.csv`) or with `--force`.
+- The Notes fields are yours: they are read into the map and never overwritten; an old Moment with a note is kept.
+
+## The look (practice/ui)
+Preview with sample data for song #2: `.venv/bin/python practice/ui/preview.py`, then http://localhost:7861 (phone on the same Wi-Fi: http://your-laptop.local:7861; no password, preview only, close it after).
+
+- Flowing layer lanes (about 4 bars of 8 counts on screen, fixed playhead) with Solo and Mute per layer.
+- Each Solo/Mute mix is made once and saved in `stems/NN/mixes/`.
+- Player with 0.75x speed, Loop 8 (repeats the current 8 counts), -4x8 and -2x8 (jump back four or two 8-counts, landing on a "1").
+- Count card with Hide/Show.
+- Moments start on the "1" one 8-count before the moment's own 8-count (`components.lead_in`, the same start as the Airtable play links).
+
+The song map fields the UI reads (the data contract) are in [practice/ui/README.md](practice/ui/README.md).
+
+## Ports
+| What | Port | Set in |
+|---|---|---|
+| n8n | 5678 | n8n default; `N8N_WEBHOOK_URL` in `.env.example` |
+| Practice app | 7860 | `APP_BASE_URL` in `.env.example` |
+| UI preview | 7861 | `practice/ui/preview.py` |
+| Tap page | 7862 | `src/tap_one.py` |
+
 ## Folders
 ```
-specs/          one spec per card
-notebooks/      one task notebook per card
-src/            pipeline scripts
-n8n/            workflow exports (no credentials)
-data/           song list, reviews, logs
-data/results/   song maps and patterns
-practice/       practice app
-brand/          logo.png and favicon.png (swap the file to change the logo)
-audio/          your songs (git-ignored)
-stems/          layer files (git-ignored)
-secrets/        private files (git-ignored)
+specs/            one spec per card
+notebooks/        one task notebook per card
+src/              one step per file: split_local, split_cloud, layers, beats, events, sections, song_map; run_step (runs and logs one step); songs (song list, add_song); tap_one (tap page)
+n8n/              el_oido_run_song.json, el_oido_run_all.json (no credentials)
+data/             songs.csv, review files, logs
+data/results/     NN_layers, NN_beats, NN_events, NN_sections (.json), NN_map.md; NN_map.json stays local
+practice/         practice app (EO-11)
+practice/ui/      the look: theme, components, mixer, preview, sample map, README (data contract)
+brand/            logo.png (512 px), favicon.png (64 px)
+audio/            your songs (git-ignored)
+stems/NN/         local/ and cloud/ layers, mixes/ (saved Solo/Mute mixes), git-ignored
+secrets/          private files (git-ignored)
+.claude/          subagents, guard hook, settings
 ```
+
+## Local only (git-ignored)
+`.env`, `audio/`, `stems/`, `secrets/` (except .gitkeep), `.venv/`, data/results/NN_map.json (holds play links and your Notes), `data/run_log.csv`, `data/airtable_sync.csv`, `data/cloud_log.csv`, `data/file_check.csv`, `data/rename_log.csv` and the notebook backups in `data/_backup/`. The full list is in `.gitignore`.
