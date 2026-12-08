@@ -19,7 +19,7 @@ RESULTS = ROOT / "data" / "results"
 # Defaults when Ayhan has not rated a layer (from the song #2 review). "*" = every other layer.
 DEFAULTS = {
     "local": {"kit_kick": "drop", "kit_ride": "drop", "kit_crash": "drop", "*": "keep"},
-    "cloud": {"*": "keep"},   # until the EO-04b ratings set cloud defaults
+    "cloud": {"bells": "drop", "percussion": "drop", "*": "keep"},   # from the #2 and #18 cloud review (D17)
 }
 SR = 22050              # sample rate for the analysis
 HOP = 512               # frame step (about 23 ms)

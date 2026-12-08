@@ -76,7 +76,7 @@
   "cloud": {
    "bells": {
     "rating": "drop",
-    "source": "silent",
+    "source": "default",
     "active_pct": 0.0
    },
    "brass": {
@@ -90,7 +90,7 @@
     "active_pct": 69.24
    },
    "percussion": {
-    "rating": "keep",
+    "rating": "drop",
     "source": "default",
     "active_pct": 84.08
    },
@@ -146,9 +146,6 @@
   "congas": [
    "stems/49/cloud/congas.mp3"
   ],
-  "percussion": [
-   "stems/49/cloud/percussion.mp3"
-  ],
   "piano2": [
    "stems/49/cloud/piano.mp3"
   ]
@@ -166,7 +163,6 @@
  "solo_lanes": [
   "brass",
   "congas",
-  "percussion",
   "piano2"
  ],
  "flags": [],

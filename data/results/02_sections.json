@@ -1,0 +1,263 @@
+{
+ "id": 2,
+ "duration": 131.75,
+ "bars": 50,
+ "fixed": false,
+ "sections": [
+  {
+   "start": 0.0,
+   "end": 48.715,
+   "start_bar": 1,
+   "end_bar": 18,
+   "label": "verse",
+   "confidence": 0.94,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 48.715,
+   "end": 68.801,
+   "start_bar": 19,
+   "end_bar": 26,
+   "label": "montuno",
+   "confidence": 1.0,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 68.801,
+   "end": 83.778,
+   "start_bar": 27,
+   "end_bar": 32,
+   "label": "solo",
+   "confidence": 0.85,
+   "lead_instrument": "piano",
+   "source": "guess"
+  },
+  {
+   "start": 83.778,
+   "end": 101.611,
+   "start_bar": 33,
+   "end_bar": 39,
+   "label": "solo",
+   "confidence": 0.3,
+   "lead_instrument": "piano",
+   "source": "guess",
+   "reason": "no vocals, no strong brass, no instrument clearly on top (4.9 dB, measured)"
+  },
+  {
+   "start": 101.611,
+   "end": 131.75,
+   "start_bar": 40,
+   "end_bar": 50,
+   "label": "ending",
+   "confidence": 1.0,
+   "lead_instrument": "piano",
+   "source": "guess"
+  }
+ ],
+ "singer_entries": [
+  {
+   "who": "lead",
+   "time": 5.55,
+   "bar": 2,
+   "count": "2"
+  },
+  {
+   "who": "coro",
+   "time": 5.898,
+   "bar": 2,
+   "count": "3"
+  },
+  {
+   "who": "coro",
+   "time": 36.92,
+   "bar": 14,
+   "count": "5"
+  },
+  {
+   "who": "lead",
+   "time": 48.715,
+   "bar": 19,
+   "count": "1"
+  },
+  {
+   "who": "coro",
+   "time": 50.271,
+   "bar": 19,
+   "count": "6"
+  },
+  {
+   "who": "lead",
+   "time": 101.611,
+   "bar": 40,
+   "count": "1"
+  },
+  {
+   "who": "coro",
+   "time": 103.166,
+   "bar": 40,
+   "count": "6"
+  },
+  {
+   "who": "coro",
+   "time": 128.685,
+   "bar": 50,
+   "count": "8"
+  }
+ ],
+ "call_response": [
+  {
+   "section_start_bar": 19,
+   "turns": [
+    {
+     "who": "lead",
+     "start": 48.715,
+     "bar": 19,
+     "count": "1",
+     "counts": 6
+    },
+    {
+     "who": "coro",
+     "start": 50.596,
+     "bar": 19,
+     "count": "7",
+     "counts": 3
+    },
+    {
+     "who": "lead",
+     "start": 51.525,
+     "bar": 20,
+     "count": "2",
+     "counts": 5
+    },
+    {
+     "who": "coro",
+     "start": 53.127,
+     "bar": 20,
+     "count": "7",
+     "counts": 3
+    },
+    {
+     "who": "lead",
+     "start": 54.056,
+     "bar": 21,
+     "count": "2",
+     "counts": 5
+    },
+    {
+     "who": "coro",
+     "start": 55.635,
+     "bar": 21,
+     "count": "7",
+     "counts": 3
+    },
+    {
+     "who": "lead",
+     "start": 56.564,
+     "bar": 22,
+     "count": "2",
+     "counts": 5
+    },
+    {
+     "who": "coro",
+     "start": 58.143,
+     "bar": 22,
+     "count": "7",
+     "counts": 3
+    },
+    {
+     "who": "lead",
+     "start": 59.072,
+     "bar": 23,
+     "count": "2",
+     "counts": 4
+    },
+    {
+     "who": "coro",
+     "start": 60.325,
+     "bar": 23,
+     "count": "6",
+     "counts": 2
+    },
+    {
+     "who": "lead",
+     "start": 60.952,
+     "bar": 23,
+     "count": "8",
+     "counts": 7
+    },
+    {
+     "who": "coro",
+     "start": 63.158,
+     "bar": 24,
+     "count": "7",
+     "counts": 3
+    },
+    {
+     "who": "lead",
+     "start": 64.087,
+     "bar": 25,
+     "count": "2",
+     "counts": 4
+    },
+    {
+     "who": "coro",
+     "start": 65.341,
+     "bar": 25,
+     "count": "6",
+     "counts": 3
+    },
+    {
+     "who": "lead",
+     "start": 66.27,
+     "bar": 26,
+     "count": "1",
+     "counts": 6
+    },
+    {
+     "who": "coro",
+     "start": 68.174,
+     "bar": 26,
+     "count": "7",
+     "counts": 2
+    }
+   ],
+   "usual": {
+    "lead": 5,
+    "coro": 3
+   },
+   "text": "lead every 5 counts, coro every 3 counts (median turn length)"
+  }
+ ],
+ "usual_turns": {
+  "lead": 5,
+  "coro": 3,
+  "text": "lead every 5 counts, coro every 3 counts (median turn length)"
+ },
+ "thresholds": {
+  "FLOOR_DB": -40,
+  "PLAY_DB": -30,
+  "NOVELTY_BARS": 4,
+  "PEAK_BARS": 2,
+  "NOVELTY_DB": 5,
+  "PULL_BARS": 1,
+  "PULL_TYPES": [
+   "stop",
+   "break",
+   "roll"
+  ],
+  "ROLL_ON_1_ONLY": true,
+  "MIN_BARS": 4,
+  "VOCAL_SHARE": 0.25,
+  "BRASS_SHARE": 0.5,
+  "BRASS_DB": -20,
+  "ON_TOP_DB": 6,
+  "ENTRY_QUIET_BARS": 2,
+  "TURN_GAP_BEATS": 4,
+  "MIN_TURN_BEATS": 2,
+  "MIN_TURNS": 2,
+  "LOW_CONFIDENCE": 0.5
+ },
+ "labels": "times, bars, levels, singer entries, turns and lead instrument are measured from the layers; boundaries, section labels and confidence are guesses until Ayhan's review (source review = his)"
+}
