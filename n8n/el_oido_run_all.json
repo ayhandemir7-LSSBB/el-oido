@@ -19,7 +19,7 @@
             {
               "id": "27f86ed0-90af-51be-8463-1dce7e9a6a6a",
               "name": "REPO_PATH",
-              "value": "/Users/macbook-air/Desktop/EL-oido/el-oido",
+              "value": "SET_ME: full path to your el-oido folder",
               "type": "string"
             }
           ]
@@ -78,10 +78,8 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "HqmLFWTPrbJ8OzzN",
-          "mode": "list",
-          "cachedResultUrl": "/workflow/HqmLFWTPrbJ8OzzN",
-          "cachedResultName": "El Oído: Run song"
+          "value": "",
+          "mode": "list"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -159,7 +157,6 @@
       ]
     }
   ],
-  "pinData": {},
   "connections": {
     "Start": {
       "main": [
@@ -235,16 +232,10 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "00c3bf71-5034-4eb9-b0cb-6d05d4f57973",
-  "meta": {
-    "instanceId": "de24b52fccda13bd0d0dba4a9223016aa51a0253311a81c52a466dcdf8010a5a"
-  },
   "nodeGroups": [],
-  "id": "vHYEsmdymmklwpmG",
   "tags": []
 }

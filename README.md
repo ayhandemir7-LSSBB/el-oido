@@ -103,6 +103,7 @@ After a fix, re-run from that step on: `--from-step` with run_step.py, or `from_
 - Run n8n on your Mac: n8n Cloud has no Execute Command node.
 - Start it with `NODES_EXCLUDE="[]" n8n start` (else the Execute Command nodes show as "?") and open http://localhost:5678.
 - Import both files (Workflows, Import from File): `n8n/el_oido_run_song.json` and `n8n/el_oido_run_all.json`.
+- Do not commit an export from n8n; the files in n8n/ are clean templates (an export carries your folder path and credential ids).
 - Set `REPO_PATH` (the full path of your el-oido folder) in the Settings node of both workflows.
 - Make a Header Auth credential: Name `X-El-Oido-Secret`, Value = your `N8N_WEBHOOK_SECRET`. Copy the value with `printf %s "$N8N_WEBHOOK_SECRET" | pbcopy` (prints nothing) and paste it. Pick the credential in Run song's Webhook node.
 - In Run all, node Run song: pick "El Oído: Run song" from the list (its inputs id, force, from_step and skip_cloud show up) and map `id` into its id input.

@@ -17,13 +17,7 @@
         10896,
         4672
       ],
-      "webhookId": "ecaf3d74-6609-4ac8-a326-1367dac751ee",
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "vyFE2WPdWCyfpRcM",
-          "name": "X-El-Oido-Secret"
-        }
-      }
+      "webhookId": "ecaf3d74-6609-4ac8-a326-1367dac751ee"
     },
     {
       "parameters": {
@@ -116,7 +110,7 @@
             {
               "id": "27f86ed0-90af-51be-8463-1dce7e9a6a6a",
               "name": "REPO_PATH",
-              "value": "/Users/macbook-air/Desktop/EL-oido/el-oido",
+              "value": "SET_ME: full path to your el-oido folder",
               "type": "string"
             },
             {
@@ -611,7 +605,6 @@
       ]
     }
   ],
-  "pinData": {},
   "connections": {
     "Webhook": {
       "main": [
@@ -901,17 +894,10 @@
       ]
     }
   },
-  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "a57a038d-411d-431f-903f-f12fd95ee945",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "de24b52fccda13bd0d0dba4a9223016aa51a0253311a81c52a466dcdf8010a5a"
-  },
   "nodeGroups": [],
-  "id": "HqmLFWTPrbJ8OzzN",
   "tags": []
 }
