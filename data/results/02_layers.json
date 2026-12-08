@@ -1,0 +1,164 @@
+{
+ "id": 2,
+ "layers": {
+  "local": {
+   "bass": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 42.49
+   },
+   "coro": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 16.42
+   },
+   "drums": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 73.89
+   },
+   "guitar": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 29.35
+   },
+   "kit_crash": {
+    "rating": "drop",
+    "source": "review",
+    "active_pct": 0.0
+   },
+   "kit_hh": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 56.61
+   },
+   "kit_kick": {
+    "rating": "drop",
+    "source": "review",
+    "active_pct": 0.83
+   },
+   "kit_ride": {
+    "rating": "drop",
+    "source": "review",
+    "active_pct": 0.07
+   },
+   "kit_snare": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 28.0
+   },
+   "kit_toms": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 8.69
+   },
+   "lead": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 45.37
+   },
+   "other": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 27.89
+   },
+   "piano": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 74.67
+   },
+   "vocals": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 53.45
+   }
+  },
+  "cloud": {
+   "bells": {
+    "rating": "drop",
+    "source": "review",
+    "active_pct": 17.06
+   },
+   "brass": {
+    "rating": "drop",
+    "source": "review",
+    "active_pct": 0.0
+   },
+   "congas": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 89.53
+   },
+   "percussion": {
+    "rating": "drop",
+    "source": "review",
+    "active_pct": 91.42
+   },
+   "piano": {
+    "rating": "keep",
+    "source": "review",
+    "active_pct": 91.93
+   },
+   "violin": {
+    "rating": "drop",
+    "source": "review",
+    "active_pct": 0.0
+   },
+   "woodwind": {
+    "rating": "drop",
+    "source": "review",
+    "active_pct": 0.0
+   }
+  }
+ },
+ "guitar_pitch_hz": 119.2,
+ "coro_vocals_corr": 0.397,
+ "bass_merged": true,
+ "lanes": {
+  "bass": [
+   "stems/02/local/bass.mp3",
+   "stems/02/local/guitar.mp3"
+  ],
+  "coro": [
+   "stems/02/local/coro.mp3"
+  ],
+  "maracas": [
+   "stems/02/local/kit_hh.mp3"
+  ],
+  "timbal": [
+   "stems/02/local/kit_snare.mp3",
+   "stems/02/local/kit_toms.mp3"
+  ],
+  "lead": [
+   "stems/02/local/lead.mp3"
+  ],
+  "vibes": [
+   "stems/02/local/other.mp3"
+  ],
+  "piano": [
+   "stems/02/local/piano.mp3"
+  ],
+  "congas": [
+   "stems/02/cloud/congas.mp3"
+  ],
+  "piano2": [
+   "stems/02/cloud/piano.mp3"
+  ]
+ },
+ "mix_lanes": [
+  "bass",
+  "coro",
+  "maracas",
+  "timbal",
+  "lead",
+  "vibes",
+  "piano"
+ ],
+ "solo_lanes": [
+  "congas",
+  "piano2"
+ ],
+ "flags": [],
+ "check_layers": false,
+ "labels": "active_pct, guitar_pitch_hz and coro_vocals_corr are measured; ratings with source default or silent are guesses"
+}

@@ -1,29 +1,29 @@
-song_id,layer,source,rating,note
-2,bass,local,keep,"Fixed: real bass now (median 92 Hz, 92% low end). Plays 44%, strongest in the mambo. Misses 104-124 s; that part landed in guitar."
-2,coro,local,keep,"Fixed: real coro now. Only in the montunos (44-62 s, 102-120 s) and the ending, trading lines with lead: 22 lead/coro switches = call and response."
-2,drums,local,keep,"Rhythm backbone, plays 76%. Cleaner than before: bass bleed down from 50% to 14% of its energy."
-2,guitar,local,keep,"No guitar in this band. Holds the rest of the bass line (median 89 Hz, 68% low end), mostly where bass.mp3 is quiet. Option A: add to bass for the full bass line."
-2,kit_crash,local,drop,Silent (0% active). No crash cymbal in this band.
-2,kit_hh,local,keep,"Maracas (by ear). Steady, plays 60%, loudest at the ending. Good time keeper for beats."
-2,kit_kick,local,drop,Bleed only (1% active). Salsa has no kick drum.
-2,kit_ride,local,drop,Silent (0.1% active).
-2,kit_snare,local,keep,"Sharp hits in bursts at 44-56 s and 94-108 s (montuno start, mambo peak). Likely timbal hits and bell. Useful for hits in EO-06."
-2,kit_toms,local,keep,"Timbal rolls (by ear): fills only, loudest at 2-5 s, 41 s, 94 s and 121-128 s, right on the section changes. Useful for breaks and rolls in EO-06."
-2,lead,local,keep,"Fixed: sonero now (46% active). Sings the whole verse alone (6-40 s), then trades with coro in the montunos."
-2,other,local,keep,Vibraphone (by ear): carries the mambo solo (80-100 s). Plays 32%. Main melodic lead when nobody sings.
-2,piano,local,keep,"Fixed: piano montuno now, plays 77% across the whole song. MVSep piano (EO-04b) becomes a comparison only."
-2,vocals,local,keep,Lead + coro add up to it (rest at -30 dB). Keep as the simple 'someone sings' layer for singer entries.
-2,brass,cloud,drop,Digital silence (-111 dBFS). No horns in this band.
-2,woodwind,cloud,drop,Digital silence (-108 dBFS). No sax or flute in this band.
-2,violin,cloud,drop,Digital silence (-130 dBFS). No strings in this band.
-2,piano,cloud,keep,"Cleaner piano montuno than the local piano: plays 92% and stays level in the vibes solo (80-100 s), where the local piano rises 7 dB because it picks up part of the vibes. Solo-only lane (piano2)."
-2,congas,cloud,keep,"Real congas: plays 90%, strong conga tone band (41% at 100-300 Hz), 4.9 hits/s. The tumbao source for EO-05 and EO-06; the local layers never isolated it."
-2,bells,cloud,drop,"Not a bell: a pitched melody (18 notes, mostly G4, C5, F4) only in the mambo (68-90 s). It caught the vibraphone solo, which the vibes lane (other) already holds."
-2,percussion,cloud,drop,Doubles other layers: follows congas closely (0.80) plus part of the vibes in the solo. Congas and the local drum parts cover it without counting it twice.
-18,brass,cloud,keep,"Horn section: bursts all through the song (32% of the time), 85% mid band, peak near 880 Hz. Key for big hits and mambo detection."
-18,woodwind,cloud,drop,Digital silence (-115 dBFS).
-18,violin,cloud,drop,"Quiet (-44 dBFS) and only at 59-69 s, pitched: bleed from another instrument, not strings."
-18,piano,cloud,keep,Piano tumbao all through the song (97%). MVSep piano is the stronger model; compare with the local piano of #18 if that one sounds weak.
-18,congas,cloud,keep,"Real congas: plays 86%, 78% of the energy at 100-300 Hz, peak near 200 Hz."
-18,bells,cloud,drop,"Not a bell: a quiet pitched melody only at 59-79 s (26 notes), likely the same passage as the violin layer."
-18,percussion,cloud,drop,Doubles congas (0.87) plus guiro and shaker highs that the local drum parts already hold. Congas cover it without counting it twice.
+song_id,layer,source,rating,note,lane
+2,bass,local,keep,"Fixed: real bass now (median 92 Hz, 92% low end). Plays 44%, strongest in the mambo. Misses 104-124 s; that part landed in guitar.",
+2,coro,local,keep,"Fixed: real coro now. Only in the montunos (44-62 s, 102-120 s) and the ending, trading lines with lead: 22 lead/coro switches = call and response.",
+2,drums,local,keep,"Rhythm backbone, plays 76%. Cleaner than before: bass bleed down from 50% to 14% of its energy.",
+2,guitar,local,keep,"No guitar in this band. Holds the rest of the bass line (median 89 Hz, 68% low end), mostly where bass.mp3 is quiet. Option A: add to bass for the full bass line.",
+2,kit_crash,local,drop,Silent (0% active). No crash cymbal in this band.,
+2,kit_hh,local,keep,"Maracas (by ear). Steady, plays 60%, loudest at the ending. Good time keeper for beats.",
+2,kit_kick,local,drop,Bleed only (1% active). Salsa has no kick drum.,
+2,kit_ride,local,drop,Silent (0.1% active).,
+2,kit_snare,local,keep,"Sharp hits in bursts at 44-56 s and 94-108 s (montuno start, mambo peak). Likely timbal hits and bell. Useful for hits in EO-06.",
+2,kit_toms,local,keep,"Timbal rolls (by ear): fills only, loudest at 2-5 s, 41 s, 94 s and 121-128 s, right on the section changes. Useful for breaks and rolls in EO-06.",
+2,lead,local,keep,"Fixed: sonero now (46% active). Sings the whole verse alone (6-40 s), then trades with coro in the montunos.",
+2,other,local,keep,Vibraphone (by ear): carries the mambo solo (80-100 s). Plays 32%. Main melodic lead when nobody sings.,vibes
+2,piano,local,keep,"Fixed: piano montuno now, plays 77% across the whole song. MVSep piano (EO-04b) becomes a comparison only.",
+2,vocals,local,keep,Lead + coro add up to it (rest at -30 dB). Keep as the simple 'someone sings' layer for singer entries.,
+2,brass,cloud,drop,Digital silence (-111 dBFS). No horns in this band.,
+2,woodwind,cloud,drop,Digital silence (-108 dBFS). No sax or flute in this band.,
+2,violin,cloud,drop,Digital silence (-130 dBFS). No strings in this band.,
+2,piano,cloud,keep,"Cleaner piano montuno than the local piano: plays 92% and stays level in the vibes solo (80-100 s), where the local piano rises 7 dB because it picks up part of the vibes. Solo-only lane (piano2).",
+2,congas,cloud,keep,"Real congas: plays 90%, strong conga tone band (41% at 100-300 Hz), 4.9 hits/s. The tumbao source for EO-05 and EO-06; the local layers never isolated it.",
+2,bells,cloud,drop,"Not a bell: a pitched melody (18 notes, mostly G4, C5, F4) only in the mambo (68-90 s). It caught the vibraphone solo, which the vibes lane (other) already holds.",
+2,percussion,cloud,drop,Doubles other layers: follows congas closely (0.80) plus part of the vibes in the solo. Congas and the local drum parts cover it without counting it twice.,
+18,brass,cloud,keep,"Horn section: bursts all through the song (32% of the time), 85% mid band, peak near 880 Hz. Key for big hits and mambo detection.",
+18,woodwind,cloud,drop,Digital silence (-115 dBFS).,
+18,violin,cloud,drop,"Quiet (-44 dBFS) and only at 59-69 s, pitched: bleed from another instrument, not strings.",
+18,piano,cloud,keep,Piano tumbao all through the song (97%). MVSep piano is the stronger model; compare with the local piano of #18 if that one sounds weak.,
+18,congas,cloud,keep,"Real congas: plays 86%, 78% of the energy at 100-300 Hz, peak near 200 Hz.",
+18,bells,cloud,drop,"Not a bell: a quiet pitched melody only at 59-79 s (26 notes), likely the same passage as the violin layer.",
+18,percussion,cloud,drop,Doubles congas (0.87) plus guiro and shaker highs that the local drum parts already hold. Congas cover it without counting it twice.,

@@ -10,7 +10,7 @@ Agents move a card up to Review. Only Ayhan sets Approved and Done.
 | EO-03 | Song list + file check | Tue 8 Dec | Approved | notebooks/EO-03_songs.ipynb |
 | EO-04 | Local layers | Wed 9 Dec | Approved | notebooks/EO-04_local_layers.ipynb |
 | EO-04b | Cloud layers (MVSep) | Wed 9 Dec | Approved | notebooks/EO-04b_cloud_layers.ipynb |
-| EO-05 | Beats and the "1" | Wed 9 Dec | To do | notebooks/EO-05_beats.ipynb |
+| EO-05 | Beats and the "1" | Wed 9 Dec | Review | notebooks/EO-05_beats.ipynb |
 | EO-06 | Breaks and hits | Thu 10 Dec | To do | notebooks/EO-06_events.ipynb |
 | EO-07 | Sections and who leads | Thu 10 Dec | To do | notebooks/EO-07_sections.ipynb |
 | EO-08 | Song map | Thu 10 Dec | To do | notebooks/EO-08_song_map.ipynb |
@@ -19,7 +19,7 @@ Agents move a card up to Review. Only Ayhan sets Approved and Done.
 | EO-11 | Practice mode | Fri 11 Dec | To do | notebooks/EO-11_practice.ipynb |
 | EO-12 | Add a song from the app | Sat 12 Dec or later | To do | notebooks/EO-12_add_song.ipynb |
 | CHG-01 | n8n out of notebooks | Tue 8 Dec | Approved | notebooks/CHG-01_n8n_rule.ipynb |
-| CHG-02 | Layer choice for new songs (spec edits) | Tue 8 Dec | Review | notebooks/CHG-02_layer_rule.ipynb |
+| CHG-02 | Layer choice for new songs (spec edits) | Tue 8 Dec | Approved | notebooks/CHG-02_layer_rule.ipynb |
 
 Pilot songs: #2 Yo Vine Pa' Ver, #18 Mi Música, #49 Timbalero.
 
@@ -50,3 +50,10 @@ Newest at the bottom. Format: `YYYY-MM-DD · card · who · message`
 - 2026-12-08 · CHG-02 · Claude Code · Review: notebooks/CHG-02_layer_rule.ipynb written (builder), checked (reviewer: OK, no must-fix). Run on a copy: 5 of 5 PASS, re-run SKIPs and passes. When Ayhan runs it: EO-05 gets "Layer choice (src/layers.py)" and Done when 8 to 12 (card a to e); EO-06, EO-07, EO-08, EO-11, EO-12 edited as the card says; one AGENTS.md line swapped. Not run in the repo yet.
 - 2026-12-08 · CHG-02 · Claude Code · Risks: edits are exact text swaps, so any change to these specs before the run makes cell 3 print FAIL (run undo); check 5 passes on the In progress line alone; check 1 searches key phrases only, not every EO-05 line.
 - 2026-12-08 · CHG-02 · Claude Code · Open: builder fits (reviewer OK): layers file added to EO-08 Input, layer_flags.csv to EO-11 Input, EO-11 "plain Gradio" sentence replaced by "restyling (the look comes from practice/ui)". Old rule text left: EO-05 Input still says "kept layers"; specs/EO-04.md still says "Analysis uses only `keep` layers" (off limits here). EO-11 names brand/favicon.png twice.
+- 2026-12-08 · CHG-02 · Claude Code · Ayhan ran notebooks/CHG-02_layer_rule.ipynb: all checks PASS; committed; CHG-02 set to Approved (recorded on his word).
+- 2026-12-08 · EO-05 · Claude Code · In progress: builder writes src/layers.py, src/beats.py, src/tap_one.py and notebooks/EO-05_beats.ipynb; no n8n or MVSep calls.
+- 2026-12-08 · EO-05 · reviewer · Fixes: 1 (must-fix) cell eo05-16 opens the tap page with the default real_post, so a tap saved from the notebook calls n8n; pass a no-op post there, or tell Ayhan to run src/tap_one.py in his own terminal for the manual check. 2 (should-fix) undo restores board.md from the backup and drops later comm log lines; leave board.md out of undo. 3 (should-fix) running cell 2 again after cell 6 backs up the review CSV with the lane column already in it, so undo no longer removes the lane; skip that backup when the lane column is already there.
+- 2026-12-08 · EO-05 · Claude Code · Review: notebooks/EO-05_beats.ipynb written (builder), checked (reviewer: 1 must-fix, 2 should-fix, all applied: the tap page in the notebook gets a post function that never calls n8n (the manual n8n check runs src/tap_one.py in a terminal); undo no longer restores board.md; the review CSV backup is taken once, before the lane column, and the lane check and undo use it). Ayhan's word: check 9 tests #18 cloud ratings and #18 local + #49 defaults; lane column added to data/layer_review.csv by the notebook (#2 other = vibes only). "1" guess: 8 positions scored from section changes, singer entries, timbal roll ends and bass + congas tumbao on 4 and 8 (WEIGHTS all 1.0, guess); UNSURE_BELOW = 0.15 (guess). Tested on synthetic audio in a scratch copy only; not run on real songs.
+- 2026-12-08 · EO-05 · Claude Code · Risks: the guess is proven on synthetic audio only; 1 vs 5 rests on entries and rolls (tumbao cannot split them); bass = bass + guitar needs pyin to measure #2 guitar under 150 Hz; the space bar and play-from-bar JavaScript were never tried in a browser; beats JSON holds counts 1 to 8 and only the click file marks 2 and 6.
+- 2026-12-08 · EO-05 · Claude Code · Open: should the webhook send N8N_WEBHOOK_SECRET, and under which header (EO-09)? Should cloud layers still default to keep, now that the #2 and #18 ratings drop bells, percussion and woodwind? Builder choices: one tap row per tap (spacing fixes half or double speed); kept kit_kick/ride/crash go to a drums lane; undo moves to data/_removed/ and stems/_removed/.
+- 2026-12-08 · EO-05 · Claude Code · Ayhan answered the open questions: no N8N_WEBHOOK_SECRET for now (tap page sends none); cloud layers keep the default keep. No code change needed; card stays in Review.
