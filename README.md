@@ -23,7 +23,7 @@ Tested on macOS with an Apple chip. Other systems should work but are not tested
 4. `python3.12 -m venv .venv`, then run `notebooks/EO-02_install.ipynb` (it installs `requirements.txt` and checks every tool).
 5. Copy `.env.example` to `.env` and fill in what you use. Optional parts can stay empty:
    - no `MVSEP_API_KEY`: cloud layers are skipped
-   - no `GOOGLE_SHEET_ID`: song maps stay as files
+   - no `AIRTABLE_TOKEN`: song maps stay as files
 6. Put your songs in `audio/` and run `notebooks/EO-03_songs.ipynb` to match them to `data/songs.csv`, or add your own songs with `add_song()`.
 7. Import the workflows from `n8n/`, set `REPO_PATH` once, and run "El Oído: Run all".
 8. Start the practice app: `.venv/bin/python practice/app.py`.
@@ -58,5 +58,5 @@ practice/       practice app
 brand/          logo.png and favicon.png (swap the file to change the logo)
 audio/          your songs (git-ignored)
 stems/          layer files (git-ignored)
-secrets/        Google key file (git-ignored)
+secrets/        private files (git-ignored)
 ```

@@ -7,6 +7,5 @@ soundfile==0.14.0
 pandas==3.1.2
 requests==2.34.2
 python-dotenv==1.2.4
-gspread==6.2.1
 gradio==6.33.0
 ipykernel==7.4.0

@@ -23,3 +23,9 @@ data/_backup/
 data/file_check.csv
 data/rename_log.csv
 data/cloud_log.csv
+
+# Airtable sync hashes (describe your own base)
+data/airtable_sync.csv
+
+# Song maps (hold play links with APP_BASE_URL and Airtable Notes)
+data/results/*_map.json

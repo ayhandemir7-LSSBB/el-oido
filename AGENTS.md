@@ -4,7 +4,7 @@
 Personal app to learn the 54 songs of the Salsanama musicality competition by ear: layers per song, beats and the "1" (On2 counts), breaks and hits, sections, a song map, patterns across songs, and a practice app used on the phone at home. Owner: Ayhan. Cards live in `board.md`, one spec per card in `specs/`.
 
 ## Stack
-Python 3.12 (`.venv`) in VS Code notebooks · Demucs (`htdemucs_6s`) · audio-separator (karaoke, DrumSep) · MVSep API (cloud layers, optional) · librosa · pandas · gspread (Google Sheet, optional) · Gradio (practice app) · n8n self-hosted with npm (Execute Command on)
+Python 3.12 (`.venv`) in VS Code notebooks · Demucs (`htdemucs_6s`) · audio-separator (karaoke, DrumSep) · MVSep API (cloud layers, optional) · librosa · pandas · Airtable (song maps, optional) · Gradio (practice app) · n8n self-hosted with npm (Execute Command on)
 
 ## Run commands
 - Python: `.venv/bin/python`
@@ -24,7 +24,7 @@ practice/       Gradio practice app
 brand/          logo.png, favicon.png (placeholder logo; keep these paths)
 audio/          bought songs, git-ignored
 stems/          layer files, git-ignored
-secrets/        Google key file, git-ignored, off limits
+secrets/        private files, git-ignored, off limits
 .claude/        subagents, guard hook, settings
 ```
 
@@ -41,7 +41,7 @@ secrets/        Google key file, git-ignored, off limits
 - The n8n webhook takes `{"id": N, "force": false, "from_step": null, "skip_cloud": false}`; `from_step` re-runs from that step on (used after the "1" changes); `skip_cloud` skips the cloud layers.
 - New songs come in through `src/songs.py` `add_song()`.
 - Analysis uses the layers chosen by `src/layers.py`: Ayhan's rating in `data/layer_review.csv` first, else the defaults in specs/EO-05.md.
-- Ayhan's fixes always win over guesses on re-runs (review CSVs, shift of the "1", sheet Notes column, Choreo tab).
+- Ayhan's fixes always win over guesses on re-runs (review CSVs, shift of the "1", Airtable Notes fields, Choreo table).
 - One song failing never stops the others; print a clear message.
 
 ## n8n rule
@@ -53,7 +53,7 @@ secrets/        Google key file, git-ignored, off limits
 1. No personal settings in code. Everything personal lives in `.env` (see `.env.example`).
 2. Play links are built from `APP_BASE_URL`.
 3. Every user brings their own music and accounts. Audio, layers and clips never go in git.
-4. Optional parts switch off cleanly: no `MVSEP_API_KEY` means cloud layers SKIP; no `GOOGLE_SHEET_ID` means maps stay files only.
+4. Optional parts switch off cleanly: no `MVSEP_API_KEY` means cloud layers SKIP; no `AIRTABLE_TOKEN` means maps stay files only.
 5. Detect the device (mps, cuda, cpu). Never hard-code one.
 6. Paths are relative to the repo root. n8n exports hold no credentials; `REPO_PATH` is set once at the top.
 
