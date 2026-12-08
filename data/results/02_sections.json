@@ -2,7 +2,7 @@
  "id": 2,
  "duration": 131.75,
  "bars": 50,
- "fixed": false,
+ "fixed": true,
  "sections": [
   {
    "start": 0.0,
@@ -10,9 +10,9 @@
    "start_bar": 1,
    "end_bar": 18,
    "label": "verse",
-   "confidence": 0.94,
+   "confidence": 1.0,
    "lead_instrument": "lead",
-   "source": "guess"
+   "source": "review"
   },
   {
    "start": 48.715,
@@ -22,7 +22,7 @@
    "label": "montuno",
    "confidence": 1.0,
    "lead_instrument": "lead",
-   "source": "guess"
+   "source": "review"
   },
   {
    "start": 68.801,
@@ -30,9 +30,9 @@
    "start_bar": 27,
    "end_bar": 32,
    "label": "solo",
-   "confidence": 0.85,
+   "confidence": 1.0,
    "lead_instrument": "piano",
-   "source": "guess"
+   "source": "review"
   },
   {
    "start": 83.778,
@@ -40,10 +40,9 @@
    "start_bar": 33,
    "end_bar": 39,
    "label": "solo",
-   "confidence": 0.3,
+   "confidence": 1.0,
    "lead_instrument": "piano",
-   "source": "guess",
-   "reason": "no vocals, no strong brass, no instrument clearly on top (4.9 dB, measured)"
+   "source": "review"
   },
   {
    "start": 101.611,
@@ -53,7 +52,7 @@
    "label": "ending",
    "confidence": 1.0,
    "lead_instrument": "piano",
-   "source": "guess"
+   "source": "review"
   }
  ],
  "singer_entries": [
