@@ -10,7 +10,7 @@ Agents move a card up to Review. Only Ayhan sets Approved and Done.
 | EO-03 | Song list + file check | Tue 8 Dec | Approved | notebooks/EO-03_songs.ipynb |
 | EO-04 | Local layers | Wed 9 Dec | Approved | notebooks/EO-04_local_layers.ipynb |
 | EO-04b | Cloud layers (MVSep) | Wed 9 Dec | Approved | notebooks/EO-04b_cloud_layers.ipynb |
-| EO-05 | Beats and the "1" | Wed 9 Dec | Review | notebooks/EO-05_beats.ipynb |
+| EO-05 | Beats and the "1" | Wed 9 Dec | Approved | notebooks/EO-05_beats.ipynb |
 | EO-06 | Breaks and hits | Thu 10 Dec | To do | notebooks/EO-06_events.ipynb |
 | EO-07 | Sections and who leads | Thu 10 Dec | To do | notebooks/EO-07_sections.ipynb |
 | EO-08 | Song map | Thu 10 Dec | To do | notebooks/EO-08_song_map.ipynb |
@@ -57,3 +57,4 @@ Newest at the bottom. Format: `YYYY-MM-DD · card · who · message`
 - 2026-12-08 · EO-05 · Claude Code · Risks: the guess is proven on synthetic audio only; 1 vs 5 rests on entries and rolls (tumbao cannot split them); bass = bass + guitar needs pyin to measure #2 guitar under 150 Hz; the space bar and play-from-bar JavaScript were never tried in a browser; beats JSON holds counts 1 to 8 and only the click file marks 2 and 6.
 - 2026-12-08 · EO-05 · Claude Code · Open: should the webhook send N8N_WEBHOOK_SECRET, and under which header (EO-09)? Should cloud layers still default to keep, now that the #2 and #18 ratings drop bells, percussion and woodwind? Builder choices: one tap row per tap (spacing fixes half or double speed); kept kit_kick/ride/crash go to a drums lane; undo moves to data/_removed/ and stems/_removed/.
 - 2026-12-08 · EO-05 · Claude Code · Ayhan answered the open questions: no N8N_WEBHOOK_SECRET for now (tap page sends none); cloud layers keep the default keep. No code change needed; card stays in Review.
+- 2026-12-08 · EO-05 · Claude Code · Ayhan ran notebooks/EO-05_beats.ipynb: all checks PASS, click files checked; committed (bef1512, notebook without audio, 76 KB); EO-05 set to Approved (recorded on his word). The working copy of the notebook now holds the audio players again (31 MB): clear outputs, do not commit it.
