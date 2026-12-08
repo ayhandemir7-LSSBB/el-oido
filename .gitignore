@@ -22,3 +22,4 @@ data/_backup/
 # Local file lists (describe your own audio files)
 data/file_check.csv
 data/rename_log.csv
+data/cloud_log.csv

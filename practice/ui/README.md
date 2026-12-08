@@ -1,0 +1,78 @@
+# practice/ui: the El Oído look
+
+Design C from the design canvas (locked 8 Dec 2026, decision D13): B's warm cream background, forest green accent, one colour per layer, section colours that rise with the energy of the song.
+
+| File | What it holds |
+|---|---|
+| `theme.py` | Colours, fonts, Gradio theme and CSS. `demo.launch(**theme.LAUNCH, ...)` (Gradio 6 takes theme and css in `launch()`) |
+| `components.py` | One `*_html(...)` function per design piece (plain HTML, easy to check) and one `make_*(...)` function that wraps it in `gr.HTML` with its JavaScript |
+| `mixer.py` | Mute and solo: `make_mix(root, song, lanes)` mixes the chosen lanes with ffmpeg and saves each mix once in `stems/NN/mixes/` |
+| `preview.py` | The two designed screens with sample data, to look at on the laptop and the phone |
+| `sample_map_02.json` | Sample song map for #2: layer spans measured from the reviewed layers; beat grid, first "1", sections and events are guesses. Not analysis results |
+
+## Preview
+```
+.venv/bin/python practice/ui/preview.py
+```
+Laptop: http://localhost:7861 · Phone on the same Wi-Fi: http://your-laptop.local:7861 (no password: preview only, close it after). The player uses your own `audio/02 - ...` file if it is there; mute and solo use your layers in `stems/02/local/` (EO-04).
+
+## Use in practice/app.py (EO-11)
+```python
+from ui import components as ui, theme     # app.py runs from practice/, so "ui" is importable
+
+with gr.Blocks(title="El Oído") as demo:
+    with gr.Tab("Song"):
+        ui.make_static(ui.header_html(logo_url, "El Oído"))
+        title = ui.make_static(ui.song_title_html(song))
+        lanes = ui.make_lanes(song, t, mix_layers=mix_layers)   # Solo and Mute columns beside the lanes
+        player = ui.make_player(song, ui.file_url(audio_path), t)   # t from ?song=N&t=seconds
+        count = ui.make_count(song, t)
+        moments = ui.make_moments(song)
+        count.click(on_shift)        # def on_shift(evt: gr.EventData): evt.action == "shift", evt.delta is -1 or 1
+    with gr.Tab("Practice"):
+        ...
+        answers = ui.make_answers(["break", "mambo", "coro", "hit"])
+        answers.click(on_answer, outputs=[answers, practice_player])   # evt.choice is the picked type
+
+def mix_layers(req):              # the browser calls it by this name, with {"song": id, "lanes": [...]}
+    song = maps[req["song"]]
+    path = mixer.make_mix(ROOT, song, req["lanes"])
+    return ui.file_url(path) if path else ui.file_url(audio_path_of(song))   # None = all lanes on: original file
+
+demo.launch(**theme.LAUNCH, allowed_paths=["audio", "brand", "stems"], auth=...)
+```
+To change song, return new HTML from the `*_html` functions, for example `ui.lanes_html(song)` for `lanes`. Do not restyle the components in app.py; change colours and sizes in `theme.py`.
+
+## Song map fields the UI reads (EO-08 must deliver these)
+| Field | Type | Notes |
+|---|---|---|
+| `id`, `title`, `artist` | int, str, str | |
+| `duration` | float | seconds |
+| `bpm` | float or null | null shows "BPM ?" |
+| `one_confirmed` | bool | "1" confirmed or unsure chip |
+| `beats` | list of float | every beat time in seconds (EO-05) |
+| `one_beat` | int | index in `beats` of the first "1" (after any shift) |
+| `sections` | list of `{name, start, end}` | names with a colour: intro, verse, montuno, mambo, ending; others are sand |
+| `layers` | `{lane: [[start, end], ...]}` | only kept layers; lane names with a colour: lead, coro, brass, congas, timbal, bass, piano, piano2, vibes, other, guitar, maracas, drums (bass = bass + guitar when guitar is bass-pitched, D14); up to 12 lanes |
+| `events` | list of `{time, type, label, detail}` | types with a colour and icon: break, mambo, coro, hit; others use the accent |
+| `mix_lanes` | list of lane names | the lanes that together make the whole song, each layer once (vocals = lead + coro, drums = its kit parts); these get a mute switch |
+| `layer_files` | `{lane: [paths]}` | layer files per lane, relative to the repo root, e.g. `"bass": ["stems/02/local/bass.mp3", "stems/02/local/guitar.mp3"]`; every lane listed here gets S (solo) |
+
+Bars and counts are worked out from `beats` and `one_beat`, so a shift of the "1" moves every bar number without other changes.
+
+## How the pieces work in the browser
+- The player sends an `eo-time` event while it plays; the lanes flow right to left under a fixed playhead and the count card follows.
+- Lanes view: about 4 bars of 8 counts on screen, playhead a third from the left (more of what is coming than what is gone), a faint line on every "1". Change `WINDOW_BARS` and `PLAYHEAD` at the top of `components.py`.
+- The moments list sends `eo-seek`; the player starts on the "1" of the 8-count before the moment's own 8-count (8 to 15 counts to get ready; `LEAD_BARS` in `components.py`). Sheet play links (EO-08) should use the same start: `components.lead_in(song, t)`.
+- −4×8 and −2×8 jump back four or two 8-counts, always landing on a "1".
+- The count card has Hide / Show: folded, it is one line (no numbers, no shift buttons). The choice is kept in that browser (localStorage) and stays when the song changes.
+- Mute and solo: the lanes call `mix_layers` in Python (a Gradio server function) and send `eo-mix`; a second (spare) player loads the mix while the music keeps playing, then takes over at the same point, speed and loop, with no gap. With any solo on, only the soloed lanes play. With all lanes on, the original file plays. A new mix takes a few seconds the first time (3 to 5 s measured on the test machine, likely less on the M5), then it is saved.
+- Muted or soloed, you hear the separated layers added up, not the original recording: close, with a little leftover sound in some layers.
+- Nothing autoplays: iPhone Safari needs a tap, and every play button is one.
+- A phone in dark mode still shows the light design (the dark theme values are set to the light ones).
+
+## Not in this pass
+- Name that song, Flash cards, Draw and Tap the "1" use the theme only (plain Gradio parts in the El Oído colours).
+- The bottom nav from the design is Gradio's tab bar at the top, styled as a segmented control.
+- Logo: `brand/logo.png` as it is; the new logo swap is its own small card.
+- Cloud layers (EO-04b) were separated from the full song, so they overlap the local ones: put them in `layer_files` (solo works) but not in `mix_lanes` (muting them would not remove them from the song).
