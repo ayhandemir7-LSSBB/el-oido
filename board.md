@@ -13,7 +13,7 @@ Agents move a card up to Review. Only Ayhan sets Approved and Done.
 | EO-05 | Beats and the "1" | Wed 9 Dec | Approved | notebooks/EO-05_beats.ipynb |
 | EO-06 | Breaks and hits | Thu 10 Dec | Approved | notebooks/EO-06_events.ipynb |
 | EO-07 | Sections and who leads | Thu 10 Dec | Approved | notebooks/EO-07_sections.ipynb |
-| EO-08 | Song map | Thu 10 Dec | Review | notebooks/EO-08_song_map.ipynb |
+| EO-08 | Song map | Thu 10 Dec | Approved | notebooks/EO-08_song_map.ipynb |
 | EO-09 | n8n workflows (files to import) | Fri 11 Dec | To do | notebooks/EO-09_n8n_workflows.ipynb |
 | EO-10 | Patterns + choreo notes | Fri 11 Dec | To do | notebooks/EO-10_patterns.ipynb |
 | EO-11 | Practice mode | Fri 11 Dec | To do | notebooks/EO-11_practice.ipynb |
@@ -82,3 +82,4 @@ Newest at the bottom. Format: `YYYY-MM-DD · card · who · message`
 - 2026-12-08 · EO-08 · Claude Code · Risks: Airtable field types are a guess (typecast off, so a type mismatch gives HTTP 422 on the first real write); map.json holds play links with APP_BASE_URL and Ayhan's Notes; gspread leaves requirements.txt but stays in .venv and in the EO-02 notebook.
 - 2026-12-08 · EO-08 · Claude Code · Open: map.json in git (links and notes)? #18 has 15 sections, so its 15 Moments are all section starts (no entries or events): OK? First section Moment at 0.0 s gives a Key like 02-0-2-section: OK? Breaks = full stops + rhythm breaks: OK?
 - 2026-12-08 · EO-08 · Claude Code · Ayhan answered the open questions: map.json stays out of git (data/results/*_map.json added to .gitignore, dropped from the notebook's git add; map.md still added); #18 all-section Moments, the 0.0 s first Moment and Breaks = stops + rhythm breaks are fine. Card stays in Review.
+- 2026-12-08 · EO-08 · Claude Code · Ayhan ran notebooks/EO-08_song_map.ipynb: all checks PASS (APP_BASE_URL set in .env, pilots rebuilt with --force; check 5: his #2 Songs note reached map.json; first real write: Songs row 2 + 15 Moments, 5 API calls); committed; EO-08 set to Approved (recorded on his word).
