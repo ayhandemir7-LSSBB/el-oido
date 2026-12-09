@@ -1,0 +1,124 @@
+{
+ "id": 36,
+ "layers": {
+  "local": {
+   "bass": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 88.06
+   },
+   "coro": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 11.64
+   },
+   "drums": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 64.43
+   },
+   "guitar": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 70.59
+   },
+   "kit_crash": {
+    "rating": "drop",
+    "source": "default",
+    "active_pct": 0.0
+   },
+   "kit_hh": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 44.7
+   },
+   "kit_kick": {
+    "rating": "drop",
+    "source": "default",
+    "active_pct": 0.19
+   },
+   "kit_ride": {
+    "rating": "drop",
+    "source": "default",
+    "active_pct": 0.25
+   },
+   "kit_snare": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 25.83
+   },
+   "kit_toms": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 23.64
+   },
+   "lead": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 2.34
+   },
+   "other": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 83.14
+   },
+   "piano": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 3.98
+   },
+   "vocals": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 12.14
+   }
+  },
+  "cloud": {}
+ },
+ "guitar_pitch_hz": 97.9,
+ "coro_vocals_corr": 0.984,
+ "bass_merged": true,
+ "lanes": {
+  "bass": [
+   "stems/36/local/bass.mp3",
+   "stems/36/local/guitar.mp3"
+  ],
+  "coro": [
+   "stems/36/local/coro.mp3"
+  ],
+  "maracas": [
+   "stems/36/local/kit_hh.mp3"
+  ],
+  "timbal": [
+   "stems/36/local/kit_snare.mp3",
+   "stems/36/local/kit_toms.mp3"
+  ],
+  "lead": [
+   "stems/36/local/lead.mp3"
+  ],
+  "other": [
+   "stems/36/local/other.mp3"
+  ],
+  "piano": [
+   "stems/36/local/piano.mp3"
+  ]
+ },
+ "mix_lanes": [
+  "bass",
+  "coro",
+  "maracas",
+  "timbal",
+  "lead",
+  "other",
+  "piano"
+ ],
+ "solo_lanes": [],
+ "flags": [
+  {
+   "layer": "coro",
+   "reason": "coro an almost-copy of vocals (envelope correlation 0.98, measured)"
+  }
+ ],
+ "check_layers": true,
+ "labels": "active_pct, guitar_pitch_hz and coro_vocals_corr are measured; ratings with source default or silent are guesses"
+}

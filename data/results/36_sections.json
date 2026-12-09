@@ -1,0 +1,241 @@
+{
+ "id": 36,
+ "duration": 186.665,
+ "bars": 66,
+ "fixed": false,
+ "sections": [
+  {
+   "start": 0.0,
+   "end": 14.721,
+   "start_bar": 1,
+   "end_bar": 5,
+   "label": "intro",
+   "confidence": 1.0,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 14.721,
+   "end": 55.194,
+   "start_bar": 6,
+   "end_bar": 19,
+   "label": "intro",
+   "confidence": 0.64,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 55.194,
+   "end": 102.98,
+   "start_bar": 20,
+   "end_bar": 36,
+   "label": "intro",
+   "confidence": 0.56,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 102.98,
+   "end": 114.173,
+   "start_bar": 37,
+   "end_bar": 40,
+   "label": "montuno",
+   "confidence": 0.3,
+   "lead_instrument": "other",
+   "source": "guess",
+   "reason": "lead and coro sing but do not take clear turns"
+  },
+  {
+   "start": 114.173,
+   "end": 125.179,
+   "start_bar": 41,
+   "end_bar": 44,
+   "label": "solo",
+   "confidence": 0.83,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 125.179,
+   "end": 136.208,
+   "start_bar": 45,
+   "end_bar": 48,
+   "label": "montuno",
+   "confidence": 0.3,
+   "lead_instrument": "other",
+   "source": "guess",
+   "reason": "lead and coro sing but do not take clear turns"
+  },
+  {
+   "start": 136.208,
+   "end": 152.648,
+   "start_bar": 49,
+   "end_bar": 54,
+   "label": "solo",
+   "confidence": 0.91,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 152.648,
+   "end": 163.561,
+   "start_bar": 55,
+   "end_bar": 58,
+   "label": "montuno",
+   "confidence": 0.3,
+   "lead_instrument": "coro",
+   "source": "guess",
+   "reason": "lead and coro sing but do not take clear turns"
+  },
+  {
+   "start": 163.561,
+   "end": 186.665,
+   "start_bar": 59,
+   "end_bar": 66,
+   "label": "ending",
+   "confidence": 1.0,
+   "lead_instrument": "other",
+   "source": "guess"
+  }
+ ],
+ "singer_entries": [
+  {
+   "who": "coro",
+   "time": 88.654,
+   "bar": 31,
+   "count": "8"
+  },
+  {
+   "who": "lead",
+   "time": 102.98,
+   "bar": 37,
+   "count": "1"
+  },
+  {
+   "who": "coro",
+   "time": 103.329,
+   "bar": 37,
+   "count": "2"
+  },
+  {
+   "who": "coro",
+   "time": 124.157,
+   "bar": 44,
+   "count": "6"
+  },
+  {
+   "who": "lead",
+   "time": 125.179,
+   "bar": 45,
+   "count": "1"
+  },
+  {
+   "who": "lead",
+   "time": 133.097,
+   "bar": 47,
+   "count": "8"
+  },
+  {
+   "who": "coro",
+   "time": 152.3,
+   "bar": 54,
+   "count": "8"
+  },
+  {
+   "who": "lead",
+   "time": 155.016,
+   "bar": 55,
+   "count": "8"
+  }
+ ],
+ "call_response": [
+  {
+   "section_start_bar": 37,
+   "turns": [
+    {
+     "who": "lead",
+     "start": 102.98,
+     "bar": 37,
+     "count": "1",
+     "counts": 2
+    },
+    {
+     "who": "coro",
+     "start": 103.7,
+     "bar": 37,
+     "count": "3",
+     "counts": 27
+    }
+   ],
+   "usual": {
+    "lead": 2,
+    "coro": 27
+   },
+   "text": "lead every 2 counts, coro every 27 counts (median turn length)"
+  },
+  {
+   "section_start_bar": 45,
+   "turns": [
+    {
+     "who": "coro",
+     "start": 125.527,
+     "bar": 45,
+     "count": "2",
+     "counts": 28
+    }
+   ],
+   "usual": {
+    "lead": null,
+    "coro": 28
+   },
+   "text": "coro every 28 counts (median turn length)"
+  },
+  {
+   "section_start_bar": 55,
+   "turns": [
+    {
+     "who": "coro",
+     "start": 152.648,
+     "bar": 55,
+     "count": "1",
+     "counts": 29
+    }
+   ],
+   "usual": {
+    "lead": null,
+    "coro": 29
+   },
+   "text": "coro every 29 counts (median turn length)"
+  }
+ ],
+ "usual_turns": {
+  "lead": 2,
+  "coro": 28,
+  "text": "lead every 2 counts, coro every 28 counts (median turn length)"
+ },
+ "thresholds": {
+  "FLOOR_DB": -40,
+  "PLAY_DB": -30,
+  "NOVELTY_BARS": 4,
+  "PEAK_BARS": 2,
+  "NOVELTY_DB": 5,
+  "PULL_BARS": 1,
+  "PULL_TYPES": [
+   "stop",
+   "break",
+   "roll"
+  ],
+  "ROLL_ON_1_ONLY": true,
+  "MIN_BARS": 4,
+  "VOCAL_SHARE": 0.25,
+  "BRASS_SHARE": 0.5,
+  "BRASS_DB": -20,
+  "ON_TOP_DB": 6,
+  "ENTRY_QUIET_BARS": 2,
+  "TURN_GAP_BEATS": 4,
+  "MIN_TURN_BEATS": 2,
+  "MIN_TURNS": 2,
+  "LOW_CONFIDENCE": 0.5
+ },
+ "labels": "times, bars, levels, singer entries, turns and lead instrument are measured from the layers; boundaries, section labels and confidence are guesses until Ayhan's review (source review = his)"
+}
