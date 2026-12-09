@@ -1,0 +1,366 @@
+{
+ "id": 51,
+ "duration": 251.226,
+ "bars": 147,
+ "fixed": false,
+ "sections": [
+  {
+   "start": 0.0,
+   "end": 11.111,
+   "start_bar": 1,
+   "end_bar": 6,
+   "label": "montuno",
+   "confidence": 0.3,
+   "lead_instrument": "coro",
+   "source": "guess",
+   "reason": "lead and coro sing but do not take clear turns"
+  },
+  {
+   "start": 11.111,
+   "end": 25.681,
+   "start_bar": 7,
+   "end_bar": 15,
+   "label": "verse",
+   "confidence": 0.89,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 25.681,
+   "end": 35.701,
+   "start_bar": 16,
+   "end_bar": 21,
+   "label": "montuno",
+   "confidence": 0.3,
+   "lead_instrument": "lead",
+   "source": "guess",
+   "reason": "lead and coro sing but do not take clear turns"
+  },
+  {
+   "start": 35.701,
+   "end": 50.213,
+   "start_bar": 22,
+   "end_bar": 30,
+   "label": "verse",
+   "confidence": 0.72,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 50.213,
+   "end": 64.9,
+   "start_bar": 31,
+   "end_bar": 39,
+   "label": "montuno",
+   "confidence": 0.75,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 64.9,
+   "end": 94.888,
+   "start_bar": 40,
+   "end_bar": 57,
+   "label": "solo",
+   "confidence": 1.0,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 94.888,
+   "end": 105.14,
+   "start_bar": 58,
+   "end_bar": 63,
+   "label": "montuno",
+   "confidence": 0.5,
+   "lead_instrument": "coro",
+   "source": "guess"
+  },
+  {
+   "start": 105.14,
+   "end": 123.681,
+   "start_bar": 64,
+   "end_bar": 74,
+   "label": "solo",
+   "confidence": 0.3,
+   "lead_instrument": "other",
+   "source": "guess",
+   "reason": "no vocals, no strong brass, no instrument clearly on top (4.9 dB, measured)"
+  },
+  {
+   "start": 123.681,
+   "end": 140.376,
+   "start_bar": 75,
+   "end_bar": 84,
+   "label": "solo",
+   "confidence": 0.96,
+   "lead_instrument": "piano",
+   "source": "guess"
+  },
+  {
+   "start": 140.376,
+   "end": 158.604,
+   "start_bar": 85,
+   "end_bar": 95,
+   "label": "solo",
+   "confidence": 0.3,
+   "lead_instrument": "other",
+   "source": "guess",
+   "reason": "no vocals, no strong brass, no instrument clearly on top (3.6 dB, measured)"
+  },
+  {
+   "start": 158.604,
+   "end": 180.349,
+   "start_bar": 96,
+   "end_bar": 108,
+   "label": "solo",
+   "confidence": 0.73,
+   "lead_instrument": "piano",
+   "source": "guess"
+  },
+  {
+   "start": 180.349,
+   "end": 215.388,
+   "start_bar": 109,
+   "end_bar": 129,
+   "label": "solo",
+   "confidence": 1.0,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 215.388,
+   "end": 239.212,
+   "start_bar": 130,
+   "end_bar": 143,
+   "label": "solo",
+   "confidence": 1.0,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 239.212,
+   "end": 251.226,
+   "start_bar": 144,
+   "end_bar": 147,
+   "label": "ending",
+   "confidence": 0.97,
+   "lead_instrument": "piano",
+   "source": "guess"
+  }
+ ],
+ "singer_entries": [
+  {
+   "who": "coro",
+   "time": 3.135,
+   "bar": 2,
+   "count": "3"
+  },
+  {
+   "who": "lead",
+   "time": 8.858,
+   "bar": 5,
+   "count": "7"
+  },
+  {
+   "who": "coro",
+   "time": 26.285,
+   "bar": 16,
+   "count": "4"
+  },
+  {
+   "who": "coro",
+   "time": 49.203,
+   "bar": 30,
+   "count": "4"
+  },
+  {
+   "who": "lead",
+   "time": 94.668,
+   "bar": 57,
+   "count": "8"
+  },
+  {
+   "who": "coro",
+   "time": 94.668,
+   "bar": 57,
+   "count": "8"
+  },
+  {
+   "who": "coro",
+   "time": 230.365,
+   "bar": 138,
+   "count": "8"
+  }
+ ],
+ "call_response": [
+  {
+   "section_start_bar": 1,
+   "turns": [
+    {
+     "who": "coro",
+     "start": 3.135,
+     "bar": 2,
+     "count": "3",
+     "counts": 37
+    }
+   ],
+   "usual": {
+    "lead": null,
+    "coro": 37
+   },
+   "text": "coro every 37 counts (median turn length)"
+  },
+  {
+   "section_start_bar": 16,
+   "turns": [
+    {
+     "who": "lead",
+     "start": 25.681,
+     "bar": 16,
+     "count": "1",
+     "counts": 26
+    },
+    {
+     "who": "coro",
+     "start": 31.068,
+     "bar": 19,
+     "count": "3",
+     "counts": 6
+    },
+    {
+     "who": "lead",
+     "start": 32.287,
+     "bar": 20,
+     "count": "1",
+     "counts": 16
+    }
+   ],
+   "usual": {
+    "lead": 21,
+    "coro": 6
+   },
+   "text": "lead every 21 counts, coro every 6 counts (median turn length)"
+  },
+  {
+   "section_start_bar": 31,
+   "turns": [
+    {
+     "who": "lead",
+     "start": 50.213,
+     "bar": 31,
+     "count": "1",
+     "counts": 12
+    },
+    {
+     "who": "coro",
+     "start": 52.698,
+     "bar": 32,
+     "count": "5",
+     "counts": 9
+    },
+    {
+     "who": "lead",
+     "start": 54.613,
+     "bar": 33,
+     "count": "6",
+     "counts": 2
+    },
+    {
+     "who": "lead",
+     "start": 56.436,
+     "bar": 34,
+     "count": "7",
+     "counts": 5
+    },
+    {
+     "who": "coro",
+     "start": 57.446,
+     "bar": 35,
+     "count": "4",
+     "counts": 13
+    },
+    {
+     "who": "coro",
+     "start": 61.277,
+     "bar": 37,
+     "count": "7",
+     "counts": 18
+    }
+   ],
+   "usual": {
+    "lead": 5,
+    "coro": 13
+   },
+   "text": "lead every 5 counts, coro every 13 counts (median turn length)"
+  },
+  {
+   "section_start_bar": 58,
+   "turns": [
+    {
+     "who": "coro",
+     "start": 94.888,
+     "bar": 58,
+     "count": "1",
+     "counts": 11
+    },
+    {
+     "who": "lead",
+     "start": 97.315,
+     "bar": 59,
+     "count": "4",
+     "counts": 5
+    },
+    {
+     "who": "lead",
+     "start": 99.405,
+     "bar": 60,
+     "count": "6",
+     "counts": 2
+    },
+    {
+     "who": "coro",
+     "start": 99.846,
+     "bar": 60,
+     "count": "8",
+     "counts": 15
+    }
+   ],
+   "usual": {
+    "lead": 4,
+    "coro": 13
+   },
+   "text": "lead every 4 counts, coro every 13 counts (median turn length)"
+  }
+ ],
+ "usual_turns": {
+  "lead": 5,
+  "coro": 13,
+  "text": "lead every 5 counts, coro every 13 counts (median turn length)"
+ },
+ "thresholds": {
+  "FLOOR_DB": -40,
+  "PLAY_DB": -30,
+  "NOVELTY_BARS": 4,
+  "PEAK_BARS": 2,
+  "NOVELTY_DB": 5,
+  "PULL_BARS": 1,
+  "PULL_TYPES": [
+   "stop",
+   "break",
+   "roll"
+  ],
+  "ROLL_ON_1_ONLY": true,
+  "MIN_BARS": 4,
+  "VOCAL_SHARE": 0.25,
+  "BRASS_SHARE": 0.5,
+  "BRASS_DB": -20,
+  "ON_TOP_DB": 6,
+  "ENTRY_QUIET_BARS": 2,
+  "TURN_GAP_BEATS": 4,
+  "MIN_TURN_BEATS": 2,
+  "MIN_TURNS": 2,
+  "LOW_CONFIDENCE": 0.5
+ },
+ "labels": "times, bars, levels, singer entries, turns and lead instrument are measured from the layers; boundaries, section labels and confidence are guesses until Ayhan's review (source review = his)"
+}

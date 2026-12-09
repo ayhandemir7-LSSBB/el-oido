@@ -1,0 +1,119 @@
+{
+ "id": 51,
+ "layers": {
+  "local": {
+   "bass": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 32.05
+   },
+   "coro": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 12.76
+   },
+   "drums": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 80.15
+   },
+   "guitar": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 86.04
+   },
+   "kit_crash": {
+    "rating": "drop",
+    "source": "default",
+    "active_pct": 0.33
+   },
+   "kit_hh": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 47.75
+   },
+   "kit_kick": {
+    "rating": "drop",
+    "source": "default",
+    "active_pct": 4.71
+   },
+   "kit_ride": {
+    "rating": "drop",
+    "source": "default",
+    "active_pct": 2.5
+   },
+   "kit_snare": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 33.11
+   },
+   "kit_toms": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 42.69
+   },
+   "lead": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 16.61
+   },
+   "other": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 59.63
+   },
+   "piano": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 65.76
+   },
+   "vocals": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 22.39
+   }
+  },
+  "cloud": {}
+ },
+ "guitar_pitch_hz": 97.4,
+ "coro_vocals_corr": 0.531,
+ "bass_merged": true,
+ "lanes": {
+  "bass": [
+   "stems/51/local/bass.mp3",
+   "stems/51/local/guitar.mp3"
+  ],
+  "coro": [
+   "stems/51/local/coro.mp3"
+  ],
+  "maracas": [
+   "stems/51/local/kit_hh.mp3"
+  ],
+  "timbal": [
+   "stems/51/local/kit_snare.mp3",
+   "stems/51/local/kit_toms.mp3"
+  ],
+  "lead": [
+   "stems/51/local/lead.mp3"
+  ],
+  "other": [
+   "stems/51/local/other.mp3"
+  ],
+  "piano": [
+   "stems/51/local/piano.mp3"
+  ]
+ },
+ "mix_lanes": [
+  "bass",
+  "coro",
+  "maracas",
+  "timbal",
+  "lead",
+  "other",
+  "piano"
+ ],
+ "solo_lanes": [],
+ "flags": [],
+ "check_layers": false,
+ "labels": "active_pct, guitar_pitch_hz and coro_vocals_corr are measured; ratings with source default or silent are guesses"
+}

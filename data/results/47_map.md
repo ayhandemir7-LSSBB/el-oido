@@ -1,6 +1,6 @@
 # 47 Ven · Anthony Cruz
 
-BPM 186.2 (measured) · length 4:01 · "1" confirmed (tap) · status Map ready
+BPM 186.2 (measured) · length 4:01 · "1" confirmed (shift) · status Map ready
 First vocal: 0:15 · mambo at: none · breaks: 15
 Call and response: lead every 9 counts, coro every 6 counts (median turn length)
 Notes: none
