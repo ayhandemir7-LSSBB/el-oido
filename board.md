@@ -17,8 +17,8 @@ Agents move a card up to Review. Only Ayhan sets Approved and Done.
 | EO-09 | n8n workflows (files to import) | Fri 11 Dec | Approved | notebooks/EO-09_n8n_workflows.ipynb |
 | EO-10 | Patterns + choreo notes | Fri 11 Dec | Approved | notebooks/EO-10_patterns.ipynb |
 | EO-11 | Practice mode | Fri 11 Dec | Approved | notebooks/EO-11_practice.ipynb |
-| EO-12 | Add a song from the app | Sat 12 Dec or later | Review | notebooks/EO-12_add_song.ipynb |
-| EO-13 | Lyrics, wide layout, lane levels, no cloud on new songs | Wed 9 Dec | Review | notebooks/EO-13_lyrics.ipynb |
+| EO-12 | Add a song from the app | Sat 12 Dec or later | Approved | notebooks/EO-12_add_song.ipynb |
+| EO-13 | Lyrics, wide layout, lane levels, no cloud on new songs | Wed 9 Dec | Approved | notebooks/EO-13_lyrics.ipynb |
 | CHG-01 | n8n out of notebooks | Tue 8 Dec | Approved | notebooks/CHG-01_n8n_rule.ipynb |
 | CHG-02 | Layer choice for new songs (spec edits) | Tue 8 Dec | Approved | notebooks/CHG-02_layer_rule.ipynb |
 | CHG-03 | Docs refresh | Tue 8 Dec | Approved | notebooks/CHG-03_docs.ipynb |
@@ -151,3 +151,5 @@ Newest at the bottom. Format: `YYYY-MM-DD · card · who · message`
 - 2026-12-09 · EO-13 · Claude Code · Risks: Whisper on salsa vocals with music bleed will mishear lines; translation is per segment, so some lines show no English; levels change the look of every lane; check 4 rebuilds #2's map, and 02_map.md changes because the committed map predates the committed shift of the "1"; Add a song finishes on map done, so a failing lyrics step can still make n8n reply failed after the app said done.
 - 2026-12-09 · EO-13 · Claude Code · Open: add LYRICS_MODEL to .env.example (outside this card's files)? data/one_fixes.csv has an uncommitted row; commit practice/ui first (its own commit).
 - 2026-12-09 · EO-13 · Claude Code · Ayhan said yes: LYRICS_MODEL=medium added to .env.example (lyrics block, before Airtable). Add .env.example to the EO-13 git add.
+- 2026-12-09 · EO-13 · Claude Code · Ayhan ran notebooks/EO-13_lyrics.ipynb, ran lyrics for #2, #5, #18 and #49 (all done, model medium: 42, 56, 113 and 98 lines, files git-ignored), re-imported and saved Run song in n8n, did the manual checks and committed (b92444f, practice/ui in the same commit); EO-13 set to Approved (recorded on his word).
+- 2026-12-09 · EO-12 · Claude Code · Ayhan approved all cards in Review: EO-12 set to Approved (recorded on his word). Every card on the board is now Approved.
