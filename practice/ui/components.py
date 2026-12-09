@@ -7,7 +7,7 @@ How the pieces talk to each other in the browser:
 - the player sends an "eo-time" event while it plays; the lanes flow and the count card follow it
 - the moments list sends an "eo-seek" event; the player jumps there (lead_in) and plays
 - the song map (overview) sends "eo-seek" too, to the "1" of the 8-count tapped, and its playhead follows "eo-time"
-- a player in a hidden tab ignores "eo-seek", so the Song tab and Draw can each have a player
+- a player in a hidden tab ignores "eo-seek" and "eo-mix", so the Song tab and Draw can each have a player
 - the lanes (mute and solo) call Python's mix_layers() and send an "eo-mix" event; the player swaps to that mix
 - the count card (shift the "1") and the answer grid send a click event to Python with trigger()
 """
@@ -444,6 +444,7 @@ element.addEventListener('loadedmetadata', (e) => {     // a new song opens at i
   opened = b; loop = null; a.currentTime = parseFloat(b.dataset.t) || 0;
 }, true);
 window.addEventListener('eo-mix', (e) => {
+  if (!element.offsetParent) return;                         // a player in a hidden tab keeps its own song
   const a = audio(), s = spare(), b = box(); if (!a || !s || !b) return;
   b.classList.toggle('mixing', !!e.detail.pending);
   b.classList.toggle('mix-error', !!e.detail.error);

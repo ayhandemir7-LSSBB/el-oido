@@ -65,7 +65,7 @@ Bars and counts are worked out from `beats` and `one_beat`, so a shift of the "1
 - The player sends an `eo-time` event while it plays; the lanes flow right to left under a fixed playhead and the count card follows.
 - Lanes view: about 4 bars of 8 counts on screen, playhead a third from the left (more of what is coming than what is gone), a faint line on every "1". Change `WINDOW_BARS` and `PLAYHEAD` at the top of `components.py`.
 - The song map (`make_overview`) shows the whole song: section blocks with their first bar, moments (rhythm break, coro in, mambo), big hits, one thin row per lane, a time ruler and a playhead that follows `eo-time`. A tap sends `eo-seek` to the "1" of the 8-count tapped.
-- A player in a hidden tab ignores `eo-seek`, so the Song tab and Draw can each have a player and a song map.
+- A player in a hidden tab ignores `eo-seek` and `eo-mix`, so the Song tab and Draw can each have a player and a song map, and Solo or Mute on Song never changes the Draw player's song.
 - The moments list sends `eo-seek`; the player starts on the "1" of the 8-count before the moment's own 8-count (8 to 15 counts to get ready; `LEAD_BARS` in `components.py`). Airtable play links (EO-08) should use the same start: `components.lead_in(song, t)`.
 - −4×8 and −2×8 jump back four or two 8-counts, always landing on a "1".
 - The count card has Hide / Show: folded, it is one line (no numbers, no shift buttons). The choice is kept in that browser (localStorage) and stays when the song changes.
