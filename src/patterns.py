@@ -2,6 +2,7 @@
 
 Input: every data/results/NN_map.json (Ayhan's Notes are already inside). No audio and no new analysis: only the
 maps' own fields (bpm, duration, first_vocal, mambo_at, sections, events, usual_turns, beats).
+Sections (D22): neighbouring sections with the same label count as one (practice/ui/components.merged_sections).
 Output: data/results/patterns.json and data/results/patterns.md. No timestamps: the same maps give the same bytes.
 Airtable (optional, decision D20; empty AIRTABLE_TOKEN = SKIP): reads Songs and Choreo, writes the 4 Songs fields
 (Tempo group, Shape, Similar songs, Standouts) only on rows whose values changed, and fills Choreo Play only where it
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent   # repo root (src/ is one level d
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "practice"))
 from song_map import BATCH, SONGS_TABLE, Airtable, make_send, play_link   # EO-08 helpers (same link rule)
-from ui.components import bar_count, clock, lead_in                      # D7: play starts one 8-count early
+from ui.components import bar_count, clock, lead_in, merged_sections     # D7 play start; D22 section blocks
 
 RESULTS = ROOT / "data" / "results"
 CHOREO_TABLE = "tblevYIKrCzNAbt1d"
@@ -101,7 +102,7 @@ def candidates(m):
     for e in sorted(m["events"], key=lambda e: (-(e.get("strength") or 0), e["time"])):   # strongest first
         if e["kind"] in words and e["kind"] not in found:
             found[e["kind"]] = (e["time"], words[e["kind"]])
-    for s in m["sections"]:
+    for s in merged_sections(m):   # D22: one block per run of the same label
         if s["label"] in ("mambo", "solo"):
             found.setdefault(f"section:{s['label']}", (s["start"], f"{s['label']} (lead: {s['lead_instrument']})"))
         if s["lead_instrument"] not in ("lead", "coro", "none"):
@@ -173,7 +174,7 @@ def patterns(maps, base_url):
     # Break habits: the count each stop or break lands on, and how many sit in the last bar before a new section
     positions, before_new = Counter(), 0
     for m in maps:
-        starts = {s["start_bar"] for s in m["sections"][1:]}
+        starts = {s["start_bar"] for s in merged_sections(m)[1:]}   # D22: a new block, not a new part
         for e in stops(m):
             positions[e["count"]] += 1
             before_new += (e["bar"] + 1) in starts

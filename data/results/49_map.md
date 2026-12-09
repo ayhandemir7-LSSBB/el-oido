@@ -7,7 +7,7 @@ Notes: none
 
 One line per 8-count: bar | counts, (2) and (6) marked | what happens at which count (& = between counts).
 
-## verse · bars 1-8 · 0:00 · lead: brass
+## verse · bars 1-26 · 0:00 · lead: brass
 0 | 1 (2) 3 4 5 (6) 7 8 | roll on 8
 1 | 1 (2) 3 4 5 (6) 7 8 | hit on 1 · roll on 3 · hit on 4 · lead in on 5 · roll on 5 · roll on 7 · hit on 7&
 2 | 1 (2) 3 4 5 (6) 7 8 | roll on 3 · roll on 6 · hit on 7
@@ -17,8 +17,6 @@ One line per 8-count: bar | counts, (2) and (6) marked | what happens at which c
 6 | 1 (2) 3 4 5 (6) 7 8 | roll on 2 · hit on 3 · roll on 5 · roll on 7 · hit on 8&
 7 | 1 (2) 3 4 5 (6) 7 8 | roll on 1 · hit on 5 · roll on 8
 8 | 1 (2) 3 4 5 (6) 7 8 | hit on 1 · roll on 2 · hit on 3 · roll on 5
-
-## verse · bars 9-26 · 0:25 · lead: brass
 9 | 1 (2) 3 4 5 (6) 7 8 | roll on 1 · lead in on 2 · roll on 5 · hit on 5
 10 | 1 (2) 3 4 5 (6) 7 8 | roll on 3 · roll on 8
 11 | 1 (2) 3 4 5 (6) 7 8 | hit on 3 · roll on 8
@@ -38,7 +36,7 @@ One line per 8-count: bar | counts, (2) and (6) marked | what happens at which c
 25 | 1 (2) 3 4 5 (6) 7 8 | roll on 1 · roll on 4 · roll on 8
 26 | 1 (2) 3 4 5 (6) 7 8 | coro in on 3 · lead in on 3
 
-## montuno · bars 27-39 · 1:17 · lead: coro
+## montuno · bars 27-51 · 1:17 · lead: coro
 27 | 1 (2) 3 4 5 (6) 7 8 |
 28 | 1 (2) 3 4 5 (6) 7 8 | hit on 2
 29 | 1 (2) 3 4 5 (6) 7 8 | hit on 2&
@@ -52,8 +50,6 @@ One line per 8-count: bar | counts, (2) and (6) marked | what happens at which c
 37 | 1 (2) 3 4 5 (6) 7 8 |
 38 | 1 (2) 3 4 5 (6) 7 8 | bass out on 6
 39 | 1 (2) 3 4 5 (6) 7 8 | hit on 5 · hit on 6 · break on 8
-
-## montuno · bars 40-51 · 1:55 · lead: lead
 40 | 1 (2) 3 4 5 (6) 7 8 | roll on 5 · roll on 7
 41 | 1 (2) 3 4 5 (6) 7 8 | roll on 2 · roll on 6
 42 | 1 (2) 3 4 5 (6) 7 8 | roll on 3 · roll on 7
@@ -109,7 +105,7 @@ One line per 8-count: bar | counts, (2) and (6) marked | what happens at which c
 86 | 1 (2) 3 4 5 (6) 7 8 | roll on 2 · roll on 7
 87 | 1 (2) 3 4 5 (6) 7 8 | roll on 4 · roll on 8
 
-## montuno · bars 88-96 · 4:20 · lead: piano
+## montuno · bars 88-130 · 4:20 · lead: piano
 88 | 1 (2) 3 4 5 (6) 7 8 | roll on 2 · roll on 6
 89 | 1 (2) 3 4 5 (6) 7 8 | roll on 5 · roll on 8
 90 | 1 (2) 3 4 5 (6) 7 8 | hit on 4 · roll on 5
@@ -119,16 +115,12 @@ One line per 8-count: bar | counts, (2) and (6) marked | what happens at which c
 94 | 1 (2) 3 4 5 (6) 7 8 | coro in on 1 · hit on 1 · break on 2 · bass out on 3 · lead in on 7
 95 | 1 (2) 3 4 5 (6) 7 8 |
 96 | 1 (2) 3 4 5 (6) 7 8 | hit on 8&
-
-## montuno · bars 97-102 · 4:47 · lead: coro
 97 | 1 (2) 3 4 5 (6) 7 8 | roll on 3 · roll on 8
 98 | 1 (2) 3 4 5 (6) 7 8 |
 99 | 1 (2) 3 4 5 (6) 7 8 | roll on 3 · hit on 5 · hit on 7 · bass out on 8 · break on 8
 100 | 1 (2) 3 4 5 (6) 7 8 | stop on 4&
 101 | 1 (2) 3 4 5 (6) 7 8 | stop on 2
 102 | 1 (2) 3 4 5 (6) 7 8 | hit on 6
-
-## montuno · bars 103-111 · 5:05 · lead: lead
 103 | 1 (2) 3 4 5 (6) 7 8 |
 104 | 1 (2) 3 4 5 (6) 7 8 | roll on 4
 105 | 1 (2) 3 4 5 (6) 7 8 | hit on 5 · bass out on 6 · break on 6
@@ -138,8 +130,6 @@ One line per 8-count: bar | counts, (2) and (6) marked | what happens at which c
 109 | 1 (2) 3 4 5 (6) 7 8 |
 110 | 1 (2) 3 4 5 (6) 7 8 | roll on 7
 111 | 1 (2) 3 4 5 (6) 7 8 | bass out on 4 · break on 4 · stop on 4&
-
-## montuno · bars 112-119 · 5:31 · lead: brass
 112 | 1 (2) 3 4 5 (6) 7 8 |
 113 | 1 (2) 3 4 5 (6) 7 8 |
 114 | 1 (2) 3 4 5 (6) 7 8 |
@@ -148,8 +138,6 @@ One line per 8-count: bar | counts, (2) and (6) marked | what happens at which c
 117 | 1 (2) 3 4 5 (6) 7 8 |
 118 | 1 (2) 3 4 5 (6) 7 8 | hit on 2&
 119 | 1 (2) 3 4 5 (6) 7 8 |
-
-## montuno · bars 120-130 · 5:55 · lead: brass
 120 | 1 (2) 3 4 5 (6) 7 8 | hit on 8
 121 | 1 (2) 3 4 5 (6) 7 8 |
 122 | 1 (2) 3 4 5 (6) 7 8 | roll on 1

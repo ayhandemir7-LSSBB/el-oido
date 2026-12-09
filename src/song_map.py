@@ -10,6 +10,8 @@ Files (no new analysis): reads NN_beats.json and NN_layers.json (EO-05), NN_even
     under 1 bar are merged. This is the one measurement of this step (labelled measured).
   - Play links: APP_BASE_URL/?song=N&t=start, start = practice/ui/components.lead_in (the "1" of the 8-count
     before the moment's own 8-count).
+  - Sections (D22): neighbouring sections with the same label become one section (practice/ui/components.merged_sections)
+    in map.json, map.md and the Moments; NN_sections.json stays raw. lead_instruments keeps one row per raw part.
 Airtable (optional, decision D18; empty AIRTABLE_TOKEN = SKIP): reads this song's Songs row and Moments first
 (their Notes go into map.json, Notes are never written), then upserts the Songs row and at most 15 Moments.
 Writes only when the rows changed (hash in data/airtable_sync.csv) or with --force. All HTTP goes through send().
@@ -36,7 +38,7 @@ import events as ev
 import layers
 import sections as sc
 from split_local import find_audio
-from ui.components import lead_in   # same start rule as the practice app's play buttons
+from ui.components import lead_in, merged_sections   # same start rule and section blocks as the practice app
 
 RESULTS = ROOT / "data" / "results"
 SONGS_CSV = ROOT / "data" / "songs.csv"
@@ -162,13 +164,23 @@ def input_paths(song_id):
             "events (EO-06)": ev.result_path(song_id), "sections (EO-07)": sc.result_path(song_id)}
 
 
+def merge_sections(parts):
+    # D22: neighbouring sections with the same label become one section (the practice app's merged_sections).
+    # The block keeps its first part's fields (lead, confidence, source) and ends where its last part ends.
+    blocks = merged_sections({"sections": [dict(s, name=s["label"]) for s in parts]})
+    for s in blocks:
+        s["end_bar"] = next(p["end_bar"] for p in parts if p["end"] == s["end"])
+    return blocks
+
+
 def build_map(song_id, notes, base_url, events_csv=EVENTS_CSV, sections_csv=SECTIONS_CSV):
     b, lay, evs, sec = [json.loads(p.read_text(encoding="utf-8")) for p in input_paths(song_id).values()]
     title, artist = song_info(song_id)
     grid = (b["beats"], b["counts"], b["one_beat"])
     bar_len = 8 * float(np.median(np.diff(b["beats"])))
     events, rejected, n_event_fixes = apply_event_review(song_id, evs["events"], evs["rejected"], grid, events_csv)
-    sections, sections_fixed = apply_section_review(song_id, sec, b["beats"], b["one_beat"], sections_csv)
+    parts, sections_fixed = apply_section_review(song_id, sec, b["beats"], b["one_beat"], sections_csv)
+    sections = merge_sections(parts)   # D22: one section per run of the same label
     entries = sec["singer_entries"]
 
     # Events for the practice app: its 4 types where they fit, the original type in detail and in kind
@@ -192,9 +204,9 @@ def build_map(song_id, notes, base_url, events_csv=EVENTS_CSV, sections_csv=SECT
         "id": song_id, "title": title, "artist": artist, "duration": sec["duration"], "bpm": b["bpm_median"],
         "one_confirmed": b["one_source"] in ("tap", "shift"), "one_source": b["one_source"], "one_unsure": b["unsure"],
         "beats": b["beats"], "counts": b["counts"], "one_beat": b["one_beat"],
-        "sections": [dict(s, name=s["label"]) for s in sections],
+        "sections": sections,
         "lead_instruments": [{"start_bar": s["start_bar"], "section": s["label"], "lead": s["lead_instrument"]}
-                             for s in sections],
+                             for s in parts],   # one row per raw part: a lead change inside a block stays visible
         "events": ui_events, "rejected_events": rejected,
         "singer_entries": entries, "call_response": sec["call_response"], "usual_turns": sec["usual_turns"],
         "layers": layer_spans(song_id, lay["lanes"], bar_len),
