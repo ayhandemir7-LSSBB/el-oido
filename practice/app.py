@@ -1,4 +1,5 @@
 """EO-11 practice app, 4 tabs: Song, Draw, Quiz (Which song, What comes next, Cards, weak songs) and Tap "1".
+EO-12 "Add a song" (a closed fold at the bottom of Song): save a new song, run the pipeline in n8n, follow its steps.
 
 Run from the repo root:  caffeinate -i .venv/bin/python practice/app.py   (caffeinate keeps the Mac awake)
 Laptop: http://localhost:7860 · phone on the home Wi-Fi: APP_BASE_URL · login with APP_PASSWORD (any user name).
@@ -6,9 +7,12 @@ APP_SHARE=true also opens a Gradio share link (D21); it changes at every start. 
 The look comes from practice/ui (README.md there); the questions and the practice log live in drills.py.
 """
 import csv
+import math
 import os
 import random
+import shutil
 import socket
+import subprocess
 import sys
 import threading
 from datetime import datetime
@@ -16,6 +20,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import gradio as gr
+import requests
 from dotenv import load_dotenv
 
 HERE = Path(__file__).resolve().parent
@@ -24,6 +29,10 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(HERE))              # so "ui" and "drills" import from practice/
 import beats as bt
 import drills as dr
+import layers as ly                        # EO-05 layer flags (data/layer_flags.csv)
+import run_step as rs                      # EO-09 the 7 steps and data/run_log.csv
+import songs                               # EO-03 add_song, the audio lookup, real_length
+import split_cloud as sc                   # EO-04b MODELS: one MVSep run per model
 import tap_one as tap                      # EO-05 tap page: its functions are reused here
 from ui import components as ui, mixer, theme
 
@@ -36,6 +45,11 @@ CHOICES = ["break", "mambo", "coro", "hit"]
 NONE_YET = '<p class="eo eo-muted">none yet</p>'
 MODES = ["Which song", "What comes next", "Cards"]   # the Quiz tab's mode picker
 REBUILDS = {}                              # song id -> last answer from n8n after a shift
+UPLOAD_EXT = [".mp3", ".m4a"]              # Add a song: file types it takes
+MIN_S = 30                                 # Add a song: a song must be longer than this (seconds)
+CLOUD_RUNS = len(sc.MODELS)                # MVSep runs split_cloud.py makes for a new song (read from the script)
+RUNS = {}                                  # song id -> how the last Add a song run ended
+FINISH = threading.Lock()                  # one finish per run (the reply thread or the timer, whichever comes first)
 
 
 # ---------- Song view ----------
@@ -262,21 +276,213 @@ def on_reveal(song):
             gr.update(visible=True))
 
 
+# ---------- Add a song (EO-12) ----------
+
+def song_choices():
+    # The Song tab's picker: songs with a map
+    names = dr.song_names()
+    return [(f"#{i:02d} {names.get(i, '')}", i) for i in dr.map_ids()]
+
+
+def has_audio(file_name, audio_dir=ROOT / "audio"):
+    # True when the audio/ root holds <file_name>.<ext>: the pipeline's rule (split_local.find_audio, no subfolders)
+    return any(p.is_file() and p.suffix.lower() in songs.AUDIO_EXT and songs.nfc(p.stem) == file_name
+               for p in Path(audio_dir).glob("*"))
+
+
+def missing_choices(songs_csv=songs.SONGS_CSV, audio_dir=ROOT / "audio"):
+    # Listed songs without an audio file, for "or choose a listed song without audio"
+    rows = songs.load_songs(songs_csv)
+    return [(f"#{int(r['id']):02d} {r['title']} ({r['artist']})", int(r["id"])) for _, r in rows.iterrows()
+            if r["id"].strip().isdigit() and not has_audio(r["file_name"], audio_dir)]
+
+
+def credits(seconds):
+    # MVSep estimate, split_cloud.py's formula: full minutes (at least 1) x one run per model
+    return max(1, math.floor(seconds / 60)) * CLOUD_RUNS
+
+
+def set_status(song_id, status, songs_csv=songs.SONGS_CSV):
+    # songs.csv status column: added, running, done or failed; every other cell stays as it is
+    with open(songs_csv, newline="", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    col = rows[0].index("status")
+    for r in rows[1:]:
+        if r[0].strip() == str(song_id):
+            r[col] = status
+    with open(songs_csv, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f, lineterminator="\n").writerows(rows)
+
+
+def save_song(title, artist, version, file, listed=None, songs_csv=songs.SONGS_CSV, audio_dir=ROOT / "audio"):
+    # Check the file and the list, then save. Returns (message, song id or None when nothing was saved).
+    # A listed song without audio gets the file under its own id and file name; a song with audio is a duplicate.
+    if not file:
+        return "Choose an audio file (.mp3 or .m4a).", None
+    ext = Path(file).suffix.lower()
+    if ext not in UPLOAD_EXT:
+        return f"Wrong file type ({ext or 'no extension'}): use an .mp3 or .m4a file. Nothing saved.", None
+    seconds = songs.real_length(file)
+    if seconds is None:
+        return "Could not read the length of this file: is it an audio file? Nothing saved.", None
+    if seconds <= MIN_S:
+        return f"The file is {seconds} s long (measured): a song must be longer than {MIN_S} s. Nothing saved.", None
+    rows = songs.load_songs(songs_csv)
+    if listed:
+        same = rows[rows["id"] == str(int(listed))]
+    elif not (title or "").strip() or not (artist or "").strip():
+        return "Give a title and an artist, or choose a listed song without audio.", None
+    else:
+        key = lambda text: " ".join(songs.nfc(text).casefold().split())   # same words, any case and spacing
+        same = rows[(rows["title"].map(key) == key(title)) & (rows["artist"].map(key) == key(artist))]
+    if len(same):
+        row = same.iloc[0]
+        song_id, file_name = int(row["id"]), row["file_name"]
+        if has_audio(file_name, audio_dir):
+            return (f"Already in the list with audio: #{song_id:02d} {row['title']} ({row['artist']}). "
+                    "Nothing saved."), None
+        what = f"Attached to the listed song #{song_id:02d} {row['title']} (same id and file name)"
+    else:
+        song_id = songs.add_song(title.strip(), artist.strip(), (version or "").strip(), csv_path=songs_csv)
+        file_name = songs.safe_file_name(song_id, artist.strip(), title.strip())
+        what = f"Added as #{song_id:02d}"
+    shutil.copy2(file, Path(audio_dir) / f"{file_name}{ext}")
+    minutes = max(1, math.floor(seconds / 60))
+    return (f"{what}: audio/{file_name}{ext}, {seconds:.0f} s (measured).\n\n"
+            f"Cloud layers: about {credits(seconds)} MVSep credits (estimate: {minutes} min x {CLOUD_RUNS} runs). "
+            'Untick "Include cloud layers" to skip them, then press Run.'), song_id
+
+
+def run_patterns():
+    # EO-10 patterns.py across every map (it also updates Airtable when AIRTABLE_TOKEN is set); returns (ok, last lines)
+    p = subprocess.run([sys.executable, str(ROOT / "src" / "patterns.py")], capture_output=True, text=True, cwd=ROOT)
+    return p.returncode == 0, (p.stdout + p.stderr).strip().splitlines()[-3:]
+
+
+def finish(song_id, ok, message, runner=run_patterns, songs_csv=songs.SONGS_CSV):
+    # The end of a run, once: songs.csv status, patterns.py when it went well, the answer for the status panel
+    with FINISH:
+        if song_id in RUNS:
+            return
+        set_status(song_id, "done" if ok else "failed", songs_csv)
+        if ok:
+            p_ok, out = runner()
+            message += " Patterns updated." if p_ok else f" patterns.py failed: {' '.join(out)}"
+        RUNS[song_id] = {"status": "done" if ok else "failed", "message": message}
+
+
+def run_song(payload, post, url, runner, songs_csv):
+    # Background thread: Run song answers when every step has finished (or one failed)
+    song_id = payload["id"]
+    try:
+        r = post(url, payload)
+        try:
+            reply = r.json().get("status", "unknown")   # done, skipped, failed or invalid
+        except Exception:
+            reply = "unknown"
+        if getattr(r, "status_code", 200) >= 400:
+            reply = f"error {r.status_code}"
+    except requests.exceptions.ReadTimeout:
+        return            # a long run outlasts the 10 min wait: n8n goes on, the timer finishes from run_log.csv
+    except Exception:
+        set_status(song_id, "added", songs_csv)
+        RUNS[song_id] = {"status": "added", "message": "n8n did not answer: the song is saved (status added). "
+                                                       "Press Retry when n8n runs."}
+        return
+    finish(song_id, reply in ("done", "skipped"), f"n8n replied: {reply}.", runner, songs_csv)
+
+
+def start_run(song_id, cloud, post=tap.real_post, url=None, up=n8n_up, runner=run_patterns, songs_csv=songs.SONGS_CSV):
+    # Send Run song's request in a background thread. Returns (message, request); request is None when nothing was sent.
+    url = tap.N8N_WEBHOOK_URL if url is None else url
+    if not song_id:
+        return "Save a song first.", None
+    if not url:
+        return "N8N_WEBHOOK_URL is not set in .env: the song is saved (status added), run it in n8n.", None
+    if not up(url):
+        return "n8n is not reachable (is it running?): the song is saved (status added), press Run when n8n runs.", None
+    payload = {"id": int(song_id), "force": False, "from_step": None, "skip_cloud": not cloud}
+    req = {"id": int(song_id), "since": datetime.now().isoformat(timespec="seconds"), "payload": payload}
+    RUNS.pop(int(song_id), None)
+    set_status(song_id, "running", songs_csv)
+    threading.Thread(target=run_song, args=(payload, post, url, runner, songs_csv), daemon=True).start()
+    return "Running in n8n (a new song can take many minutes): the steps below update every few seconds.", req
+
+
+def log_steps(req, log=rs.LOG):
+    # {step: last status} from run_log.csv rows of this song written since the request
+    last = {}
+    if Path(log).exists():
+        with open(log, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["song"] == str(req["id"]) and r["when"] >= req["since"]:
+                    last[r["step"]] = r["status"]
+    return last
+
+
+def status_view(req, log=rs.LOG):
+    # (text, a step failed): the 7 steps from run_log.csv rows of this song written since the request
+    if not req:
+        return "No run yet.", False
+    last = log_steps(req, log)
+    lines = [f"- {step}: {last.get(step, 'waiting')}" for step in rs.STEPS]
+    failed = [step for step in rs.STEPS if last.get(step) == "failed"]
+    if failed:
+        lines.append(f"\n**Step {failed[0]} failed.** Fix the cause, then press Retry.")
+    return f"**#{req['id']:02d} pipeline**\n\n" + "\n".join(lines), bool(failed)
+
+
+def after_done(song_id, results_dir=bt.RESULTS, flags_csv=ly.FLAGS_CSV):
+    # (lines, unsure) after a finished run: is the guess for the "1" unsure, and which layers are flagged
+    lines, unsure = [], False
+    beats = bt.result_path(song_id, results_dir)
+    if beats.exists():
+        conf = tap.load_beats(song_id, results_dir)["confidence"]
+        unsure = conf < bt.UNSURE_BELOW
+        if unsure:
+            lines.append(f'The guess for the "1" is unsure (confidence {conf}, estimate): tap it in the Tap "1" tab.')
+    if Path(flags_csv).exists():
+        with open(flags_csv, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["song"] == str(song_id):
+                    lines.append(f"Check layer {r['layer']} ({r['reason']}): rate it in data/layer_review.csv "
+                                 "(EO-05 layer review), then re-run from layers.")
+    return lines, unsure
+
+
+def on_tick(req, log=rs.LOG, runner=run_patterns, songs_csv=songs.SONGS_CSV):
+    # Timer: the status panel. Once the run has ended, polling stops; after "done" the song pickers refresh,
+    # Tap "1" opens on the song when its "1" is unsure, and flagged layers are named.
+    keep = gr.update()
+    text, failed = status_view(req, log)
+    if req and req["id"] not in RUNS:
+        # No reply yet (it may have timed out): run_log.csv decides. The map step done or skipped = done; a failed step = failed
+        if failed or log_steps(req, log).get("map") in ("done", "skip"):
+            finish(req["id"], not failed, "From data/run_log.csv (no reply from n8n yet).", runner, songs_csv)
+    run = RUNS.get(req["id"]) if req else None
+    if not run:
+        return text, gr.update(visible=failed), keep, keep, keep, keep, keep
+    lines, unsure = after_done(req["id"]) if run["status"] == "done" else ([], False)
+    tap_pick = gr.update(choices=tap.song_list(), value=req["id"]) if unsure else gr.update(choices=tap.song_list())
+    return ("\n\n".join([text, run["message"]] + lines), gr.update(visible=failed or run["status"] != "done"),
+            gr.Timer(active=False), gr.update(choices=song_choices()), tap_pick, gr.update(choices=missing_choices()),
+            gr.Tabs(selected="tap") if unsure else keep)
+
+
 # ---------- The page ----------
 
 def build_demo():
     ids = dr.map_ids()
-    names = dr.song_names()
     first = dr.load_map(ids[0])
     zero = {"asked": 0, "right": 0, "streak": 0}
     nq, fq, cq = dr.name_question(), dr.next_question(), dr.flash_question()
     with gr.Blocks(title="El Oído") as demo:
-        with gr.Tabs():
+        with gr.Tabs() as tabs:
             # Song is the first tab, so a play link (?song=N&t=seconds) lands here: a player in a hidden tab ignores eo-seek
             with gr.Tab("Song"):
                 current = gr.State(ids[0])
                 head = ui.make_static(ui.header_html(LOGO, "El Oído") + ui.song_title_html(first))
-                picker = gr.Dropdown(choices=[(f"#{i:02d} {names.get(i, '')}", i) for i in ids], value=ids[0],
+                picker = gr.Dropdown(choices=song_choices(), value=ids[0],
                                      label="Song", container=False)
                 lanes = ui.make_lanes(first, 0.0, mix_layers=mix_layers)
                 player = ui.make_player(first, dr.audio_url(ids[0]), 0.0)
@@ -291,6 +497,24 @@ def build_demo():
                 similar = gr.Markdown()
                 with gr.Accordion("Count map (text)", open=False):
                     the_text = gr.Markdown(map_text(ids[0]))
+                # EO-12 Add: a closed fold here, because a 5th tab does not fit a 390 px phone screen
+                with gr.Accordion("Add a song", open=False):
+                    gr.Markdown("The file goes to audio/ and the full pipeline runs on the laptop (n8n).")
+                    atitle = gr.Textbox(label="Title")
+                    alisted = gr.Dropdown(choices=missing_choices(), value=None,
+                                          label="or choose a listed song without audio")
+                    aartist = gr.Textbox(label="Artist")
+                    aversion = gr.Textbox(label="Version (optional)")
+                    afile = gr.File(label="Audio file (.mp3 or .m4a)", file_types=UPLOAD_EXT, type="filepath")
+                    asave = gr.Button("Save", variant="primary")
+                    anote = gr.Markdown()
+                    saved = gr.State(None)                   # id of the saved song
+                    acloud = gr.Checkbox(value=True, label="Include cloud layers")
+                    arun = gr.Button("Run", variant="primary")
+                    areq = gr.State(None)                    # the last request sent (id, since, payload)
+                    astatus = gr.Markdown()
+                    aretry = gr.Button("Retry", visible=False)
+                    timer = gr.Timer(3, active=False)        # polls data/run_log.csv while a run is on
                 view = [current, picker, head, lanes, player, overview, count, moments, standouts, choreo, similar,
                         shift_note, the_text]
                 picker.input(song_view, picker, view)
@@ -352,12 +576,12 @@ def build_demo():
                               [cstate, score, score_box, cquestion, canswer, cclip]).then(dr.weak_md, None, weak)
                 quiz_tab.select(dr.weak_md, None, weak)
 
-            with gr.Tab('Tap "1"'):
-                songs = tap.song_list()
-                tsong = gr.Dropdown(choices=songs, value=songs[0][1], label="Song (unsure songs first)")
-                tinfo = gr.Markdown(tap.info_md(songs[0][1]))
+            with gr.Tab('Tap "1"', id="tap"):
+                tsongs = tap.song_list()
+                tsong = gr.Dropdown(choices=tsongs, value=tsongs[0][1], label="Song (unsure songs first)")
+                tinfo = gr.Markdown(tap.info_md(tsongs[0][1]))
                 tbar = gr.Number(value=1, minimum=1, precision=0, label="Play from 8-count")
-                tplayer = gr.HTML(tap.player_html(songs[0][1], 1))
+                tplayer = gr.HTML(tap.player_html(tsongs[0][1], 1))
                 gr.Markdown('Press play, then press TAP on every "1" for a few 8-counts.')
                 tap_btn = gr.Button("TAP", variant="primary", size="lg", elem_id="eo-tap-btn")
                 taps = gr.Textbox(label="Taps (seconds)", value="")
@@ -377,6 +601,20 @@ def build_demo():
                               [taps, tsong], [taps, tstatus], js=tap.TAP_JS)
                 clear.click(lambda: ("", ""), None, [taps, tstatus])
                 save.click(on_tap_save, [tsong, taps], [tstatus, taps])
+
+        # EO-12 Add: wired here, after the Tap "1" tab, so a finished run can refresh its picker too
+        def on_add(title, artist, version, file, listed):
+            message, song_id = save_song(title, artist, version, file, listed)
+            return message, song_id, gr.update(choices=missing_choices(), value=None)
+
+        def on_run(song_id, cloud):
+            message, req = start_run(song_id, cloud)
+            return message, req, gr.Timer(active=req is not None), gr.update(visible=False)
+
+        asave.click(on_add, [atitle, aartist, aversion, afile, alisted], [anote, saved, alisted])
+        arun.click(on_run, [saved, acloud], [astatus, areq, timer, aretry])
+        aretry.click(lambda req: on_run(req["id"], not req["payload"]["skip_cloud"]), areq, [astatus, areq, timer, aretry])
+        timer.tick(on_tick, areq, [astatus, aretry, timer, picker, tsong, alisted, tabs])
     return demo
 
 
