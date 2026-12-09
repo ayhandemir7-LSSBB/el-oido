@@ -268,10 +268,19 @@ def on_mode(mode):
 
 # ---------- Draw ----------
 
-def on_draw():
-    # A random song with audio, from the start, in a plain player; nothing of the map shows (no title, song map, text
-    # or lyrics: the lyrics card is emptied)
-    song = random.choice(sorted(dr.audio_files()))
+RANDOM = "Random (blind)"
+
+
+def draw_choices():
+    # The Draw picker: Random first, then every song with audio
+    names = dr.song_names()
+    return [RANDOM] + [(f"#{i:02d} {names.get(i, '')}", i) for i in sorted(dr.audio_files())]
+
+
+def on_draw(pick=RANDOM):
+    # The picked song, or a random song with audio, from the start, in a plain player; nothing of the map shows
+    # (no title, song map, text or lyrics: the lyrics card is emptied)
+    song = random.choice(sorted(dr.audio_files())) if pick in (None, RANDOM) else int(pick)
     return (song, dr.clip_html(dr.audio_url(song), 0), "Song drawn. Listen, count, then reveal the map.", "", "", "",
             gr.update(visible=False), ui.lyrics_html(None))
 
@@ -617,6 +626,7 @@ def build_demo():
 
             with gr.Tab("Draw"):
                 drawn = gr.State(None)
+                dpick = gr.Dropdown(choices=draw_choices(), value=RANDOM, label="Song (Random keeps it blind)")
                 draw = gr.Button("Draw a song", variant="primary")
                 dplayer = ui.make_player(first, "", 0.0)
                 dplayer.value = ""                           # empty until a draw: nothing of any map on the page
@@ -628,7 +638,7 @@ def build_demo():
                 dmap.value = ""                              # the song map shows only after Reveal
                 with gr.Accordion("Count map (text)", open=False, visible=False) as dfold:
                     dtext = gr.Markdown()
-                draw.click(on_draw, None, [drawn, dplayer, note, dtitle, dmap, dtext, dfold, dlyrics])
+                draw.click(on_draw, dpick, [drawn, dplayer, note, dtitle, dmap, dtext, dfold, dlyrics])
                 reveal.click(on_reveal, drawn, [note, dplayer, dtitle, dmap, dtext, dfold, dlyrics])
 
             with gr.Tab("Quiz", elem_classes="eo-narrow") as quiz_tab:   # EO-13: phone-wide on a laptop too

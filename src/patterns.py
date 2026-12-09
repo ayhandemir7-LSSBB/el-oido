@@ -39,8 +39,9 @@ SIMILAR = 3           # similar songs per song (fewer when fewer maps exist)
 SHAPE_BONUS = 10      # guess: the same shape counts like 10 bpm closer
 BREAK_WEIGHT = 1      # guess: each break more or fewer counts like 1 bpm further
 MAX_STANDOUTS = 5     # per song
+MIN_STANDOUTS = 2     # every song shows at least this many (its rarest), when it has them
 RARE_SHARE = 0.5      # guess: a kind of moment is rare when at most half of the songs have it
-WIDE_BPM = 10         # guess: bar tempos spread 10 bpm or more (10th to 90th percentile) = wide BPM range
+WIDE_BPM = 10         # not used since 9 Dec: wide BPM range came from beat-tracking wobble (kept for the thresholds note)
 
 
 # ---------- One song ----------
@@ -95,41 +96,71 @@ def percentile(values, q):
     return v[min(len(v) - 1, int(round(q * (len(v) - 1))))]
 
 
+NAMES = {"brass": "the horns", "piano": "the piano", "piano2": "the piano", "bass": "the bass", "guitar": "the guitar",
+         "vibes": "the vibes", "violin": "the violin", "flute": "the flute", "timbal": "the timbales", "congas": "the congas"}
+NOT_A_LEAD = ("lead", "coro", "none", "other")   # singers are not standouts; "other" is a leftover stem, not an instrument
+
+
+def who(name):
+    # Plain name of a lead instrument for the Standouts text
+    return NAMES.get(name, f"the {name}")
+
+
 def candidates(m):
-    # {kind: (time, what)}: one moment per kind this song could stand out with
+    # {kind: (time, what)}: one moment per kind this song could stand out with, from the first "1" on
     found = {}
-    words = {"stop": "full stop", "break": "rhythm break", "bass_out": "bass drops out"}
+    first_one = m["beats"][m["one_beat"]] - 0.05     # moments in the pickup before the first "1" are left out
+    words = {"stop": "Full stop", "break": "Rhythm break", "bass_out": "The bass drops out"}
     for e in sorted(m["events"], key=lambda e: (-(e.get("strength") or 0), e["time"])):   # strongest first
-        if e["kind"] in words and e["kind"] not in found:
+        if e["kind"] in words and e["kind"] not in found and e["time"] >= first_one:
             found[e["kind"]] = (e["time"], words[e["kind"]])
     for s in merged_sections(m):   # D22: one block per run of the same label
+        if s["start"] < first_one:
+            continue
+        lead = s["lead_instrument"]
         if s["label"] in ("mambo", "solo"):
-            found.setdefault(f"section:{s['label']}", (s["start"], f"{s['label']} (lead: {s['lead_instrument']})"))
-        if s["lead_instrument"] not in ("lead", "coro", "none"):
-            found.setdefault(f"lead:{s['lead_instrument']}", (s["start"], f"{s['lead_instrument']} leads a section"))
-    tempos = bar_tempos(m)
-    if len(tempos) >= 4:
-        bpms = [x for _, x in tempos]
-        low, high = percentile(bpms, 0.1), percentile(bpms, 0.9)
-        if high - low >= WIDE_BPM:
-            mid = statistics.median(bpms)
-            t, far = max(tempos, key=lambda x: (abs(x[1] - mid), -x[0]))   # the bar furthest from the median
-            found["bpm range"] = (t, f"wide BPM range: bars from {low:.0f} to {high:.0f} bpm (10th to 90th "
-                                     f"percentile, from beat times; could be beat-tracking wobble), {far:.0f} here")
+            by = f", led by {who(lead)}" if lead not in NOT_A_LEAD else ""
+            found.setdefault(f"section:{s['label']}", (s["start"], f"{s['label'].capitalize()}{by}"))
+        elif lead not in NOT_A_LEAD:   # a mambo or solo already names its lead
+            verb = "take" if who(lead).endswith("s") else "takes"
+            found.setdefault(f"lead:{lead}", (s["start"], f"{who(lead).capitalize()} {verb} the lead"))
+    # Wide BPM range is left out: on these recordings it came from beat-tracking wobble, not the band
     return found
 
 
-def standouts(m, have, n_songs, base_url):
-    # The rarest moments of this song compared with all maps; at least 1 (the rarest it has), at most 5
+def song_facts(m, maps):
+    # {kind: (time, what)}: where this song is the extreme of all maps (needs 3 or more maps)
+    found = {}
+    if len(maps) < 3:
+        return found
+    first_one = m["beats"][m["one_beat"]]
+    bpms = [x["bpm"] for x in maps]
+    if m["bpm"] == max(bpms):
+        found["fastest"] = (first_one, f"Fastest of the {len(maps)} songs ({m['bpm']:.0f} BPM)")
+    elif m["bpm"] == min(bpms):
+        found["slowest"] = (first_one, f"Slowest of the {len(maps)} songs ({m['bpm']:.0f} BPM)")
+    mine, others = len(stops(m)), [len(stops(x)) for x in maps if x["id"] != m["id"]]
+    if mine >= 2 and mine > max(others):
+        t = min(e["time"] for e in stops(m))
+        found["most stops"] = (t, f"Most breaks and stops: {mine} (the others have up to {max(others)})")
+    return found
+
+
+def standouts(m, have, n_songs, base_url, maps=()):
+    # What makes this song different: where it is the extreme of all songs, then its rarest moments.
+    # Rare = at most half of the songs have it; when fewer than MIN_STANDOUTS are rare, the next rarest fill up.
     picks = sorted((have[kind] / n_songs, t, kind, what) for kind, (t, what) in candidates(m).items())
-    rare = [x for x in picks if x[0] <= RARE_SHARE] or picks[:1]
+    rare = [x for x in picks if x[0] <= RARE_SHARE]
+    rare += [x for x in picks if RARE_SHARE < x[0] < 1][:max(0, MIN_STANDOUTS - len(rare))]   # never "all songs have this"
+    rows = [(t, kind, what) for t, kind, what in ((t, k, w) for k, (t, w) in song_facts(m, maps).items())]
+    for share, t, kind, what in rare:
+        rarity = "only this song" if have[kind] == 1 else f"{have[kind]} of {n_songs} songs"
+        rows.append((t, kind, f"{what} ({rarity})"))
     out = []
-    for share, t, kind, what in rare[:MAX_STANDOUTS]:
+    for t, kind, what in rows[:MAX_STANDOUTS]:
         bar, count = bar_count(m, t)
-        note = "" if share <= RARE_SHARE else " (the rarest this song has, not rare)"
         out.append({"time": round(t, 3), "clock": clock(t), "bar": bar, "count": count, "kind": kind,
-                    "reason": f"{what}; {have[kind]} of {n_songs} songs have this{note}",
-                    "play": play_link(base_url, m["id"], lead_in(m, t))})
+                    "reason": what, "play": play_link(base_url, m["id"], lead_in(m, t))})
     return sorted(out, key=lambda s: s["time"])
 
 
@@ -185,7 +216,7 @@ def patterns(maps, base_url):
     usual = {who: summary([t[who] for t in turns])["median"] for who in ["lead", "coro"]}
 
     songs = [{"id": m["id"], "title": m["title"], "bpm": m["bpm"], **facts[m["id"]],
-              "similar": similar(m, maps, facts), "standouts": standouts(m, have, len(maps), base_url)}
+              "similar": similar(m, maps, facts), "standouts": standouts(m, have, len(maps), base_url, maps)}
              for m in maps]
     return {
         "songs_with_map": [m["id"] for m in maps],
