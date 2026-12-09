@@ -415,14 +415,8 @@
   128.383,
   128.685
  ],
- "one_beat": 7,
+ "one_beat": 1,
  "counts": [
-  2,
-  3,
-  4,
-  5,
-  6,
-  7,
   8,
   1,
   2,
@@ -823,9 +817,15 @@
   5,
   6,
   7,
-  8
+  8,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
  ],
- "one_source": "tap",
+ "one_source": "shift",
  "confidence": 0.142,
  "runner_up": 3,
  "unsure": false,

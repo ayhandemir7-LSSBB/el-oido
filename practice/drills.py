@@ -23,8 +23,8 @@ RESULTS = ROOT / "data" / "results"
 LOG_CSV = ROOT / "data" / "practice_log.csv"
 FLAGS_CSV = ROOT / "data" / "layer_flags.csv"
 LOG_HEADER = ["when", "tab", "song", "question", "answer", "right"]
-TYPES = ["break", "mambo", "coro", "hit"]   # What comes next: the answer buttons
-CLIP_S = 10      # Name that song: clip length in seconds
+TYPES = ["break", "mambo", "coro", "hit"]   # What comes next (Quiz): the answer buttons
+CLIP_S = 10      # Which song (Quiz): clip length in seconds
 HIDDEN = 2       # What comes next: stop this many beats before the moment
 
 
@@ -78,11 +78,11 @@ def check_layers(m):
 
 def clip_html(url, start, end=None):
     # A plain player with its own play button (nothing autoplays). The media fragment #t=start,end plays only that
-    # part of the file, so no clip files are made.
+    # part of the file, so no clip files are made. preload="metadata" loads the length, so it never shows 0:00 / 0:00.
     if not url:
         return '<p class="eo eo-muted">No audio file for this song.</p>'
     part = f"#t={start:.1f}" + ("" if end is None else f",{end:.1f}")
-    return f'<audio controls preload="none" style="width:100%" src="{ui.esc(url)}{part}"></audio>'
+    return f'<audio controls preload="metadata" src="{ui.esc(url)}{part}"></audio>'
 
 
 # ---------- Song view lists ----------
@@ -182,7 +182,7 @@ def song_length(song_id):
 
 
 def name_question(rng=random):
-    # Name that song: 10 random seconds of a song with audio, 4 titles to pick from
+    # Which song (Quiz): 10 random seconds of a song with audio, 4 titles to pick from
     names = song_names()
     song = pick_song(sorted(audio_files()), rng)
     start = round(rng.uniform(0, max(0, song_length(song) - CLIP_S - 5)), 1)
