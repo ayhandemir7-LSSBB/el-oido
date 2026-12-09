@@ -47,6 +47,7 @@ with gr.Blocks(title="El Oído preview") as demo:
             ui.make_static(ui.song_title_html(song))
             ui.make_lanes(song, t=66.0, mix_layers=mix_layers)
             ui.make_player(song, audio_url, t=66.0)
+            ui.make_overview(song, t=66.0)
             count = ui.make_count(song, t=66.0)
             shift_note = gr.Markdown()
             ui.make_moments(song)

@@ -32,3 +32,6 @@ data/airtable_sync.csv
 data/results/*_map.json
 data/results/patterns.json
 data/results/patterns.md
+
+# Practice answers (EO-11): your own practice history
+data/practice_log.csv

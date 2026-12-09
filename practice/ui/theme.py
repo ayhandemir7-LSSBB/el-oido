@@ -32,13 +32,16 @@ OTHER_LAYER = "#A8A29E"
 
 # Song sections: colour rises with the energy of the song
 SECTION_COLORS = {"intro": "#EADFD2", "verse": "#D6E7F3", "montuno": "#BFDCC8", "mambo": "#F4D27E",
-                  "ending": "#EADFD2"}
+                  "solo": "#E9D8F0", "ending": "#EADFD2"}
 OTHER_SECTION = "#EADFD2"
 
 # Events: (tag background, text and icon colour); the same wherever the event shows
 EVENT_COLORS = {"break": ("#FFEDD5", "#9A3412"), "mambo": ("#FBEBC0", "#854D0E"),
                 "coro": ("#EDE9FE", "#5B21B6"), "hit": ("#DCEBDF", "#1E5E3B")}
 OTHER_EVENT = (ACCENT_TINT, ACCENT_DARK)
+
+# Marks in the song map (overview): stronger colours so they read at a few pixels wide
+OV_MARK_COLORS = {"break": "#EA580C", "mambo": "#B8860B", "coro": "#7C3AED"}
 
 # Gradio theme for the plain parts (tabs, buttons, text boxes)
 _LOOK = dict(
@@ -134,6 +137,32 @@ footer {{ display: none !important; }}
 .eo-slider-bar {{ display: flex; gap: 3px; height: 24px; }}
 .eo-slider-bar div {{ border-radius: 6px; }}
 .eo-knob {{ position: absolute; top: -1px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; border: 3px solid {ACCENT}; background: {PANEL}; box-sizing: border-box; pointer-events: none; }}
+/* Song map: the whole song in one picture (overview_html) */
+.eo-ov {{ padding: 12px 12px 10px; }}
+.eo-ov-top {{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }}
+.eo-ov-top b {{ font-size: 14px; }}
+.eo-ov-top span {{ font-size: 11px; color: {MUTED}; }}
+.eo-ov-grid {{ display: flex; gap: 6px; }}
+.eo-ov-names {{ flex: none; width: 52px; display: flex; flex-direction: column; gap: 3px; }}
+.eo-ov-tracks {{ flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; gap: 3px; }}
+.eo-ov-name {{ font-family: 'IBM Plex Mono', monospace; font-size: 9px; line-height: 10px; color: {MUTED}; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; }}
+.eo-ov-name i {{ width: 7px; height: 7px; border-radius: 2px; flex: none; }}
+.eo-ov-track {{ position: relative; cursor: pointer; }}
+.eo-ov-sec {{ height: 32px; }}
+.eo-ov-sec .seg {{ position: absolute; top: 0; bottom: 0; box-sizing: border-box; border-right: 2px solid {PANEL}; border-radius: 4px; padding: 3px 4px; overflow: hidden; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; color: {TEXT}; }}
+.eo-ov-sec .seg b {{ display: block; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }}
+.eo-ov-sec .seg span {{ display: block; font-size: 9px; color: {MUTED}; }}
+.eo-ov-ev {{ height: 14px; }}
+.eo-ov-ev i {{ position: absolute; top: 1px; width: 4px; height: 12px; margin-left: -2px; border-radius: 2px; }}
+.eo-ov-hit {{ height: 8px; }}
+.eo-ov-hit i {{ position: absolute; top: 0; width: 1px; height: 8px; background: {ACCENT}; opacity: 0.35; }}
+.eo-ov-lane {{ height: 10px; background: linear-gradient({LANE_BG}, {LANE_BG}) center / 100% 6px no-repeat; }}
+.eo-ov-lane span {{ position: absolute; top: 2px; height: 6px; border-radius: 2px; }}
+.eo-ov-ruler {{ position: relative; height: 14px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: {MUTED}; }}
+.eo-ov-ruler span {{ position: absolute; top: 2px; transform: translateX(-50%); }}
+.eo-ov-ruler span:first-child {{ transform: none; }}
+.eo-ov-line {{ position: absolute; top: -2px; bottom: 14px; width: 2px; margin-left: -1px; background: {ACCENT}; border-radius: 1px; pointer-events: none; }}
+
 .eo-legend {{ display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; font-size: 11px; color: {MUTED}; }}
 .eo-legend span {{ display: flex; align-items: center; gap: 4px; }}
 .eo-legend i {{ width: 8px; height: 8px; border-radius: 2px; display: inline-block; }}

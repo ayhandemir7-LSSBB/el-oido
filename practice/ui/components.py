@@ -6,6 +6,8 @@ easy to check. Each make_* function wraps that HTML in gr.HTML with the small pi
 How the pieces talk to each other in the browser:
 - the player sends an "eo-time" event while it plays; the lanes flow and the count card follow it
 - the moments list sends an "eo-seek" event; the player jumps there (lead_in) and plays
+- the song map (overview) sends "eo-seek" too, to the "1" of the 8-count tapped, and its playhead follows "eo-time"
+- a player in a hidden tab ignores "eo-seek", so the Song tab and Draw can each have a player
 - the lanes (mute and solo) call Python's mix_layers() and send an "eo-mix" event; the player swaps to that mix
 - the count card (shift the "1") and the answer grid send a click event to Python with trigger()
 """
@@ -17,7 +19,8 @@ from urllib.parse import quote
 
 import gradio as gr
 
-from .theme import EVENT_COLORS, LAYER_COLORS, OTHER_EVENT, OTHER_LAYER, OTHER_SECTION, SECTION_COLORS
+from .theme import (ACCENT, EVENT_COLORS, LAYER_COLORS, OTHER_EVENT, OTHER_LAYER, OTHER_SECTION, OV_MARK_COLORS,
+                    SECTION_COLORS)
 
 LANE_ORDER = ["lead", "coro", "brass", "congas", "timbal", "bass", "piano", "piano2", "vibes", "other", "guitar", "maracas", "drums"]
 MAX_LANES = 12        # local lanes plus kept cloud lanes (song #18 may reach 11)
@@ -86,6 +89,17 @@ def section_at(m, t):
     return next((s for s in m["sections"] if s["start"] <= t < s["end"]), m["sections"][-1])
 
 
+def merged_sections(m):
+    # Neighbouring sections with the same name become one block (seven montunos in a row are one montuno)
+    out = []
+    for s in m["sections"]:
+        if out and out[-1]["name"] == s["name"]:
+            out[-1] = dict(out[-1], end=s["end"])
+        else:
+            out.append(dict(s))
+    return out
+
+
 def event_color(kind):
     return EVENT_COLORS.get(kind, OTHER_EVENT)
 
@@ -140,7 +154,7 @@ def lanes_html(m, t=0.0, mixable=False):
     # Section strip, event marks, faint lines on every "1" and the layer spans all sit on one reel that moves.
     # mixable: each lane in m["mix_lanes"] gets a mute switch (tap the name), every lane in m["layer_files"] an S (solo)
     segs = "".join(f'<div class="seg" style="left:{_pct(m, s["start"]):.3f}%;width:{_pct(m, s["end"] - s["start"]):.3f}%;'
-                   f'background:{SECTION_COLORS.get(s["name"], OTHER_SECTION)}">{esc(s["name"])}</div>' for s in m["sections"])
+                   f'background:{SECTION_COLORS.get(s["name"], OTHER_SECTION)}">{esc(s["name"])}</div>' for s in merged_sections(m))
     marks = "".join(f'<div class="mark" style="left:{_pct(m, e["time"]):.3f}%"></div>' for e in m["events"])
     ones = "".join(f'<i style="left:{_pct(m, b):.3f}%"></i>' for b in bar_starts(m))
     mix_lanes = m.get("mix_lanes", []) if mixable else []
@@ -251,6 +265,46 @@ def moments_html(m):
 
 
 # ---------- Practice: What comes next ----------
+
+OV_MARKS = ("break", "coro", "mambo")   # moments drawn as marks in the song map; hits get their own faint row
+
+
+def overview_html(m, t=0.0):
+    # The whole song in one picture: sections with their first bar, the moments (break, coro, mambo), the big hits,
+    # one thin row per layer, a time ruler and a playhead. Tap anywhere: it plays from the "1" of that 8-count.
+    blocks = ""
+    for s in merged_sections(m):
+        w = _pct(m, s["end"] - s["start"])
+        bar, _ = bar_count(m, s["start"] + 0.05)
+        name = s["name"] if w >= 6 else s["name"][:1] if w >= 2.5 else ""     # a long name is clipped by the CSS
+        blocks += (f'<div class="seg" style="left:{_pct(m, s["start"]):.3f}%;width:{w:.3f}%;'
+                   f'background:{SECTION_COLORS.get(s["name"], OTHER_SECTION)}" title="{esc(s["name"])} · bar {bar} · {clock(s["start"])}">'
+                   f'<b>{esc(name)}</b><span>{"b" + str(max(bar, 0)) if w >= 4 else ""}</span></div>')
+    marks = "".join(f'<i style="left:{_pct(m, e["time"]):.3f}%;background:{OV_MARK_COLORS[e["type"]]}" '
+                    f'title="{esc(e.get("label") or e["type"])} · {clock(e["time"])}"></i>'
+                    for e in m["events"] if e["type"] in OV_MARKS)
+    hits = "".join(f'<i style="left:{_pct(m, e["time"]):.3f}%"></i>' for e in m["events"] if e["type"] == "hit")
+    # two columns: names on the left, tracks on the right (the playhead sits in the tracks column)
+    names = ('<span class="eo-ov-name" style="height:32px">section</span>'
+             '<span class="eo-ov-name" style="height:14px">moments</span><span class="eo-ov-name" style="height:8px">hits</span>')
+    tracks = (f'<div class="eo-ov-track eo-ov-sec">{blocks}</div><div class="eo-ov-track eo-ov-ev">{marks}</div>'
+              f'<div class="eo-ov-track eo-ov-hit">{hits}</div>')
+    for name in lanes_of(m):
+        color = LAYER_COLORS.get(name, OTHER_LAYER)
+        spans = "".join(f'<span style="left:{_pct(m, a):.3f}%;width:{_pct(m, b - a):.3f}%;background:{color}"></span>'
+                        for a, b in m["layers"][name])
+        names += f'<span class="eo-ov-name" style="height:10px"><i style="background:{color}"></i>{esc(name)}</span>'
+        tracks += f'<div class="eo-ov-track eo-ov-lane">{spans}</div>'
+    step = next(n for n in (30, 60, 120, 300) if m["duration"] / n <= 5)    # at most about 5 time labels
+    ticks = "".join(f'<span style="left:{_pct(m, s):.3f}%">{clock(s)}</span>' for s in range(0, int(m["duration"]) - step // 3, step))
+    tracks += f'<div class="eo-ov-ruler">{ticks}</div><div class="eo-ov-line" style="left:{_pct(m, t):.3f}%"></div>'
+    legend = "".join(f'<span><i style="background:{OV_MARK_COLORS[k]}"></i>{LABELS[k]}</span>' for k in OV_MARKS)
+    legend += f'<span><i style="background:{ACCENT};opacity:0.35;width:2px"></i>Big hits</span>'
+    return (f'<div class="eo eo-card eo-ov" data-dur="{m["duration"]}" data-bars="{esc(json.dumps([round(b, 3) for b in bar_starts(m)]))}">'
+            f'<div class="eo-ov-top"><b>Song map</b><span>tap a spot: it plays from that 8-count</span></div>'
+            f'<div class="eo-ov-grid"><div class="eo-ov-names">{names}</div><div class="eo-ov-tracks">{tracks}</div></div>'
+            f'<div class="eo-legend">{legend}</div></div>')
+
 
 def practice_header_html(logo_url, done, total):
     right = f'<span class="eo-mono" style="font-size:13px;font-weight:600">{done:02d}/{total:02d}</span>'
@@ -421,7 +475,7 @@ window.addEventListener('eo-mix', (e) => {
 });
 ['play', 'pause', 'seeked'].forEach((n) => element.addEventListener(n, (e) => { if (e.target === audio()) tick(); }, true));
 window.addEventListener('eo-seek', (e) => {
-  const a = audio(); if (!a) return;
+  const a = audio(); if (!a || !element.offsetParent) return;      // a player in a hidden tab stays still
   unlock(); jump(e.detail.t); a.play();
 });
 """
@@ -508,6 +562,21 @@ element.addEventListener('click', (e) => {
 });
 """
 
+OVERVIEW_JS = """
+const box = () => element.querySelector('.eo-ov');
+element.addEventListener('click', (e) => {          // tap: play from the "1" of the 8-count at that spot
+  const tr = e.target.closest('.eo-ov-track, .eo-ov-ruler'), b = box(); if (!tr || !b) return;
+  const r = tr.getBoundingClientRect(), x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+  const t = x * parseFloat(b.dataset.dur), bars = JSON.parse(b.dataset.bars);
+  let i = bars.length - 1; while (i >= 0 && bars[i] > t) i--;
+  window.dispatchEvent(new CustomEvent('eo-seek', { detail: { t: i < 0 ? 0 : bars[i] } }));
+});
+window.addEventListener('eo-time', (e) => {          // the playhead follows the music
+  const b = box(), h = element.querySelector('.eo-ov-line'); if (!b || !h || !element.offsetParent) return;
+  h.style.left = (100 * e.detail.t / parseFloat(b.dataset.dur)) + '%';
+});
+"""
+
 PRACTICE_JS = """
 let until = null;
 function watch() {
@@ -564,6 +633,11 @@ def make_count(m, t=0.0):
 
 def make_moments(m):
     return _block(moments_html(m), MOMENTS_JS)
+
+
+def make_overview(m, t=0.0):
+    # The song map picture; taps send eo-seek to the player on the same tab
+    return _block(overview_html(m, t), OVERVIEW_JS)
 
 
 def make_stop(m, moment):

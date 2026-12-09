@@ -26,6 +26,7 @@ with gr.Blocks(title="El Oído") as demo:
         title = ui.make_static(ui.song_title_html(song))
         lanes = ui.make_lanes(song, t, mix_layers=mix_layers)   # Solo and Mute columns beside the lanes
         player = ui.make_player(song, ui.file_url(audio_path), t)   # t from ?song=N&t=seconds
+        overview = ui.make_overview(song, t)    # the whole song in one picture; tap = play from that 8-count
         count = ui.make_count(song, t)
         moments = ui.make_moments(song)
         count.click(on_shift)        # def on_shift(evt: gr.EventData): evt.action == "shift", evt.delta is -1 or 1
@@ -52,7 +53,7 @@ To change song, return new HTML from the `*_html` functions, for example `ui.lan
 | `one_confirmed` | bool | "1" confirmed or unsure chip |
 | `beats` | list of float | every beat time in seconds (EO-05) |
 | `one_beat` | int | index in `beats` of the first "1" (after any shift) |
-| `sections` | list of `{name, start, end}` | names with a colour: intro, verse, montuno, mambo, ending; others are sand |
+| `sections` | list of `{name, start, end}` | names with a colour: intro, verse, montuno, mambo, solo, ending; others are sand. Neighbours with the same name are drawn as one block (`merged_sections`) |
 | `layers` | `{lane: [[start, end], ...]}` | only kept layers; lane names with a colour: lead, coro, brass, congas, timbal, bass, piano, piano2, vibes, other, guitar, maracas, drums (bass = bass + guitar when guitar is bass-pitched, D14); up to 12 lanes |
 | `events` | list of `{time, type, label, detail}` | types with a colour and icon: break, mambo, coro, hit; others use the accent |
 | `mix_lanes` | list of lane names | the lanes that together make the whole song, each layer once (vocals = lead + coro, drums = its kit parts); these get a mute switch |
@@ -63,6 +64,8 @@ Bars and counts are worked out from `beats` and `one_beat`, so a shift of the "1
 ## How the pieces work in the browser
 - The player sends an `eo-time` event while it plays; the lanes flow right to left under a fixed playhead and the count card follows.
 - Lanes view: about 4 bars of 8 counts on screen, playhead a third from the left (more of what is coming than what is gone), a faint line on every "1". Change `WINDOW_BARS` and `PLAYHEAD` at the top of `components.py`.
+- The song map (`make_overview`) shows the whole song: section blocks with their first bar, moments (rhythm break, coro in, mambo), big hits, one thin row per lane, a time ruler and a playhead that follows `eo-time`. A tap sends `eo-seek` to the "1" of the 8-count tapped.
+- A player in a hidden tab ignores `eo-seek`, so the Song tab and Draw can each have a player and a song map.
 - The moments list sends `eo-seek`; the player starts on the "1" of the 8-count before the moment's own 8-count (8 to 15 counts to get ready; `LEAD_BARS` in `components.py`). Airtable play links (EO-08) should use the same start: `components.lead_in(song, t)`.
 - −4×8 and −2×8 jump back four or two 8-counts, always landing on a "1".
 - The count card has Hide / Show: folded, it is one line (no numbers, no shift buttons). The choice is kept in that browser (localStorage) and stays when the song changes.

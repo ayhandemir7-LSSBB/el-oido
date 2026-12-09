@@ -32,7 +32,7 @@ Tested on macOS with an Apple chip. Other systems should work but are not tested
    - make the Header Auth credential (Name `X-El-Oido-Secret`, Value = `N8N_WEBHOOK_SECRET`) and pick it in Run song's Webhook node
    - in Run all, node Run song: pick "El Oído: Run song" from the list and map `id`
    - publish Run song, then run "El Oído: Run all"
-8. Practice app (once EO-11 is built): `.venv/bin/python practice/app.py`.
+8. Practice app: `caffeinate -i .venv/bin/python practice/app.py` (`caffeinate -i` keeps the Mac awake while the app runs), then open `APP_BASE_URL` on the phone and log in with `APP_PASSWORD`. With `APP_SHARE=true` the share link changes at every start: copy it to your phone.
 
 ## Setup
 Commands that worked on a MacBook Air (Apple chip), run in the VS Code terminal:
@@ -58,7 +58,8 @@ Your settings live in `.env` (a copy of `.env.example`; never commit it). An emp
 | Key | What it does | When empty |
 |---|---|---|
 | `APP_BASE_URL` | Address of the practice app (your laptop's local name, port 7860); the play links in the song maps and Airtable are built from it | play links stay empty; `src/song_map.py` prints a WARNING |
-| `APP_PASSWORD` | Password for the practice app (anyone on your Wi-Fi could open it) | not used yet: the practice app (EO-11) is not built |
+| `APP_PASSWORD` | Password for the practice app (anyone on your Wi-Fi could open it) | the practice app does not start |
+| `APP_SHARE` | `true` also opens a Gradio share link while the Mac is on, to practice away from home (D21); needs `APP_PASSWORD`; the link changes at every start | `false`: home Wi-Fi only, no share link |
 | `MVSEP_API_KEY` | Your MVSep key for the cloud layers (`src/split_cloud.py`) | the cloud step prints SKIP |
 | `AIRTABLE_TOKEN` | Your Airtable personal access token (`src/song_map.py`) | Airtable prints SKIP; song maps stay files only |
 | `AIRTABLE_BASE_ID` | Your Airtable base id | Airtable prints SKIP |
