@@ -33,5 +33,8 @@ data/results/*_map.json
 data/results/patterns.json
 data/results/patterns.md
 
+# Lyrics (EO-13): copyrighted words, never in git (the repo is public)
+data/results/*_lyrics.json
+
 # Practice answers (EO-11): your own practice history
 data/practice_log.csv

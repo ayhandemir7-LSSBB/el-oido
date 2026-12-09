@@ -22,6 +22,9 @@ audio_url = ui.file_url(audio_file) if audio_file else ""
 logo = ui.file_url(ROOT / "brand" / "logo.png") if (ROOT / "brand" / "logo.png").exists() else ""
 moment = next(e for e in song["events"] if e["type"] == "mambo")      # the sample question
 choices = ["break", "mambo", "coro", "hit"]
+# Placeholder lines only (never real lyrics here: the repo is public). The app reads data/results/NN_lyrics.json.
+lyrics = {"lines": [{"start": 60.0 + 4 * i, "end": 63.0 + 4 * i, "text": f"Línea de ejemplo número {i + 1}",
+                     "en": f"Sample line number {i + 1}"} for i in range(20)]}
 
 
 def mix_layers(req):
@@ -45,14 +48,20 @@ with gr.Blocks(title="El Oído preview") as demo:
         with gr.Tab("Song"):
             ui.make_static(ui.header_html(logo, "El Oído", ui.chip("sample data", "soft")))
             ui.make_static(ui.song_title_html(song))
-            ui.make_lanes(song, t=66.0, mix_layers=mix_layers)
-            ui.make_player(song, audio_url, t=66.0)
-            ui.make_overview(song, t=66.0)
-            count = ui.make_count(song, t=66.0)
-            shift_note = gr.Markdown()
-            ui.make_moments(song)
+            # Two columns on a laptop, one under the other on a phone (each column needs 420 px)
+            with gr.Row(equal_height=False):
+                with gr.Column(scale=3, min_width=420, elem_classes="eo-main"):
+                    ui.make_lanes(song, t=66.0, mix_layers=mix_layers)
+                    ui.make_player(song, audio_url, t=66.0)
+                    ui.make_lyrics(lyrics, t=66.0)
+                    ui.make_overview(song, t=66.0)
+                    count = ui.make_count(song, t=66.0)
+                    shift_note = gr.Markdown()
+                with gr.Column(scale=2, min_width=420, elem_classes="eo-side"):
+                    ui.make_moments(song)
+                    ui.make_lyrics(None)          # the empty state, as a song without lyrics shows it
             count.click(on_shift, outputs=shift_note)
-        with gr.Tab("Practice"):
+        with gr.Tab("Practice", elem_classes="eo-narrow"):
             ui.make_static(ui.practice_header_html(logo, 3, 10))
             ui.make_static(ui.question_html(song, moment))
             ui.make_stop(song, moment)

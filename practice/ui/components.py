@@ -7,6 +7,9 @@ How the pieces talk to each other in the browser:
 - the player sends an "eo-time" event while it plays; the lanes flow and the count card follow it
 - the moments list sends an "eo-seek" event; the player jumps there (lead_in) and plays
 - the song map (overview) sends "eo-seek" too, to the "1" of the 8-count tapped, and its playhead follows "eo-time"
+- the play button stays reachable: a mini player (play or pause, time, −2×8) is pinned to the bottom of the screen while the player is scrolled out of view
+- a lane with levels (one per 8-count) is drawn as blocks, darker where it plays louder; without levels, on/off spans
+- the lyrics card follows "eo-time" (line sung now, its English, the next line); a tapped line sends "eo-seek"
 - a player in a hidden tab ignores "eo-seek" and "eo-mix", so the Song tab and Draw can each have a player
 - the lanes (mute and solo) call Python's mix_layers() and send an "eo-mix" event; the player swaps to that mix
 - the count card (shift the "1") and the answer grid send a click event to Python with trigger()
@@ -149,6 +152,27 @@ def _shift(m, t):
     return (window_seconds(m) * PLAYHEAD - t) / m["duration"] * 100
 
 
+LEVEL_MIN = 0.15      # an 8-count under this level (about 15 dB under the lane's own loud level) is drawn empty
+
+
+def lane_blocks(m, name, color):
+    # The bars of one lane. With m["levels"] (one 0..1 per 8-count, from the "1" on): one block per 8-count, darker
+    # when the lane plays louder, so a lane that plays all song long still shows where it drops and where it pushes.
+    # Without levels (an older map): the on/off spans as before.
+    levels = (m.get("levels") or {}).get(name)
+    if not levels:
+        return "".join(f'<span style="left:{_pct(m, a):.3f}%;width:{_pct(m, b - a):.3f}%;background:{color}"></span>'
+                       for a, b in m["layers"][name])
+    starts = list(bar_starts(m)) + [m["duration"]]
+    out = ""
+    for i, lv in enumerate(levels[:len(starts) - 1]):
+        if lv >= LEVEL_MIN:
+            a, b = starts[i], starts[i + 1]
+            out += (f'<span class="lv" style="left:{_pct(m, a):.3f}%;width:{_pct(m, b - a):.3f}%;background:{color};'
+                     f'--lv:{0.25 + 0.75 * lv:.2f}"></span>')
+    return out
+
+
 def lanes_html(m, t=0.0, mixable=False):
     # The lanes flow right to left under a fixed playhead (a third from the left), about 4 bars on screen.
     # Section strip, event marks, faint lines on every "1" and the layer spans all sit on one reel that moves.
@@ -162,8 +186,7 @@ def lanes_html(m, t=0.0, mixable=False):
     names, tracks = "", ""
     for name in lanes_of(m):
         color = LAYER_COLORS.get(name, OTHER_LAYER)
-        spans = "".join(f'<span style="left:{_pct(m, a):.3f}%;width:{_pct(m, b - a):.3f}%;background:{color}"></span>'
-                        for a, b in m["layers"][name])
+        spans = lane_blocks(m, name, color)
         label = f'<i style="background:{color}"></i>{esc(name)}'
         if name in mix_lanes:
             label = f'<button class="eo-name eo-mute" data-lane="{esc(name)}" aria-pressed="false" aria-label="Mute {esc(name)}">{label}</button>'
@@ -207,7 +230,13 @@ def player_html(m, audio_url, t=0.0):
             f'</div><div class="eo-controls"><button class="eo-btn" data-action="back" data-n="4" aria-label="Back four 8-counts">−4×8</button>'
             f'<button class="eo-btn" data-action="back" data-n="2" aria-label="Back two 8-counts">−2×8</button>'
             f'<span style="flex:1"></span><button class="eo-btn" data-action="speed" aria-pressed="false">0.75×</button>'
-            f'<button class="eo-btn" data-action="loop" aria-pressed="false">Loop 8</button></div></div>')
+            f'<button class="eo-btn" data-action="loop" aria-pressed="false">Loop 8</button></div>'
+            # the mini player: pinned to the bottom of the screen while the player above is scrolled out of view
+            f'<div class="eo-mini"><button class="eo-play" data-action="play" aria-label="Play or pause"{off}>'
+            f'<span class="go">{PLAY}</span><span class="pause">{PAUSE}</span></button>'
+            f'<span class="eo-mini-time eo-mono"><b>{clock(t)}</b> <span class="eo-muted">/ {clock(m["duration"])}</span></span>'
+            f'<span style="flex:1"></span><button class="eo-btn" data-action="back" data-n="2" aria-label="Back two 8-counts">−2×8</button>'
+            f'</div></div>')
 
 
 def _tags(m):
@@ -291,8 +320,7 @@ def overview_html(m, t=0.0):
               f'<div class="eo-ov-track eo-ov-hit">{hits}</div>')
     for name in lanes_of(m):
         color = LAYER_COLORS.get(name, OTHER_LAYER)
-        spans = "".join(f'<span style="left:{_pct(m, a):.3f}%;width:{_pct(m, b - a):.3f}%;background:{color}"></span>'
-                        for a, b in m["layers"][name])
+        spans = lane_blocks(m, name, color)
         names += f'<span class="eo-ov-name" style="height:10px"><i style="background:{color}"></i>{esc(name)}</span>'
         tracks += f'<div class="eo-ov-track eo-ov-lane">{spans}</div>'
     step = next(n for n in (30, 60, 120, 300) if m["duration"] / n <= 5)    # at most about 5 time labels
@@ -304,6 +332,37 @@ def overview_html(m, t=0.0):
             f'<div class="eo-ov-top"><b>Song map</b><span>tap a spot: it plays from that 8-count</span></div>'
             f'<div class="eo-ov-grid"><div class="eo-ov-names">{names}</div><div class="eo-ov-tracks">{tracks}</div></div>'
             f'<div class="eo-legend">{legend}</div></div>')
+
+
+LYRIC_GRACE = 1.5      # seconds a sung line stays on screen after it ends
+
+
+def lyric_at(lines, t):
+    # (index of the line on screen or None, index of the next line or None) at time t
+    i = bisect.bisect_right([ln["start"] for ln in lines], t) - 1
+    now = i if i >= 0 and t <= lines[i]["end"] + LYRIC_GRACE else None
+    nxt = i + 1 if i + 1 < len(lines) else None
+    return now, nxt
+
+
+def lyrics_html(lyrics, t=0.0):
+    # Calm lyrics card under the player: the line sung now (Spanish, large), its English under it, the next line faded.
+    # lyrics is data/results/NN_lyrics.json ({"lines": [{"start", "end", "text", "en"}]}) or None. Tap a line: play from it.
+    lines = (lyrics or {}).get("lines") or []
+    if not lines:
+        return ('<div class="eo eo-card eo-lyrics empty"><div class="eo-ly-head"><span>Lyrics</span></div>'
+                '<div class="eo-ly-none eo-muted">No lyrics yet for this song.</div></div>')
+    now, nxt = lyric_at(lines, t)
+    cur = lines[now] if now is not None else None
+    nl = lines[nxt] if nxt is not None else None
+    data = json.dumps([[round(ln["start"], 2), round(ln["end"], 2), ln["text"], ln.get("en", "")] for ln in lines],
+                      ensure_ascii=False)
+    return (f'<div class="eo eo-card eo-lyrics" data-lines="{esc(data)}">'
+            f'<div class="eo-ly-head"><span>Lyrics</span><span class="eo-chip soft">auto · may be wrong</span></div>'
+            f'<button class="eo-ly-now{"" if cur else " rest"}" data-t="{cur["start"] if cur else ""}">'
+            f'<span class="eo-ly-es">{esc(cur["text"]) if cur else "♪"}</span>'
+            f'<span class="eo-ly-en">{esc(cur.get("en", "")) if cur else ""}</span></button>'
+            f'<button class="eo-ly-next" data-t="{nl["start"] if nl else ""}">{esc(nl["text"]) if nl else ""}</button></div>')
 
 
 def practice_header_html(logo_url, done, total):
@@ -339,7 +398,9 @@ def stop_html(m, moment, hidden=2):
         cells = ""
         for j in idx:
             a, b = beats[j], beats[j + 1] if j + 1 < len(beats) else m["duration"]
-            on = any(s < b and e > a for s, e in m["layers"][name])
+            lv, bi = (m.get("levels") or {}).get(name), (j - m["one_beat"]) // 8     # bar of this count
+            on = (lv[bi] >= LEVEL_MIN if lv and 0 <= bi < len(lv)
+                  else any(s < b and e > a for s, e in m["layers"][name]))
             cells += ('<span class="hidden"></span>' if j >= stop
                       else f'<span style="background:{color}"></span>' if on else "<span></span>")
         rows += f'<div class="eo-stop-row"><span class="name">{esc(name)}</span><div class="eo-cells">{cells}</div></div>'
@@ -411,6 +472,7 @@ function tick() {
   const dur = a.duration || parseFloat(b.dataset.dur), t = a.currentTime;
   b.querySelector('.eo-knob').style.left = (100 * t / dur) + '%';
   b.querySelector('.eo-time b').textContent = fmt(t);
+  const mini = b.querySelector('.eo-mini-time b'); if (mini) mini.textContent = fmt(t);
   b.classList.toggle('playing', !a.paused);
   window.dispatchEvent(new CustomEvent('eo-time', { detail: { t: t } }));
   if (!a.paused) requestAnimationFrame(tick);
@@ -475,6 +537,19 @@ window.addEventListener('eo-mix', (e) => {
   });
 });
 ['play', 'pause', 'seeked'].forEach((n) => element.addEventListener(n, (e) => { if (e.target === audio()) tick(); }, true));
+// The mini player shows while the play row is scrolled out of view (only for the player in the open tab)
+const inView = new IntersectionObserver((seen) => {   // not called "watch": Gradio passes a watch argument
+  const b = box(); if (!b) return;
+  seen.forEach((s) => b.classList.toggle('away', !s.isIntersecting && !!element.offsetParent));
+});
+let watched = null;
+function follow() {                   // a new song replaces the player's HTML: watch the new play row
+  const row = element.querySelector('.eo-player-row');
+  if (!row || row === watched) return;
+  if (watched) inView.unobserve(watched);
+  watched = row; inView.observe(row);
+}
+follow(); new MutationObserver(follow).observe(element, { childList: true, subtree: true });
 window.addEventListener('eo-seek', (e) => {
   const a = audio(); if (!a || !element.offsetParent) return;      // a player in a hidden tab stays still
   unlock(); jump(e.detail.t); a.play();
@@ -578,6 +653,35 @@ window.addEventListener('eo-time', (e) => {          // the playhead follows the
 });
 """
 
+LYRICS_JS = """
+let key = null, lines = [], shown = '';
+function load() {                                    // read the lines again when the song changes
+  const b = element.querySelector('.eo-lyrics'); const d = b ? b.dataset.lines : null;
+  if (d !== key) { key = d; lines = d ? JSON.parse(d) : []; shown = ''; }
+  return b;
+}
+function show(t) {
+  const b = load(); if (!b || !lines.length) return;
+  let i = lines.length - 1; while (i >= 0 && lines[i][0] > t) i--;
+  const now = i >= 0 && t <= lines[i][1] + 1.5 ? i : -1, nxt = i + 1 < lines.length ? i + 1 : -1;
+  if (now + '|' + nxt === shown) return;               // same lines as before: leave them
+  shown = now + '|' + nxt;
+  const n = b.querySelector('.eo-ly-now'), x = b.querySelector('.eo-ly-next');
+  n.classList.toggle('rest', now < 0);
+  n.dataset.t = now < 0 ? '' : lines[now][0];
+  n.querySelector('.eo-ly-es').textContent = now < 0 ? '\u266A' : lines[now][2];
+  n.querySelector('.eo-ly-en').textContent = now < 0 ? '' : lines[now][3];
+  x.dataset.t = nxt < 0 ? '' : lines[nxt][0];
+  x.textContent = nxt < 0 ? '' : lines[nxt][2];
+  n.classList.remove('fresh'); void n.offsetWidth; n.classList.add('fresh');   // soft fade-in of the new line
+}
+window.addEventListener('eo-time', (e) => { if (element.offsetParent) show(e.detail.t); });   // a hidden tab stays still
+element.addEventListener('click', (e) => {          // tap a line: play from just before it
+  const b = e.target.closest('[data-t]'); if (!b || b.dataset.t === '') return;
+  window.dispatchEvent(new CustomEvent('eo-seek', { detail: { t: Math.max(0, parseFloat(b.dataset.t) - 0.3) } }));
+});
+"""
+
 PRACTICE_JS = """
 let until = null;
 function watch() {
@@ -639,6 +743,11 @@ def make_moments(m):
 def make_overview(m, t=0.0):
     # The song map picture; taps send eo-seek to the player on the same tab
     return _block(overview_html(m, t), OVERVIEW_JS)
+
+
+def make_lyrics(lyrics, t=0.0):
+    # Lyrics card under the player; follows eo-time, a tap sends eo-seek
+    return _block(lyrics_html(lyrics, t), LYRICS_JS)
 
 
 def make_stop(m, moment):

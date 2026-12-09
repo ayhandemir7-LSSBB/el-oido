@@ -9,3 +9,4 @@ requests==2.34.2
 python-dotenv==1.2.4
 gradio==6.33.0
 ipykernel==7.4.0
+faster-whisper==1.2.1

@@ -7,7 +7,12 @@ Files (no new analysis): reads NN_beats.json and NN_layers.json (EO-05), NN_even
     sections_review.csv rows replace the section list when the sections file holds other starts or labels.
   - Layer spans (when each lane plays): EO-06/EO-07 save no lane activity, so they are measured here with the
     src/layers.py helpers: a frame plays above layers.ACTIVE_DB (-30 dB) of the full song's loud level; gaps
-    under 1 bar are merged. This is the one measurement of this step (labelled measured).
+    under 1 bar are merged.
+  - Levels (EO-13): one value per 8-count per lane, from the same lane RMS (each lane is decoded once): the lane's RMS
+    in that bar in dB against its own LEVEL_PERCENTILE (95th) percentile frame RMS, + LEVEL_DB, / LEVEL_DB, clipped to
+    0..1 and rounded to 2 (1 = the lane's own loud level, 0 = LEVEL_DB or more under it). Bars = components.bar_starts
+    plus the song's end as the last end. Spans and levels are the measurements of this step (labelled measured);
+    levels are not sent to Airtable.
   - Play links: APP_BASE_URL/?song=N&t=start, start = practice/ui/components.lead_in (the "1" of the 8-count
     before the moment's own 8-count).
   - Sections (D22): neighbouring sections with the same label become one section (practice/ui/components.merged_sections)
@@ -38,7 +43,7 @@ import events as ev
 import layers
 import sections as sc
 from split_local import find_audio
-from ui.components import lead_in, merged_sections   # same start rule and section blocks as the practice app
+from ui.components import bar_starts, lead_in, merged_sections   # same start rule, bars and section blocks as the app
 
 RESULTS = ROOT / "data" / "results"
 SONGS_CSV = ROOT / "data" / "songs.csv"
@@ -52,6 +57,8 @@ MOMENTS_TABLE = "tblnmMH0DoWtOxhhS"
 BATCH = 10            # Airtable takes at most 10 records per call
 MIN_GAP_S = 0.2       # at most 5 calls per second
 MAX_MOMENTS = 15      # per song (Free plan: 1,000 records)
+LEVEL_DB = 18         # levels: 0 = this many dB or more under the lane's own loud level (EO-13)
+LEVEL_PERCENTILE = 95 # levels: a lane's own loud level = this percentile of its frame RMS
 MOMENT_TYPES = ["section", "entry", "stop", "break", "bass_out", "hit", "roll"]   # the Type options in Airtable
 UI_TYPE = {"stop": "break", "break": "break", "hit": "hit"}   # practice app types; others keep their type
 WORDS = {"stop": "stop", "break": "break", "bass_out": "bass out", "hit": "hit", "roll": "roll"}   # map.md words
@@ -150,11 +157,31 @@ def spans(active, frame_s, min_gap_s):
     return [[round(float(s), 2), round(float(e), 2)] for s, e in out]
 
 
-def layer_spans(song_id, lanes, bar_len):
-    # A lane plays where its frame RMS is above layers.ACTIVE_DB of the full song's loud level (the EO-05 rule)
+def lane_levels(rms, bars):
+    # One level per 8-count (bars = start times, then the song's end): the lane's RMS in that bar in dB against its
+    # own LEVEL_PERCENTILE frame RMS, + LEVEL_DB, / LEVEL_DB, clipped to 0..1 and rounded to 2
+    ref = max(float(np.percentile(rms, LEVEL_PERCENTILE)), 1e-10) if len(rms) else 1e-10
+    frame_s = layers.HOP / layers.SR
+    out = []
+    for a, b in zip(bars[:-1], bars[1:]):
+        part = rms[int(a / frame_s):max(int(b / frame_s), int(a / frame_s) + 1)]
+        level = float(np.sqrt(np.mean(part ** 2))) if len(part) else 0.0
+        db = 20 * np.log10(max(level, 1e-10) / ref)
+        out.append(round(float(np.clip((db + LEVEL_DB) / LEVEL_DB, 0, 1)), 2))
+    return out
+
+
+def layer_spans(song_id, lanes, bar_len, bars):
+    # (spans, levels). A lane plays where its frame RMS is above layers.ACTIVE_DB of the full song's loud level (the
+    # EO-05 rule); levels per 8-count come from the same RMS (lane_levels), so each lane is decoded once
     loud = layers.loud_level(layers.frame_rms(layers.load_mono(find_audio(song_id))))
     on = loud * 10 ** (layers.ACTIVE_DB / 20)
-    return {lane: spans(sc.lane_rms(files) > on, layers.HOP / layers.SR, bar_len) for lane, files in lanes.items()}
+    out_spans, out_levels = {}, {}
+    for lane, files in lanes.items():
+        rms = sc.lane_rms(files)
+        out_spans[lane] = spans(rms > on, layers.HOP / layers.SR, bar_len)
+        out_levels[lane] = lane_levels(rms, bars)
+    return out_spans, out_levels
 
 
 # ---------- The map ----------
@@ -181,6 +208,8 @@ def build_map(song_id, notes, base_url, events_csv=EVENTS_CSV, sections_csv=SECT
     events, rejected, n_event_fixes = apply_event_review(song_id, evs["events"], evs["rejected"], grid, events_csv)
     parts, sections_fixed = apply_section_review(song_id, sec, b["beats"], b["one_beat"], sections_csv)
     sections = merge_sections(parts)   # D22: one section per run of the same label
+    bars = list(bar_starts(b)) + [sec["duration"]]   # EO-13: every 8-count from the first "1", then the song's end
+    lane_spans, levels = layer_spans(song_id, lay["lanes"], bar_len, bars)
     entries = sec["singer_entries"]
 
     # Events for the practice app: its 4 types where they fit, the original type in detail and in kind
@@ -209,7 +238,7 @@ def build_map(song_id, notes, base_url, events_csv=EVENTS_CSV, sections_csv=SECT
                              for s in parts],   # one row per raw part: a lead change inside a block stays visible
         "events": ui_events, "rejected_events": rejected,
         "singer_entries": entries, "call_response": sec["call_response"], "usual_turns": sec["usual_turns"],
-        "layers": layer_spans(song_id, lay["lanes"], bar_len),
+        "layers": lane_spans, "levels": levels,
         "mix_lanes": lay["mix_lanes"], "layer_files": lay["lanes"], "check_layers": lay["check_layers"],
         "first_vocal": entries[0]["time"] if entries else None,
         "mambo_at": next((s["start"] for s in sections if s["label"] == "mambo"), None),
@@ -218,7 +247,7 @@ def build_map(song_id, notes, base_url, events_csv=EVENTS_CSV, sections_csv=SECT
         "steps": {"beats": True, "layers": True, "events": True, "sections": True, "map": True},
         "reviews_applied_here": {"event_rows": n_event_fixes, "sections": sections_fixed},
         "notes": notes, "play": play_link(base_url, song_id),
-        "labels": ("beats, BPM, event times, singer entries, turns and layer spans are measured; section labels, event "
+        "labels": ("beats, BPM, event times, singer entries, turns, layer spans and levels are measured; section labels, event "
                    "types and strength are guesses unless source is review or ayhan; notes are Ayhan's (Airtable)"),
     }
     m["moments"] = moment_rows(m, base_url)

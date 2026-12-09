@@ -1,0 +1,148 @@
+{
+ "id": 5,
+ "duration": 180.024,
+ "bars": 55,
+ "fixed": false,
+ "sections": [
+  {
+   "start": 0.0,
+   "end": 18.646,
+   "start_bar": 1,
+   "end_bar": 5,
+   "label": "intro",
+   "confidence": 1.0,
+   "lead_instrument": "piano",
+   "source": "guess"
+  },
+  {
+   "start": 18.646,
+   "end": 37.965,
+   "start_bar": 6,
+   "end_bar": 11,
+   "label": "verse",
+   "confidence": 1.0,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 37.965,
+   "end": 97.106,
+   "start_bar": 12,
+   "end_bar": 30,
+   "label": "verse",
+   "confidence": 0.82,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 97.106,
+   "end": 115.891,
+   "start_bar": 31,
+   "end_bar": 36,
+   "label": "verse",
+   "confidence": 0.69,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 115.891,
+   "end": 137.927,
+   "start_bar": 37,
+   "end_bar": 43,
+   "label": "solo",
+   "confidence": 0.3,
+   "lead_instrument": "other",
+   "source": "guess",
+   "reason": "no vocals, no strong brass, no instrument clearly on top (1.7 dB, measured)"
+  },
+  {
+   "start": 137.927,
+   "end": 156.828,
+   "start_bar": 44,
+   "end_bar": 49,
+   "label": "verse",
+   "confidence": 1.0,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 156.828,
+   "end": 180.024,
+   "start_bar": 50,
+   "end_bar": 55,
+   "label": "ending",
+   "confidence": 0.66,
+   "lead_instrument": "other",
+   "source": "guess"
+  }
+ ],
+ "singer_entries": [
+  {
+   "who": "lead",
+   "time": 19.83,
+   "bar": 6,
+   "count": "4"
+  },
+  {
+   "who": "coro",
+   "time": 54.358,
+   "bar": 17,
+   "count": "3"
+  },
+  {
+   "who": "coro",
+   "time": 94.018,
+   "bar": 30,
+   "count": "1"
+  },
+  {
+   "who": "lead",
+   "time": 102.075,
+   "bar": 32,
+   "count": "6"
+  },
+  {
+   "who": "lead",
+   "time": 137.927,
+   "bar": 44,
+   "count": "1"
+  },
+  {
+   "who": "coro",
+   "time": 155.156,
+   "bar": 49,
+   "count": "5"
+  }
+ ],
+ "call_response": [],
+ "usual_turns": {
+  "lead": null,
+  "coro": null,
+  "text": "no turns (median turn length)"
+ },
+ "thresholds": {
+  "FLOOR_DB": -40,
+  "PLAY_DB": -30,
+  "NOVELTY_BARS": 4,
+  "PEAK_BARS": 2,
+  "NOVELTY_DB": 5,
+  "PULL_BARS": 1,
+  "PULL_TYPES": [
+   "stop",
+   "break",
+   "roll"
+  ],
+  "ROLL_ON_1_ONLY": true,
+  "MIN_BARS": 4,
+  "VOCAL_SHARE": 0.25,
+  "BRASS_SHARE": 0.5,
+  "BRASS_DB": -20,
+  "ON_TOP_DB": 6,
+  "ENTRY_QUIET_BARS": 2,
+  "TURN_GAP_BEATS": 4,
+  "MIN_TURN_BEATS": 2,
+  "MIN_TURNS": 2,
+  "LOW_CONFIDENCE": 0.5
+ },
+ "labels": "times, bars, levels, singer entries, turns and lead instrument are measured from the layers; boundaries, section labels and confidence are guesses until Ayhan's review (source review = his)"
+}

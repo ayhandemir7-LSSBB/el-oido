@@ -12,7 +12,7 @@ A personal tool to learn the songs of a salsa musicality competition by ear. For
 - runs a practice app you open on your phone at home, with flowing layer lanes and Solo/Mute per layer.
 
 ## Status
-December 2026. EO-01 to EO-09 are built and tested on the pilot songs #2, #18 and #49. Next: EO-10 patterns, EO-11 practice app, EO-12 add a song. Cards: `board.md`. Specs: `specs/`.
+December 2026. EO-01 to EO-11 are built and tested on the pilot songs #2, #18 and #49; EO-12 (add a song) is in review; EO-13 (lyrics, lane levels, wide Song layout, new songs without cloud layers) is in progress. Cards: `board.md`. Specs: `specs/`.
 
 ## No music in this repo
 Audio, layers and clips stay on your own laptop (`audio/` and `stems/` are git-ignored). Bring your own bought songs.
@@ -61,13 +61,14 @@ Your settings live in `.env` (a copy of `.env.example`; never commit it). An emp
 | `APP_PASSWORD` | Password for the practice app (anyone on your Wi-Fi could open it) | the practice app does not start |
 | `APP_SHARE` | `true` also opens a Gradio share link while the Mac is on, to practice away from home (D21); needs `APP_PASSWORD`; the link changes at every start | `false`: home Wi-Fi only, no share link |
 | `MVSEP_API_KEY` | Your MVSep key for the cloud layers (`src/split_cloud.py`) | the cloud step prints SKIP |
+| `LYRICS_MODEL` | Whisper model for the lyrics step (`src/lyrics.py`, runs on the laptop, downloaded on first use); the `turbo` models do not translate | `medium` |
 | `AIRTABLE_TOKEN` | Your Airtable personal access token (`src/song_map.py`) | Airtable prints SKIP; song maps stay files only |
 | `AIRTABLE_BASE_ID` | Your Airtable base id | Airtable prints SKIP |
 | `N8N_WEBHOOK_URL` | Run song's webhook; the tap page calls it after a tap | the tap page saves the tap and re-runs beats; run events, sections and the map yourself |
 | `N8N_WEBHOOK_SECRET` | Value of the `X-El-Oido-Secret` header, the same value as the n8n Header Auth credential | the tap page sends no header, so Run song's webhook refuses the call |
 
 ## The pipeline
-Seven steps per song, in this order. Every step runs for one song id, prints SKIP when its output is already there, and redoes with `--force`.
+Eight steps per song, in this order. Every step runs for one song id, prints SKIP when its output is already there, and redoes with `--force`.
 
 | # | from_step | Script | What it writes |
 |---|---|---|---|
@@ -77,13 +78,16 @@ Seven steps per song, in this order. Every step runs for one song id, prints SKI
 | 4 | `beats` | `src/beats.py` | `data/results/NN_beats.json` (beats, BPM, counts, the "1"); `stems/NN/check_click.mp3` (the song with a click on every 1 and a soft click on 2 and 6) |
 | 5 | `events` | `src/events.py` | `data/results/NN_events.json` (stops, breaks, bass out, hits and rolls, on the count) |
 | 6 | `sections` | `src/sections.py` | `data/results/NN_sections.json` (sections, singer entries, call and response, lead instrument) |
-| 7 | `map` | `src/song_map.py` | `data/results/NN_map.json` and NN_map.md; the Songs row and Moments rows in Airtable (optional); `data/airtable_sync.csv` |
+| 7 | `map` | `src/song_map.py` | `data/results/NN_map.json` (with `levels`: how loud each lane plays per 8-count, measured) and NN_map.md; the Songs row and Moments rows in Airtable (optional); `data/airtable_sync.csv` |
+| 8 | `lyrics` | `src/lyrics.py` | `data/results/NN_lyrics.json`: the sung lines in Spanish with English under each, by Whisper on the laptop (faster-whisper, nothing uploaded; a guess, it mishears lines); git-ignored, as lyrics are copyrighted. No vocals stem = SKIP |
 
 Three ways to run:
 
 1. **One step:** `.venv/bin/python src/run_step.py STEP --id N [--force] [--from-step S] [--skip-cloud]`, with STEP one of the from_step names. `--from-step S` skips the steps before S and forces S and later; `--skip-cloud` skips the cloud step. It adds one row per call to `data/run_log.csv` (song, step, status, seconds, when) and ends with `STATUS done`, `STATUS skip` or `STATUS failed`. `run_step.py --songs` prints the song ids with audio, pilots first. A script also runs on its own (`.venv/bin/python src/beats.py --id 2 --force`), without a log row.
 2. **One song:** n8n "El Oído: Run song", from its Test run trigger (the song id is in the Test input node) or its webhook: POST `http://localhost:5678/webhook/el-oido/run` with the header `X-El-Oido-Secret` and `{"id": 2, "force": false, "from_step": null, "skip_cloud": false}`. n8n answers when the last step has finished: status done, skipped, failed (with the failed step and its last lines) or invalid.
 3. **All songs:** n8n "El Oído: Run all" (Start trigger): lists the songs with audio (`run_step.py --songs`) and calls Run song for each, one at a time.
+
+**Add a song** (practice app, the closed fold at the bottom of Song): saves the file and calls Run song. "Include cloud layers" starts unticked, so a new song runs with `skip_cloud` true (no MVSep credits); tick it before Run to include them. Retry repeats the run with the same choice.
 
 ## Your fixes win
 Re-runs always use your fixes over the guesses.
@@ -142,7 +146,7 @@ The song map fields the UI reads (the data contract) are in [practice/ui/README.
 ```
 specs/            one spec per card
 notebooks/        one task notebook per card
-src/              one step per file: split_local, split_cloud, layers, beats, events, sections, song_map; run_step (runs and logs one step); songs (song list, add_song); tap_one (tap page)
+src/              one step per file: split_local, split_cloud, layers, beats, events, sections, song_map, lyrics; run_step (runs and logs one step); songs (song list, add_song); tap_one (tap page)
 n8n/              el_oido_run_song.json, el_oido_run_all.json (no credentials)
 data/             songs.csv, review files, logs
 data/results/     NN_layers, NN_beats, NN_events, NN_sections (.json), NN_map.md; NN_map.json stays local
@@ -156,4 +160,4 @@ secrets/          private files (git-ignored)
 ```
 
 ## Local only (git-ignored)
-`.env`, `audio/`, `stems/`, `secrets/` (except .gitkeep), `.venv/`, data/results/NN_map.json (holds play links and your Notes), `data/run_log.csv`, `data/airtable_sync.csv`, `data/cloud_log.csv`, `data/file_check.csv`, `data/rename_log.csv` and the notebook backups in `data/_backup/`. The full list is in `.gitignore`.
+`.env`, `audio/`, `stems/`, `secrets/` (except .gitkeep), `.venv/`, data/results/NN_map.json (holds play links and your Notes), data/results/NN_lyrics.json (copyrighted words), `data/run_log.csv`, `data/airtable_sync.csv`, `data/cloud_log.csv`, `data/file_check.csv`, `data/rename_log.csv` and the notebook backups in `data/_backup/`. The full list is in `.gitignore`.

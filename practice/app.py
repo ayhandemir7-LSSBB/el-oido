@@ -1,5 +1,7 @@
 """EO-11 practice app, 4 tabs: Song, Draw, Quiz (Which song, What comes next, Cards, weak songs) and Tap "1".
 EO-12 "Add a song" (a closed fold at the bottom of Song): save a new song, run the pipeline in n8n, follow its steps.
+EO-13 lyrics under the player (data/results/NN_lyrics.json, git-ignored), Song in two columns on a laptop (eo-main |
+eo-side, stacked on a phone in the same order), Quiz and Tap "1" phone-wide (eo-narrow), new songs without cloud layers.
 
 Run from the repo root:  caffeinate -i .venv/bin/python practice/app.py   (caffeinate keeps the Mac awake)
 Laptop: http://localhost:7860 · phone on the home Wi-Fi: APP_BASE_URL · login with APP_PASSWORD (any user name).
@@ -7,6 +9,7 @@ APP_SHARE=true also opens a Gradio share link (D21); it changes at every start. 
 The look comes from practice/ui (README.md there); the questions and the practice log live in drills.py.
 """
 import csv
+import json
 import math
 import os
 import random
@@ -71,6 +74,12 @@ def map_text(song_id):
     return f"```\n{(dr.RESULTS / f'{song_id:02d}_map.md').read_text(encoding='utf-8')}\n```"
 
 
+def load_lyrics(song_id):
+    # EO-13 data/results/NN_lyrics.json, or None when the song has no lyrics yet (the card then says so)
+    path = dr.RESULTS / f"{song_id:02d}_lyrics.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def song_view(song_id, t=0.0):
     # Everything Song view shows for one song, opened at t seconds
     m = dr.load_map(song_id)
@@ -78,7 +87,8 @@ def song_view(song_id, t=0.0):
     p = dr.load_patterns()
     chip = ui.chip("check layers", "soft") if dr.check_layers(m) else ""
     return [song_id, song_id, ui.header_html(LOGO, "El Oído", chip) + ui.song_title_html(m), ui.lanes_html(m, t, mixable=True),
-            ui.player_html(m, dr.audio_url(song_id), t), ui.overview_html(m, t), ui.count_html(m, t),
+            ui.player_html(m, dr.audio_url(song_id), t), ui.lyrics_html(load_lyrics(song_id), t), ui.overview_html(m, t),
+            ui.count_html(m, t),
             ui.moments_html(dict(m, events=dr.moment_events(m))), event_list(m, dr.standout_events(song_id, p)),
             event_list(m, dr.choreo_events(m, p)), f"Similar songs: {dr.similar_text(song_id, p)}",
             REBUILDS.get(song_id, ""), map_text(song_id)]
@@ -256,24 +266,25 @@ def on_mode(mode):
 # ---------- Draw ----------
 
 def on_draw():
-    # A random song with audio, from the start, in a plain player; nothing of the map shows (no title, song map or text)
+    # A random song with audio, from the start, in a plain player; nothing of the map shows (no title, song map, text
+    # or lyrics: the lyrics card is emptied)
     song = random.choice(sorted(dr.audio_files()))
     return (song, dr.clip_html(dr.audio_url(song), 0), "Song drawn. Listen, count, then reveal the map.", "", "", "",
-            gr.update(visible=False))
+            gr.update(visible=False), ui.lyrics_html(None))
 
 
 def on_reveal(song):
-    # (note, player, title, song map, text map, fold). After Reveal the El Oído player replaces the plain one, so a tap
-    # on the song map plays from that 8-count (press play again)
+    # (note, player, title, song map, text map, fold, lyrics). After Reveal the El Oído player replaces the plain one,
+    # so a tap on the song map plays from that 8-count (press play again); the lyrics card fills only here
     if song is None:
-        return "Draw a song first.", gr.update(), "", "", "", gr.update(visible=False)
+        return "Draw a song first.", gr.update(), "", "", "", gr.update(visible=False), ui.lyrics_html(None)
     if song not in dr.map_ids():
         return (f"#{song:02d} {dr.song_names().get(song, '')}: no map yet (run the pipeline for this song).", gr.update(),
-                "", "", "", gr.update(visible=False))
+                "", "", "", gr.update(visible=False), ui.lyrics_html(None))
     m = dr.load_map(song)
     return ("Map revealed: press play again, or tap the song map to play from that 8-count.",
             ui.player_html(m, dr.audio_url(song), 0.0), ui.song_title_html(m), ui.overview_html(m, 0.0), map_text(song),
-            gr.update(visible=True))
+            gr.update(visible=True), ui.lyrics_html(load_lyrics(song), 0.0))
 
 
 # ---------- Add a song (EO-12) ----------
@@ -484,38 +495,44 @@ def build_demo():
                 head = ui.make_static(ui.header_html(LOGO, "El Oído") + ui.song_title_html(first))
                 picker = gr.Dropdown(choices=song_choices(), value=ids[0],
                                      label="Song", container=False)
-                lanes = ui.make_lanes(first, 0.0, mix_layers=mix_layers)
-                player = ui.make_player(first, dr.audio_url(ids[0]), 0.0)
-                overview = ui.make_overview(first, 0.0)
-                count = ui.make_count(first, 0.0)
-                shift_note = gr.Markdown()
-                moments = ui.make_moments(dict(first, events=dr.moment_events(first)))
-                gr.Markdown("**Standouts** (patterns.json; rare = guess)")
-                standouts = ui.make_moments(dict(first, events=[]))     # filled when the page opens (on_load)
-                gr.Markdown("**Choreo notes**")
-                choreo = ui.make_moments(dict(first, events=[]))
-                similar = gr.Markdown()
-                with gr.Accordion("Count map (text)", open=False):
-                    the_text = gr.Markdown(map_text(ids[0]))
-                # EO-12 Add: a closed fold here, because a 5th tab does not fit a 390 px phone screen
-                with gr.Accordion("Add a song", open=False):
-                    gr.Markdown("The file goes to audio/ and the full pipeline runs on the laptop (n8n).")
-                    atitle = gr.Textbox(label="Title")
-                    alisted = gr.Dropdown(choices=missing_choices(), value=None,
-                                          label="or choose a listed song without audio")
-                    aartist = gr.Textbox(label="Artist")
-                    aversion = gr.Textbox(label="Version (optional)")
-                    afile = gr.File(label="Audio file (.mp3 or .m4a)", file_types=UPLOAD_EXT, type="filepath")
-                    asave = gr.Button("Save", variant="primary")
-                    anote = gr.Markdown()
-                    saved = gr.State(None)                   # id of the saved song
-                    acloud = gr.Checkbox(value=True, label="Include cloud layers")
-                    arun = gr.Button("Run", variant="primary")
-                    areq = gr.State(None)                    # the last request sent (id, since, payload)
-                    astatus = gr.Markdown()
-                    aretry = gr.Button("Retry", visible=False)
-                    timer = gr.Timer(3, active=False)        # polls data/run_log.csv while a run is on
-                view = [current, picker, head, lanes, player, overview, count, moments, standouts, choreo, similar,
+                # EO-13: two columns on a laptop (eo-main | eo-side); on a phone they stack in this same order
+                with gr.Row(equal_height=False):
+                    with gr.Column(scale=3, min_width=420, elem_classes="eo-main"):
+                        lanes = ui.make_lanes(first, 0.0, mix_layers=mix_layers)
+                        player = ui.make_player(first, dr.audio_url(ids[0]), 0.0)
+                        lyrics = ui.make_lyrics(load_lyrics(ids[0]), 0.0)   # EO-13: right under the player
+                        overview = ui.make_overview(first, 0.0)
+                        count = ui.make_count(first, 0.0)
+                        shift_note = gr.Markdown()
+                    with gr.Column(scale=2, min_width=420, elem_classes="eo-side"):
+                        moments = ui.make_moments(dict(first, events=dr.moment_events(first)))
+                        gr.Markdown("**Standouts** (patterns.json; rare = guess)")
+                        standouts = ui.make_moments(dict(first, events=[]))     # filled when the page opens (on_load)
+                        gr.Markdown("**Choreo notes**")
+                        choreo = ui.make_moments(dict(first, events=[]))
+                        similar = gr.Markdown()
+                        with gr.Accordion("Count map (text)", open=False):
+                            the_text = gr.Markdown(map_text(ids[0]))
+                        # EO-12 Add: a closed fold here, because a 5th tab does not fit a 390 px phone screen
+                        with gr.Accordion("Add a song", open=False):
+                            gr.Markdown("The file goes to audio/ and the full pipeline runs on the laptop (n8n).")
+                            atitle = gr.Textbox(label="Title")
+                            alisted = gr.Dropdown(choices=missing_choices(), value=None,
+                                                  label="or choose a listed song without audio")
+                            aartist = gr.Textbox(label="Artist")
+                            aversion = gr.Textbox(label="Version (optional)")
+                            afile = gr.File(label="Audio file (.mp3 or .m4a)", file_types=UPLOAD_EXT, type="filepath")
+                            asave = gr.Button("Save", variant="primary")
+                            anote = gr.Markdown()
+                            saved = gr.State(None)                   # id of the saved song
+                            # EO-13: unticked, so a new song runs without cloud layers (skip_cloud true, no MVSep credits)
+                            acloud = gr.Checkbox(value=False, label="Include cloud layers")
+                            arun = gr.Button("Run", variant="primary")
+                            areq = gr.State(None)                    # the last request sent (id, since, payload)
+                            astatus = gr.Markdown()
+                            aretry = gr.Button("Retry", visible=False)
+                            timer = gr.Timer(3, active=False)        # polls data/run_log.csv while a run is on
+                view = [current, picker, head, lanes, player, lyrics, overview, count, moments, standouts, choreo, similar,
                         shift_note, the_text]
                 picker.input(song_view, picker, view)
                 count.click(on_shift, current, shift_note)
@@ -526,6 +543,7 @@ def build_demo():
                 draw = gr.Button("Draw a song", variant="primary")
                 dplayer = ui.make_player(first, "", 0.0)
                 dplayer.value = ""                           # empty until a draw: nothing of any map on the page
+                dlyrics = ui.make_lyrics(None)               # EO-13: empty until Reveal, so it never gives the song away
                 note = gr.Markdown()
                 reveal = gr.Button("Reveal the map")
                 dtitle = ui.make_static("")
@@ -533,10 +551,10 @@ def build_demo():
                 dmap.value = ""                              # the song map shows only after Reveal
                 with gr.Accordion("Count map (text)", open=False, visible=False) as dfold:
                     dtext = gr.Markdown()
-                draw.click(on_draw, None, [drawn, dplayer, note, dtitle, dmap, dtext, dfold])
-                reveal.click(on_reveal, drawn, [note, dplayer, dtitle, dmap, dtext, dfold])
+                draw.click(on_draw, None, [drawn, dplayer, note, dtitle, dmap, dtext, dfold, dlyrics])
+                reveal.click(on_reveal, drawn, [note, dplayer, dtitle, dmap, dtext, dfold, dlyrics])
 
-            with gr.Tab("Quiz") as quiz_tab:
+            with gr.Tab("Quiz", elem_classes="eo-narrow") as quiz_tab:   # EO-13: phone-wide on a laptop too
                 score = gr.State(zero)                       # one score for the three modes
                 mode = gr.Radio(MODES, value=MODES[0], label="Quiz mode")
                 with gr.Column(visible=True) as which:
@@ -576,7 +594,7 @@ def build_demo():
                               [cstate, score, score_box, cquestion, canswer, cclip]).then(dr.weak_md, None, weak)
                 quiz_tab.select(dr.weak_md, None, weak)
 
-            with gr.Tab('Tap "1"', id="tap"):
+            with gr.Tab('Tap "1"', id="tap", elem_classes="eo-narrow"):
                 tsongs = tap.song_list()
                 tsong = gr.Dropdown(choices=tsongs, value=tsongs[0][1], label="Song (unsure songs first)")
                 tinfo = gr.Markdown(tap.info_md(tsongs[0][1]))

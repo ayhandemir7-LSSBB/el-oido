@@ -24,13 +24,17 @@ with gr.Blocks(title="El Oído") as demo:
     with gr.Tab("Song"):
         ui.make_static(ui.header_html(logo_url, "El Oído"))
         title = ui.make_static(ui.song_title_html(song))
-        lanes = ui.make_lanes(song, t, mix_layers=mix_layers)   # Solo and Mute columns beside the lanes
-        player = ui.make_player(song, ui.file_url(audio_path), t)   # t from ?song=N&t=seconds
-        overview = ui.make_overview(song, t)    # the whole song in one picture; tap = play from that 8-count
-        count = ui.make_count(song, t)
-        moments = ui.make_moments(song)
+        with gr.Row(equal_height=False):        # two columns on a laptop, stacked on a phone
+            with gr.Column(scale=3, min_width=420, elem_classes="eo-main"):
+                lanes = ui.make_lanes(song, t, mix_layers=mix_layers)   # Solo and Mute columns beside the lanes
+                player = ui.make_player(song, ui.file_url(audio_path), t)   # t from ?song=N&t=seconds
+                lyrics = ui.make_lyrics(lyrics_json, t)   # data/results/NN_lyrics.json or None
+                overview = ui.make_overview(song, t)    # the whole song in one picture; tap = play from that 8-count
+                count = ui.make_count(song, t)
+            with gr.Column(scale=2, min_width=420, elem_classes="eo-side"):
+                moments = ui.make_moments(song)
         count.click(on_shift)        # def on_shift(evt: gr.EventData): evt.action == "shift", evt.delta is -1 or 1
-    with gr.Tab("Practice"):
+    with gr.Tab("Practice", elem_classes="eo-narrow"):    # quiz screens stay phone-like (640 px) on a laptop
         ...
         answers = ui.make_answers(["break", "mambo", "coro", "hit"])
         answers.click(on_answer, outputs=[answers, practice_player])   # evt.choice is the picked type
@@ -55,6 +59,7 @@ To change song, return new HTML from the `*_html` functions, for example `ui.lan
 | `one_beat` | int | index in `beats` of the first "1" (after any shift) |
 | `sections` | list of `{name, start, end}` | names with a colour: intro, verse, montuno, mambo, solo, ending; others are sand. Neighbours with the same name are drawn as one block (`merged_sections`) |
 | `layers` | `{lane: [[start, end], ...]}` | only kept layers; lane names with a colour: lead, coro, brass, congas, timbal, bass, piano, piano2, vibes, other, guitar, maracas, drums (bass = bass + guitar when guitar is bass-pitched, D14); up to 12 lanes |
+| `levels` | `{lane: [0..1 per 8-count]}` | optional (EO-13): one level per 8-count from the first "1", 1 = the lane's own loud level, 0 = 18 dB or more under it. The lanes, song map and quiz grid draw a block per 8-count, darker when louder; under 0.15 is empty. Without it the on/off spans of `layers` are drawn |
 | `events` | list of `{time, type, label, detail}` | types with a colour and icon: break, mambo, coro, hit; others use the accent |
 | `mix_lanes` | list of lane names | the lanes that together make the whole song, each layer once (vocals = lead + coro, drums = its kit parts); these get a mute switch |
 | `layer_files` | `{lane: [paths]}` | layer files per lane, relative to the repo root, e.g. `"bass": ["stems/02/local/bass.mp3", "stems/02/local/guitar.mp3"]`; every lane listed here gets S (solo) |
@@ -65,6 +70,10 @@ Bars and counts are worked out from `beats` and `one_beat`, so a shift of the "1
 - The player sends an `eo-time` event while it plays; the lanes flow right to left under a fixed playhead and the count card follows.
 - Lanes view: about 4 bars of 8 counts on screen, playhead a third from the left (more of what is coming than what is gone), a faint line on every "1". Change `WINDOW_BARS` and `PLAYHEAD` at the top of `components.py`.
 - The song map (`make_overview`) shows the whole song: section blocks with their first bar, moments (rhythm break, coro in, mambo), big hits, one thin row per lane, a time ruler and a playhead that follows `eo-time`. A tap sends `eo-seek` to the "1" of the 8-count tapped.
+- Lanes with `levels` show one block per 8-count, darker where the lane plays louder: bass, piano, congas and maracas play almost all song long in salsa (on/off spans are 85 to 98% full on #2), so the level is what shows the break, the fills and the mambo push.
+- The lyrics card (`make_lyrics`) sits under the player: the line sung now (Spanish, large), its English under it, the next line faded. It follows `eo-time`; a line stays 1.5 s after it ends, then a soft ♪ shows until the next one. A tap sends `eo-seek` to just before that line. `None` or no lines shows "No lyrics yet". Lyrics files are never in git.
+- Page width: on a phone the screen sets it; on a laptop up to 1180 px, with the Song tab in two columns that stack below 860 px. A tab with `elem_classes="eo-narrow"` stays 640 px. Do not put `.gradio-container` rules inside `@media`: Gradio rewrites them so they no longer match.
+- While the player is scrolled out of view, a mini player (play or pause, time, −2×8) is pinned to the bottom of the screen, so the music can always be stopped. Only the player in the open tab shows it.
 - A player in a hidden tab ignores `eo-seek` and `eo-mix`, so the Song tab and Draw can each have a player and a song map, and Solo or Mute on Song never changes the Draw player's song.
 - The moments list sends `eo-seek`; the player starts on the "1" of the 8-count before the moment's own 8-count (8 to 15 counts to get ready; `LEAD_BARS` in `components.py`). Airtable play links (EO-08) should use the same start: `components.lead_in(song, t)`.
 - −4×8 and −2×8 jump back four or two 8-counts, always landing on a "1".

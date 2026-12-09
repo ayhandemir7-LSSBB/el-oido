@@ -3,7 +3,7 @@
   run_step.py STEP --id N [--force] [--from-step S] [--skip-cloud]
   run_step.py --songs      prints a JSON list of song ids with audio, pilots first
 
-Steps in order: local, cloud, layers, beats, events, sections, map.
+Steps in order: local, cloud, layers, beats, events, sections, map, lyrics (EO-13).
   - a step before --from-step, or cloud with --skip-cloud: skip, the script is not run
   - a step at or after --from-step runs with --force ("re-run from here"); --force forces every step that runs
 Status: failed (exit code not 0); skip (exit 0, a line starts with SKIP and no line starts with DONE); else done.
@@ -27,7 +27,8 @@ from songs import load_songs
 from split_local import find_audio
 
 STEPS = {"local": "split_local.py", "cloud": "split_cloud.py", "layers": "layers.py", "beats": "beats.py",
-         "events": "events.py", "sections": "sections.py", "map": "song_map.py"}   # in pipeline order
+         "events": "events.py", "sections": "sections.py", "map": "song_map.py",
+         "lyrics": "lyrics.py"}   # in pipeline order
 PILOTS = [2, 18, 49]
 SRC = ROOT / "src"                      # where the step scripts are (the notebook points this at fake ones)
 LOG = ROOT / "data" / "run_log.csv"

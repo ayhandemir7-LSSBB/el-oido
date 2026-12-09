@@ -154,7 +154,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Check the inputs before anything reaches the shell\nconst STEPS = ['local', 'cloud', 'layers', 'beats', 'events', 'sections', 'map'];\nconst s = $input.first().json;\nconst id = s.id;\nconst fromStep = s.from_step === '' || s.from_step === undefined ? null : s.from_step;\nconst force = s.force ?? false;            // missing = false\nconst skipCloud = s.skip_cloud ?? false;   // missing = false\nlet error = null;\nif (!String(s.REPO_PATH).startsWith('/')) error = 'REPO_PATH in the Settings node must be the full path of your el-oido folder';\nelse if (!Number.isInteger(id) || id < 1) error = 'id must be a whole number';\nelse if (fromStep !== null && !STEPS.includes(fromStep)) error = 'from_step must be null or one of ' + STEPS.join(', ');\nelse if (typeof force !== 'boolean' || typeof skipCloud !== 'boolean') error = 'force and skip_cloud must be true or false';\n// The argument string for run_step.py, built only from checked values\nlet args = '';\nif (!error) {\n  args = '--id ' + id + (force ? ' --force' : '') + (fromStep ? ' --from-step ' + fromStep : '') + (skipCloud ? ' --skip-cloud' : '');\n}\nreturn [{ json: { ok: !error, error, id, args } }];"
+        "jsCode": "// Check the inputs before anything reaches the shell\nconst STEPS = ['local', 'cloud', 'layers', 'beats', 'events', 'sections', 'map', 'lyrics'];\nconst s = $input.first().json;\nconst id = s.id;\nconst fromStep = s.from_step === '' || s.from_step === undefined ? null : s.from_step;\nconst force = s.force ?? false;            // missing = false\nconst skipCloud = s.skip_cloud ?? false;   // missing = false\nlet error = null;\nif (!String(s.REPO_PATH).startsWith('/')) error = 'REPO_PATH in the Settings node must be the full path of your el-oido folder';\nelse if (!Number.isInteger(id) || id < 1) error = 'id must be a whole number';\nelse if (fromStep !== null && !STEPS.includes(fromStep)) error = 'from_step must be null or one of ' + STEPS.join(', ');\nelse if (typeof force !== 'boolean' || typeof skipCloud !== 'boolean') error = 'force and skip_cloud must be true or false';\n// The argument string for run_step.py, built only from checked values\nlet args = '';\nif (!error) {\n  args = '--id ' + id + (force ? ' --force' : '') + (fromStep ? ' --from-step ' + fromStep : '') + (skipCloud ? ' --skip-cloud' : '');\n}\nreturn [{ json: { ok: !error, error, id, args } }];"
       },
       "id": "1690d131-de79-4c72-b2dd-83b2eb5f1c00",
       "name": "Check input",
@@ -593,14 +593,70 @@
     },
     {
       "parameters": {
-        "jsCode": "// The answer: overall status, status per step that ran, the failed step and its last lines\nconst STEPS = ['local', 'cloud', 'layers', 'beats', 'events', 'sections', 'map'];\nconst input = $('Check input').first().json;\nif (!input.ok) {\n  return [{ json: { id: input.id ?? null, status: 'invalid', error: input.error, steps: {}, failed_step: null, last_lines: [] } }];\n}\nfunction output(node) {\n  // The output of a step node, or null when the node did not run\n  try { return $(node).first().json; } catch (e) { return null; }\n}\nconst steps = {};\nlet failedStep = null;\nlet lastLines = [];\nfor (const step of STEPS) {\n  const out = output('Run ' + step);\n  if (!out) break;\n  const text = String(out.stdout || out.error || '');\n  const found = text.match(/STATUS (done|skip|failed)\\s*$/);\n  steps[step] = found ? found[1] : 'failed';\n  if (steps[step] === 'failed') {\n    failedStep = step;\n    lastLines = text.split('\\n').slice(-10);\n    break;\n  }\n}\nconst all = Object.values(steps);\nconst status = failedStep ? 'failed' : all.length && all.every(s => s === 'skip') ? 'skipped' : 'done';\nreturn [{ json: { id: input.id, status, steps, failed_step: failedStep, last_lines: lastLines } }];"
+        "command": "=cd \"{{ $('Settings').first().json.REPO_PATH }}\" && .venv/bin/python src/run_step.py lyrics {{ $('Check input').first().json.args }}"
+      },
+      "id": "c3ee1ef1-1f41-5504-a13c-4b3cb8216b48",
+      "name": "Run lyrics",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        14928,
+        4992
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fe81c746-579c-5230-9632-87b86deefa9e",
+              "leftValue": "={{ ($json.stdout ?? '').trim() }}",
+              "rightValue": "STATUS done",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            },
+            {
+              "id": "586f2cb9-026c-5ac0-9c4e-0c3fb55a02a8",
+              "leftValue": "={{ ($json.stdout ?? '').trim() }}",
+              "rightValue": "STATUS skip",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "524ba440-a8fe-505d-bf00-0a54c94735d3",
+      "name": "lyrics ok?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        15152,
+        4992
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The answer: overall status, status per step that ran, the failed step and its last lines\nconst STEPS = ['local', 'cloud', 'layers', 'beats', 'events', 'sections', 'map', 'lyrics'];\nconst input = $('Check input').first().json;\nif (!input.ok) {\n  return [{ json: { id: input.id ?? null, status: 'invalid', error: input.error, steps: {}, failed_step: null, last_lines: [] } }];\n}\nfunction output(node) {\n  // The output of a step node, or null when the node did not run\n  try { return $(node).first().json; } catch (e) { return null; }\n}\nconst steps = {};\nlet failedStep = null;\nlet lastLines = [];\nfor (const step of STEPS) {\n  const out = output('Run ' + step);\n  if (!out) break;\n  const text = String(out.stdout || out.error || '');\n  const found = text.match(/STATUS (done|skip|failed)\\s*$/);\n  steps[step] = found ? found[1] : 'failed';\n  if (steps[step] === 'failed') {\n    failedStep = step;\n    lastLines = text.split('\\n').slice(-10);\n    break;\n  }\n}\nconst all = Object.values(steps);\nconst status = failedStep ? 'failed' : all.length && all.every(s => s === 'skip') ? 'skipped' : 'done';\nreturn [{ json: { id: input.id, status, steps, failed_step: failedStep, last_lines: lastLines } }];"
       },
       "id": "8827b5d4-a46e-4137-a1b2-b39be7e32020",
       "name": "Reply",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        14944,
+        15376,
         5200
       ]
     }
@@ -857,7 +913,7 @@
       "main": [
         [
           {
-            "node": "Reply",
+            "node": "Run lyrics",
             "type": "main",
             "index": 0
           }
@@ -887,6 +943,35 @@
         [
           {
             "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run lyrics": {
+      "main": [
+        [
+          {
+            "node": "lyrics ok?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lyrics ok?": {
+      "main": [
+        [
+          {
+            "node": "Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply",
             "type": "main",
             "index": 0
           }

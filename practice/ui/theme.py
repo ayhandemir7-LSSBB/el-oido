@@ -67,7 +67,11 @@ THEME = gr.themes.Base(
 
 # CSS for the custom components (class names start with eo-) and a phone-first page
 CSS = f"""
-.gradio-container {{ max-width: 480px !important; margin: 0 auto !important; padding: 0 8px !important; }}
+.gradio-container {{ max-width: 1180px !important; width: 100% !important; margin: 0 auto !important; padding: 0 8px !important; }}
+/* Phone: the screen sets the width. Laptop: up to 1180 px, the Song tab in two columns (eo-main | eo-side, they stack
+   when narrow). A tab with elem_classes="eo-narrow" stays phone-like (640 px). No @media here: Gradio rewrites the
+   selectors inside @media so .gradio-container no longer matches. */
+.eo-narrow {{ max-width: 640px; margin: 0 auto; width: 100%; }}
 footer {{ display: none !important; }}
 .html-container:has(.eo) {{ padding: 0 !important; }}
 [role="tablist"] {{ background: {BORDER}; border-radius: 10px; padding: 4px; gap: 4px; border: 0 !important; }}
@@ -118,7 +122,7 @@ footer {{ display: none !important; }}
 .eo-strip .mark {{ position: absolute; top: 18px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid {ACCENT}; margin-left: -5px; }}
 .eo-lane-row {{ height: var(--row); display: flex; align-items: center; }}
 .eo-track {{ flex: 1; position: relative; height: 12px; background: {LANE_BG}; border-radius: 3px; }}
-.eo-track span {{ position: absolute; top: 0; height: 12px; border-radius: 3px; }}
+.eo-track span {{ position: absolute; top: 0; height: 12px; border-radius: 3px; opacity: var(--lv, 1); }}
 .eo-lane-row.off .eo-track span {{ opacity: 0.18; }}
 .eo-ones {{ position: absolute; left: 0; right: 0; top: 30px; bottom: 0; pointer-events: none; z-index: 1; }}
 .eo-ones i {{ position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(43, 29, 20, 0.18); }}
@@ -130,6 +134,26 @@ footer {{ display: none !important; }}
 
 .eo-player {{ padding: 2px 4px 0; }}
 .eo-player-row {{ display: flex; align-items: center; gap: 12px; }}
+/* Mini player: pinned to the bottom while the player is scrolled away (.away is set by PLAYER_JS) */
+.eo-mini {{ display: none; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 1000; max-width: 560px; margin: 0 auto; align-items: center; gap: 10px; padding: 8px 10px; background: {PANEL}; border: 1px solid {BORDER}; border-radius: 14px; box-shadow: 0 6px 24px rgba(43, 29, 20, 0.18); }}
+.eo-player.away .eo-mini {{ display: flex; }}
+.eo-mini .eo-play {{ width: 44px; height: 44px; }}
+.eo-mini .eo-btn {{ margin: 0; }}
+.gradio-container {{ padding-bottom: 84px !important; }}
+
+.eo-lyrics {{ padding: 10px 14px 12px; text-align: center; }}
+.eo-ly-head {{ display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: {MUTED}; text-align: left; }}
+.eo-lyrics button {{ display: block; width: 100%; text-align: center; }}
+.eo-ly-now {{ min-height: 76px; padding: 10px 0 4px; display: flex !important; flex-direction: column; justify-content: center; gap: 4px; }}
+.eo-ly-es {{ font-size: 20px; line-height: 1.3; font-weight: 600; }}
+.eo-ly-en {{ font-size: 15px; line-height: 1.35; color: {MUTED}; font-style: italic; }}
+.eo-ly-now.rest .eo-ly-es {{ color: {ACCENT_LINE}; font-size: 22px; }}
+.eo-ly-next {{ font-size: 14px; line-height: 1.35; color: {MUTED}; opacity: 0.6; min-height: 19px; padding-top: 4px; }}
+.eo-ly-now.fresh {{ animation: eo-ly-in 0.35s ease-out; }}
+@keyframes eo-ly-in {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: none; }} }}
+.eo-ly-none {{ padding: 14px 0 6px; font-size: 14px; }}
+@media (min-width: 900px) {{ .eo-ly-es {{ font-size: 24px; }} .eo-ly-en {{ font-size: 17px; }} .eo-ly-now {{ min-height: 92px; }} }}
+@media (prefers-reduced-motion: reduce) {{ .eo-ly-now.fresh {{ animation: none; }} }}
 .eo-play {{ flex: none; width: 52px; height: 52px; border-radius: 50% !important; background: {ACCENT} !important; color: #FFFFFF !important; display: flex; align-items: center; justify-content: center; }}
 .eo-play .pause, .eo-player.playing .eo-play .go {{ display: none; }}
 .eo-player.playing .eo-play .pause {{ display: block; }}
@@ -157,7 +181,8 @@ footer {{ display: none !important; }}
 .eo-ov-hit {{ height: 8px; }}
 .eo-ov-hit i {{ position: absolute; top: 0; width: 1px; height: 8px; background: {ACCENT}; opacity: 0.35; }}
 .eo-ov-lane {{ height: 10px; background: linear-gradient({LANE_BG}, {LANE_BG}) center / 100% 6px no-repeat; }}
-.eo-ov-lane span {{ position: absolute; top: 2px; height: 6px; border-radius: 2px; }}
+.eo-ov-lane span {{ position: absolute; top: 2px; height: 6px; border-radius: 2px; opacity: var(--lv, 1); }}
+.eo-track span.lv, .eo-ov-lane span.lv {{ border-radius: 0; }}   /* level blocks join into one bar */
 .eo-ov-ruler {{ position: relative; height: 14px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: {MUTED}; }}
 .eo-ov-ruler span {{ position: absolute; top: 2px; transform: translateX(-50%); }}
 .eo-ov-ruler span:first-child {{ transform: none; }}
