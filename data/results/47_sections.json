@@ -1,0 +1,421 @@
+{
+ "id": 47,
+ "duration": 240.893,
+ "bars": 93,
+ "fixed": false,
+ "sections": [
+  {
+   "start": 0.0,
+   "end": 15.372,
+   "start_bar": 1,
+   "end_bar": 5,
+   "label": "intro",
+   "confidence": 1.0,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 15.372,
+   "end": 28.421,
+   "start_bar": 6,
+   "end_bar": 10,
+   "label": "verse",
+   "confidence": 1.0,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 28.421,
+   "end": 44.025,
+   "start_bar": 11,
+   "end_bar": 16,
+   "label": "verse",
+   "confidence": 0.97,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 44.025,
+   "end": 54.404,
+   "start_bar": 17,
+   "end_bar": 20,
+   "label": "verse",
+   "confidence": 0.8,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 54.404,
+   "end": 85.24,
+   "start_bar": 21,
+   "end_bar": 32,
+   "label": "verse",
+   "confidence": 0.91,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 85.24,
+   "end": 95.527,
+   "start_bar": 33,
+   "end_bar": 36,
+   "label": "verse",
+   "confidence": 0.65,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 95.527,
+   "end": 118.631,
+   "start_bar": 37,
+   "end_bar": 45,
+   "label": "verse",
+   "confidence": 0.89,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 118.631,
+   "end": 141.758,
+   "start_bar": 46,
+   "end_bar": 54,
+   "label": "montuno",
+   "confidence": 0.75,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 141.758,
+   "end": 162.307,
+   "start_bar": 55,
+   "end_bar": 62,
+   "label": "verse",
+   "confidence": 0.5,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 162.307,
+   "end": 183.02,
+   "start_bar": 63,
+   "end_bar": 70,
+   "label": "montuno",
+   "confidence": 0.3,
+   "lead_instrument": "lead",
+   "source": "guess",
+   "reason": "lead and coro sing but do not take clear turns"
+  },
+  {
+   "start": 183.02,
+   "end": 203.569,
+   "start_bar": 71,
+   "end_bar": 78,
+   "label": "montuno",
+   "confidence": 0.5,
+   "lead_instrument": "other",
+   "source": "guess"
+  },
+  {
+   "start": 203.569,
+   "end": 224.119,
+   "start_bar": 79,
+   "end_bar": 86,
+   "label": "montuno",
+   "confidence": 0.75,
+   "lead_instrument": "lead",
+   "source": "guess"
+  },
+  {
+   "start": 224.119,
+   "end": 240.893,
+   "start_bar": 87,
+   "end_bar": 93,
+   "label": "ending",
+   "confidence": 1.0,
+   "lead_instrument": "other",
+   "source": "guess"
+  }
+ ],
+ "singer_entries": [
+  {
+   "who": "lead",
+   "time": 15.372,
+   "bar": 6,
+   "count": "1"
+  },
+  {
+   "who": "lead",
+   "time": 92.578,
+   "bar": 35,
+   "count": "8"
+  },
+  {
+   "who": "coro",
+   "time": 117.005,
+   "bar": 45,
+   "count": "4"
+  },
+  {
+   "who": "lead",
+   "time": 151.046,
+   "bar": 58,
+   "count": "6"
+  },
+  {
+   "who": "coro",
+   "time": 161.982,
+   "bar": 62,
+   "count": "8"
+  },
+  {
+   "who": "lead",
+   "time": 163.26,
+   "bar": 63,
+   "count": "4"
+  },
+  {
+   "who": "coro",
+   "time": 185.272,
+   "bar": 71,
+   "count": "8"
+  },
+  {
+   "who": "lead",
+   "time": 192.308,
+   "bar": 74,
+   "count": "6"
+  },
+  {
+   "who": "lead",
+   "time": 203.244,
+   "bar": 78,
+   "count": "8"
+  }
+ ],
+ "call_response": [
+  {
+   "section_start_bar": 46,
+   "turns": [
+    {
+     "who": "lead",
+     "start": 118.631,
+     "bar": 46,
+     "count": "1",
+     "counts": 7
+    },
+    {
+     "who": "coro",
+     "start": 120.883,
+     "bar": 46,
+     "count": "8",
+     "counts": 4
+    },
+    {
+     "who": "lead",
+     "start": 122.16,
+     "bar": 47,
+     "count": "4",
+     "counts": 15
+    },
+    {
+     "who": "coro",
+     "start": 126.967,
+     "bar": 49,
+     "count": "3",
+     "counts": 2
+    },
+    {
+     "who": "lead",
+     "start": 127.617,
+     "bar": 49,
+     "count": "5",
+     "counts": 28
+    },
+    {
+     "who": "coro",
+     "start": 136.626,
+     "bar": 53,
+     "count": "1",
+     "counts": 4
+    },
+    {
+     "who": "lead",
+     "start": 137.903,
+     "bar": 53,
+     "count": "5",
+     "counts": 12
+    }
+   ],
+   "usual": {
+    "lead": 14,
+    "coro": 4
+   },
+   "text": "lead every 14 counts, coro every 4 counts (median turn length)"
+  },
+  {
+   "section_start_bar": 63,
+   "turns": [
+    {
+     "who": "coro",
+     "start": 162.307,
+     "bar": 63,
+     "count": "1",
+     "counts": 3
+    },
+    {
+     "who": "lead",
+     "start": 163.26,
+     "bar": 63,
+     "count": "4",
+     "counts": 61
+    }
+   ],
+   "usual": {
+    "lead": 61,
+    "coro": 3
+   },
+   "text": "lead every 61 counts, coro every 3 counts (median turn length)"
+  },
+  {
+   "section_start_bar": 71,
+   "turns": [
+    {
+     "who": "coro",
+     "start": 185.272,
+     "bar": 71,
+     "count": "8",
+     "counts": 7
+    },
+    {
+     "who": "coro",
+     "start": 190.404,
+     "bar": 73,
+     "count": "8",
+     "counts": 6
+    },
+    {
+     "who": "lead",
+     "start": 192.308,
+     "bar": 74,
+     "count": "6",
+     "counts": 2
+    },
+    {
+     "who": "coro",
+     "start": 195.535,
+     "bar": 75,
+     "count": "8",
+     "counts": 6
+    },
+    {
+     "who": "lead",
+     "start": 197.439,
+     "bar": 76,
+     "count": "6",
+     "counts": 2
+    },
+    {
+     "who": "coro",
+     "start": 200.69,
+     "bar": 77,
+     "count": "8",
+     "counts": 7
+    }
+   ],
+   "usual": {
+    "lead": 2,
+    "coro": 6
+   },
+   "text": "lead every 2 counts, coro every 6 counts (median turn length)"
+  },
+  {
+   "section_start_bar": 79,
+   "turns": [
+    {
+     "who": "lead",
+     "start": 203.569,
+     "bar": 79,
+     "count": "1",
+     "counts": 7
+    },
+    {
+     "who": "coro",
+     "start": 205.822,
+     "bar": 79,
+     "count": "8",
+     "counts": 8
+    },
+    {
+     "who": "lead",
+     "start": 208.376,
+     "bar": 80,
+     "count": "8",
+     "counts": 8
+    },
+    {
+     "who": "coro",
+     "start": 210.953,
+     "bar": 81,
+     "count": "8",
+     "counts": 8
+    },
+    {
+     "who": "lead",
+     "start": 213.531,
+     "bar": 82,
+     "count": "8",
+     "counts": 9
+    },
+    {
+     "who": "coro",
+     "start": 216.41,
+     "bar": 84,
+     "count": "1",
+     "counts": 7
+    },
+    {
+     "who": "lead",
+     "start": 218.662,
+     "bar": 84,
+     "count": "8",
+     "counts": 16
+    }
+   ],
+   "usual": {
+    "lead": 8,
+    "coro": 8
+   },
+   "text": "lead every 8 counts, coro every 8 counts (median turn length)"
+  }
+ ],
+ "usual_turns": {
+  "lead": 9,
+  "coro": 6,
+  "text": "lead every 9 counts, coro every 6 counts (median turn length)"
+ },
+ "thresholds": {
+  "FLOOR_DB": -40,
+  "PLAY_DB": -30,
+  "NOVELTY_BARS": 4,
+  "PEAK_BARS": 2,
+  "NOVELTY_DB": 5,
+  "PULL_BARS": 1,
+  "PULL_TYPES": [
+   "stop",
+   "break",
+   "roll"
+  ],
+  "ROLL_ON_1_ONLY": true,
+  "MIN_BARS": 4,
+  "VOCAL_SHARE": 0.25,
+  "BRASS_SHARE": 0.5,
+  "BRASS_DB": -20,
+  "ON_TOP_DB": 6,
+  "ENTRY_QUIET_BARS": 2,
+  "TURN_GAP_BEATS": 4,
+  "MIN_TURN_BEATS": 2,
+  "MIN_TURNS": 2,
+  "LOW_CONFIDENCE": 0.5
+ },
+ "labels": "times, bars, levels, singer entries, turns and lead instrument are measured from the layers; boundaries, section labels and confidence are guesses until Ayhan's review (source review = his)"
+}

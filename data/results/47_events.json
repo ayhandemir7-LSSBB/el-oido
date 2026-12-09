@@ -1,0 +1,1410 @@
+{
+ "id": 47,
+ "events": [
+  {
+   "id": "e001",
+   "time": 0.116,
+   "end": null,
+   "bar": 0,
+   "count": "2",
+   "type": "hit",
+   "strength": 0.6,
+   "lanes": [
+    "bass",
+    "maracas",
+    "other",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, other, piano, timbal together (+3.7 dB)"
+  },
+  {
+   "id": "e002",
+   "time": 0.882,
+   "end": 1.231,
+   "bar": 0,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e003",
+   "time": 1.231,
+   "end": null,
+   "bar": 0,
+   "count": "5",
+   "type": "hit",
+   "strength": 0.64,
+   "lanes": [
+    "bass",
+    "guitar",
+    "maracas",
+    "other",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, guitar, maracas, other, timbal together (+4.5 dB)"
+  },
+  {
+   "id": "e004",
+   "time": 1.556,
+   "end": 1.881,
+   "bar": 0,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.75,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e005",
+   "time": 2.206,
+   "end": null,
+   "bar": 0,
+   "count": "8",
+   "type": "hit",
+   "strength": 0.72,
+   "lanes": [
+    "bass",
+    "guitar",
+    "maracas",
+    "other",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, guitar, maracas, other, piano, timbal together (+4.5 dB)"
+  },
+  {
+   "id": "e006",
+   "time": 2.508,
+   "end": 2.833,
+   "bar": 1,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e007",
+   "time": 2.531,
+   "end": null,
+   "bar": 1,
+   "count": "1",
+   "type": "hit",
+   "strength": 0.54,
+   "lanes": [
+    "bass",
+    "maracas",
+    "other",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, other, timbal together (+4.1 dB)"
+  },
+  {
+   "id": "e008",
+   "time": 2.833,
+   "end": 5.085,
+   "bar": 1,
+   "count": "2",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 7 beats"
+  },
+  {
+   "id": "e009",
+   "time": 3.158,
+   "end": 3.483,
+   "bar": 1,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e010",
+   "time": 7.663,
+   "end": null,
+   "bar": 3,
+   "count": "1",
+   "type": "hit",
+   "strength": 0.51,
+   "lanes": [
+    "bass",
+    "maracas",
+    "other",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, other, piano together (+3.5 dB)"
+  },
+  {
+   "id": "e011",
+   "time": 7.964,
+   "end": 10.217,
+   "bar": 3,
+   "count": "2",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 7 beats"
+  },
+  {
+   "id": "e012",
+   "time": 10.867,
+   "end": 11.192,
+   "bar": 4,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e013",
+   "time": 16.068,
+   "end": 17.694,
+   "bar": 6,
+   "count": "3",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; bass, lead, piano play"
+  },
+  {
+   "id": "e014",
+   "time": 17.647,
+   "end": 20.271,
+   "bar": 6,
+   "count": "8",
+   "type": "stop",
+   "strength": 1.0,
+   "lanes": [
+    "bass",
+    "coro",
+    "guitar",
+    "maracas",
+    "timbal",
+    "lead",
+    "other",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 8.1 beats"
+  },
+  {
+   "id": "e015",
+   "time": 17.694,
+   "end": 20.712,
+   "bar": 6,
+   "count": "8",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 9 beats"
+  },
+  {
+   "id": "e016",
+   "time": 20.016,
+   "end": 20.712,
+   "bar": 7,
+   "count": "7",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; lead play"
+  },
+  {
+   "id": "e017",
+   "time": 20.735,
+   "end": null,
+   "bar": 8,
+   "count": "1",
+   "type": "hit",
+   "strength": 0.68,
+   "lanes": [
+    "bass",
+    "lead",
+    "maracas",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, lead, maracas, piano, timbal together (+5.4 dB)"
+  },
+  {
+   "id": "e018",
+   "time": 21.223,
+   "end": null,
+   "bar": 8,
+   "count": "2&",
+   "type": "hit",
+   "strength": 0.49,
+   "lanes": [
+    "bass",
+    "maracas",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, piano, timbal together (+3.0 dB)"
+  },
+  {
+   "id": "e019",
+   "time": 23.266,
+   "end": null,
+   "bar": 9,
+   "count": "1",
+   "type": "hit",
+   "strength": 0.58,
+   "lanes": [
+    "guitar",
+    "lead",
+    "maracas",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "guitar, lead, maracas, piano, timbal together (+3.2 dB)"
+  },
+  {
+   "id": "e020",
+   "time": 23.568,
+   "end": 25.472,
+   "bar": 9,
+   "count": "2",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; bass, lead play"
+  },
+  {
+   "id": "e021",
+   "time": 25.379,
+   "end": 28.003,
+   "bar": 9,
+   "count": "7&",
+   "type": "stop",
+   "strength": 1.0,
+   "lanes": [
+    "bass",
+    "coro",
+    "guitar",
+    "maracas",
+    "timbal",
+    "lead",
+    "other",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 8.1 beats"
+  },
+  {
+   "id": "e022",
+   "time": 25.472,
+   "end": 28.421,
+   "bar": 9,
+   "count": "8",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 9 beats"
+  },
+  {
+   "id": "e023",
+   "time": 27.748,
+   "end": 28.421,
+   "bar": 10,
+   "count": "7",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; lead play"
+  },
+  {
+   "id": "e024",
+   "time": 28.456,
+   "end": null,
+   "bar": 11,
+   "count": "1",
+   "type": "hit",
+   "strength": 0.76,
+   "lanes": [
+    "bass",
+    "guitar",
+    "lead",
+    "maracas",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, guitar, lead, maracas, piano, timbal together (+5.1 dB)"
+  },
+  {
+   "id": "e025",
+   "time": 28.77,
+   "end": 29.095,
+   "bar": 11,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e026",
+   "time": 29.722,
+   "end": 30.047,
+   "bar": 11,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e027",
+   "time": 31.649,
+   "end": 31.974,
+   "bar": 12,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e028",
+   "time": 35.039,
+   "end": null,
+   "bar": 13,
+   "count": "5",
+   "type": "hit",
+   "strength": 0.5,
+   "lanes": [
+    "bass",
+    "lead",
+    "maracas",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, lead, maracas, piano together (+3.3 dB)"
+  },
+  {
+   "id": "e029",
+   "time": 39.845,
+   "end": 40.171,
+   "bar": 15,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e030",
+   "time": 41.749,
+   "end": 43.375,
+   "bar": 16,
+   "count": "2",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; bass, lead, piano play"
+  },
+  {
+   "id": "e031",
+   "time": 43.375,
+   "end": 46.301,
+   "bar": 16,
+   "count": "7",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 9 beats"
+  },
+  {
+   "id": "e032",
+   "time": 43.398,
+   "end": 45.929,
+   "bar": 16,
+   "count": "7",
+   "type": "stop",
+   "strength": 1.0,
+   "lanes": [
+    "bass",
+    "coro",
+    "guitar",
+    "maracas",
+    "timbal",
+    "lead",
+    "other",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 7.8 beats"
+  },
+  {
+   "id": "e033",
+   "time": 46.486,
+   "end": null,
+   "bar": 17,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.68,
+   "lanes": [
+    "bass",
+    "guitar",
+    "lead",
+    "maracas",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, guitar, lead, maracas, piano, timbal together (+3.6 dB)"
+  },
+  {
+   "id": "e034",
+   "time": 46.626,
+   "end": 46.951,
+   "bar": 18,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e035",
+   "time": 47.578,
+   "end": 47.903,
+   "bar": 18,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e036",
+   "time": 49.203,
+   "end": 51.525,
+   "bar": 19,
+   "count": "1",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; bass, lead play"
+  },
+  {
+   "id": "e037",
+   "time": 51.2,
+   "end": 54.126,
+   "bar": 19,
+   "count": "7",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 9 beats"
+  },
+  {
+   "id": "e038",
+   "time": 51.246,
+   "end": 53.754,
+   "bar": 19,
+   "count": "7",
+   "type": "stop",
+   "strength": 1.0,
+   "lanes": [
+    "bass",
+    "coro",
+    "guitar",
+    "maracas",
+    "timbal",
+    "lead",
+    "other",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 7.7 beats"
+  },
+  {
+   "id": "e039",
+   "time": 53.499,
+   "end": 54.126,
+   "bar": 20,
+   "count": "6",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; lead play"
+  },
+  {
+   "id": "e040",
+   "time": 54.242,
+   "end": null,
+   "bar": 20,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.53,
+   "lanes": [
+    "bass",
+    "maracas",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, piano, timbal together (+3.9 dB)"
+  },
+  {
+   "id": "e041",
+   "time": 54.729,
+   "end": 55.055,
+   "bar": 21,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e042",
+   "time": 57.284,
+   "end": 57.609,
+   "bar": 22,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e043",
+   "time": 68.476,
+   "end": 69.497,
+   "bar": 26,
+   "count": "5",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; lead play"
+  },
+  {
+   "id": "e044",
+   "time": 68.499,
+   "end": 68.731,
+   "bar": 26,
+   "count": "5",
+   "type": "stop",
+   "strength": 0.96,
+   "lanes": [
+    "bass",
+    "coro",
+    "guitar",
+    "maracas",
+    "timbal",
+    "lead",
+    "other",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 0.7 beats"
+  },
+  {
+   "id": "e045",
+   "time": 71.1,
+   "end": 71.425,
+   "bar": 27,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e046",
+   "time": 72.075,
+   "end": 72.4,
+   "bar": 27,
+   "count": "8",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 1",
+   "land_count": 1
+  },
+  {
+   "id": "e047",
+   "time": 79.459,
+   "end": 79.784,
+   "bar": 30,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e048",
+   "time": 86.192,
+   "end": 86.518,
+   "bar": 33,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e049",
+   "time": 92.787,
+   "end": null,
+   "bar": 35,
+   "count": "8&",
+   "type": "hit",
+   "strength": 0.42,
+   "lanes": [
+    "bass",
+    "other",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, other, timbal together (+3.4 dB)"
+  },
+  {
+   "id": "e050",
+   "time": 94.203,
+   "end": 95.202,
+   "bar": 36,
+   "count": "5",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; lead play"
+  },
+  {
+   "id": "e051",
+   "time": 94.203,
+   "end": 94.436,
+   "bar": 36,
+   "count": "5",
+   "type": "stop",
+   "strength": 0.97,
+   "lanes": [
+    "bass",
+    "coro",
+    "guitar",
+    "maracas",
+    "timbal",
+    "lead",
+    "other",
+    "piano"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 0.7 beats"
+  },
+  {
+   "id": "e052",
+   "time": 100.659,
+   "end": 100.984,
+   "bar": 39,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e053",
+   "time": 101.611,
+   "end": 101.936,
+   "bar": 39,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e054",
+   "time": 108.042,
+   "end": 108.368,
+   "bar": 41,
+   "count": "8",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 1",
+   "land_count": 1
+  },
+  {
+   "id": "e055",
+   "time": 109.32,
+   "end": 109.645,
+   "bar": 42,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e056",
+   "time": 109.97,
+   "end": 110.295,
+   "bar": 42,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e057",
+   "time": 110.922,
+   "end": 111.247,
+   "bar": 43,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e058",
+   "time": 111.874,
+   "end": 112.199,
+   "bar": 43,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e059",
+   "time": 113.662,
+   "end": null,
+   "bar": 44,
+   "count": "1&",
+   "type": "hit",
+   "strength": 0.66,
+   "lanes": [
+    "bass",
+    "guitar",
+    "lead",
+    "maracas",
+    "other",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, guitar, lead, maracas, other, piano, timbal together (+3.1 dB)"
+  },
+  {
+   "id": "e060",
+   "time": 135.326,
+   "end": 135.651,
+   "bar": 52,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e061",
+   "time": 151.371,
+   "end": 151.696,
+   "bar": 58,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e062",
+   "time": 155.55,
+   "end": 155.876,
+   "bar": 60,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e063",
+   "time": 157.176,
+   "end": 157.501,
+   "bar": 61,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e064",
+   "time": 166.487,
+   "end": 166.882,
+   "bar": 64,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e065",
+   "time": 174.359,
+   "end": 174.684,
+   "bar": 67,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e066",
+   "time": 184.622,
+   "end": 184.947,
+   "bar": 71,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e067",
+   "time": 186.549,
+   "end": 186.851,
+   "bar": 72,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e068",
+   "time": 197.3,
+   "end": null,
+   "bar": 76,
+   "count": "5&",
+   "type": "hit",
+   "strength": 0.41,
+   "lanes": [
+    "bass",
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, timbal together (+3.2 dB)"
+  },
+  {
+   "id": "e069",
+   "time": 197.764,
+   "end": 198.113,
+   "bar": 76,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e070",
+   "time": 203.894,
+   "end": 204.22,
+   "bar": 79,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e071",
+   "time": 207.099,
+   "end": 207.424,
+   "bar": 80,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e072",
+   "time": 220.59,
+   "end": 220.915,
+   "bar": 85,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e073",
+   "time": 224.444,
+   "end": 224.816,
+   "bar": 87,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e074",
+   "time": 225.884,
+   "end": null,
+   "bar": 87,
+   "count": "6",
+   "type": "hit",
+   "strength": 0.61,
+   "lanes": [
+    "bass",
+    "guitar",
+    "other",
+    "piano",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, guitar, other, piano, timbal together (+3.9 dB)"
+  },
+  {
+   "id": "e075",
+   "time": 226.209,
+   "end": null,
+   "bar": 87,
+   "count": "7",
+   "type": "hit",
+   "strength": 0.61,
+   "lanes": [
+    "bass",
+    "guitar",
+    "maracas",
+    "other",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, guitar, maracas, other, timbal together (+4.0 dB)"
+  },
+  {
+   "id": "e076",
+   "time": 226.511,
+   "end": 228.763,
+   "bar": 87,
+   "count": "8",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 7 beats"
+  },
+  {
+   "id": "e077",
+   "time": 228.949,
+   "end": null,
+   "bar": 88,
+   "count": "7&",
+   "type": "hit",
+   "strength": 0.53,
+   "lanes": [
+    "bass",
+    "maracas",
+    "other",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, other, timbal together (+4.0 dB)"
+  },
+  {
+   "id": "e078",
+   "time": 229.761,
+   "end": null,
+   "bar": 89,
+   "count": "2",
+   "type": "hit",
+   "strength": 0.51,
+   "lanes": [
+    "bass",
+    "maracas",
+    "other",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "bass, maracas, other, timbal together (+3.5 dB)"
+  },
+  {
+   "id": "e079",
+   "time": 231.665,
+   "end": 233.918,
+   "bar": 89,
+   "count": "8",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 7 beats"
+  },
+  {
+   "id": "e080",
+   "time": 232.943,
+   "end": 233.268,
+   "bar": 90,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e081",
+   "time": 234.568,
+   "end": 234.87,
+   "bar": 91,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  }
+ ],
+ "rejected": [],
+ "thresholds": {
+  "STOP_DB": -25,
+  "STOP_MIN_BEATS": 0.5,
+  "BREAK_DROP_DB": -15,
+  "BREAK_MIN_BEATS": 2,
+  "MELODIC_ON_DB": -30,
+  "BASS_SILENT_DB": -30,
+  "BASS_OUT_MIN_BEATS": 4,
+  "ONSET_DELTA": 0.1,
+  "HIT_WINDOW_MS": 60,
+  "HIT_MIN_LANES": 3,
+  "HIT_JUMP_DB": 3,
+  "HIT_BRASS_JUMP_DB": 1.5,
+  "HIT_LOCAL_BEATS": 8,
+  "HIT_MIN_GAP_BEATS": 1,
+  "BIG_HIT_LANES": 6,
+  "HIT_FULL_DB": 10,
+  "LEVEL_FULL_DB": 30,
+  "ROLL_HITS_PER_BEAT": 3,
+  "ROLL_MIN_BEATS": 1
+ },
+ "counts_per_type": {
+  "stop": 6,
+  "break": 9,
+  "bass_out": 8,
+  "hit": 19,
+  "roll": 39
+ },
+ "labels": "times measured from audio; strength and types are guesses until reviewed"
+}

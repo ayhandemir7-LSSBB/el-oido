@@ -470,8 +470,8 @@ def on_tick(req, log=rs.LOG, runner=run_patterns, songs_csv=songs.SONGS_CSV):
     keep = gr.update()
     text, failed = status_view(req, log)
     if req and req["id"] not in RUNS:
-        # No reply yet (it may have timed out): run_log.csv decides. The map step done or skipped = done; a failed step = failed
-        if failed or log_steps(req, log).get("map") in ("done", "skip"):
+        # No reply yet (it may have timed out): run_log.csv decides. The last step (lyrics) done or skipped = done; a failed step = failed
+        if failed or log_steps(req, log).get(list(rs.STEPS)[-1]) in ("done", "skip"):
             finish(req["id"], not failed, "From data/run_log.csv (no reply from n8n yet).", runner, songs_csv)
     run = RUNS.get(req["id"]) if req else None
     if not run:
