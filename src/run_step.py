@@ -6,6 +6,7 @@
 Steps in order: local, cloud, layers, beats, events, sections, map, lyrics (EO-13).
   - a step before --from-step, or cloud with --skip-cloud: skip, the script is not run
   - a step at or after --from-step runs with --force ("re-run from here"); --force forces every step that runs
+  - EO-16: lyrics are forced by --from-step only when it is local or lyrics (moving the "1" keeps the lyrics)
 Status: failed (exit code not 0); skip (exit 0, a line starts with SKIP and no line starts with DONE); else done.
 One row per call goes to data/run_log.csv. Prints the last 20 output lines, then "STATUS done|skip|failed".
 Always exits 0, so n8n can read the output.
@@ -30,6 +31,7 @@ STEPS = {"local": "split_local.py", "cloud": "split_cloud.py", "layers": "layers
          "events": "events.py", "sections": "sections.py", "map": "song_map.py",
          "lyrics": "lyrics.py"}   # in pipeline order
 PILOTS = [2, 18, 49]
+LYRICS_FROM = ["local", "lyrics"]       # lyrics come from the vocals stem only; the "1" does not change them (EO-16)
 SRC = ROOT / "src"                      # where the step scripts are (the notebook points this at fake ones)
 LOG = ROOT / "data" / "run_log.csv"
 LOG_HEADER = ["song", "step", "status", "seconds", "when"]
@@ -45,7 +47,10 @@ def run(step, song_id, force=False, from_step=None, skip_cloud=False):
     elif step == "cloud" and skip_cloud:
         status, lines = "skip", [f"SKIP song {song_id} cloud: skip_cloud is on"]
     else:
-        force = force or bool(from_step)   # from_step means re-run from here on
+        if step == "lyrics":
+            force = force or from_step in LYRICS_FROM   # EO-16: a sync after the "1" moves keeps the lyrics
+        else:
+            force = force or bool(from_step)   # from_step means re-run from here on
         cmd = [sys.executable, str(SRC / STEPS[step]), "--id", str(song_id)] + (["--force"] if force else [])
         p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
         lines = [line for line in (p.stdout + p.stderr).splitlines() if line.strip()]
