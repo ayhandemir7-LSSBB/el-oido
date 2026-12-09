@@ -9,6 +9,8 @@ the "turbo" models do not translate), on the cpu with int8.
     words, each time at the longest pause between two words
   - pass 2 translates (English); each English segment goes to the Spanish line it overlaps most in time (several on one
     line are joined); a line with none gets ""
+  - EO-15: when pass 1 gives nothing (the voice filter dropped the whole stem, as on #1), both passes run again with the
+    voice filter off
 Output: data/results/NN_lyrics.json {"id", "source", "model", "language", "lines": [{"start", "end", "text", "en"}]},
 times in seconds. Lyrics are copyrighted: the file is git-ignored and this script prints only counts, never the words.
 Whisper's words are a guess (music bleeds into the vocals stem); the times are Whisper's estimate.
@@ -37,14 +39,14 @@ def model_name():
     return os.getenv("LYRICS_MODEL", "").strip() or "medium"
 
 
-def transcribe(audio, task):
-    # The one call to Whisper: task "transcribe" (Spanish) or "translate" (English).
+def transcribe(audio, task, vad=True):
+    # The one call to Whisper: task "transcribe" (Spanish) or "translate" (English); vad=False turns the voice filter off.
     # Returns [{"start", "end", "text", "words": [{"start", "end", "word"}]}]. The notebook swaps in a fake.
     from faster_whisper import WhisperModel
     name = model_name()
     if name not in MODELS:
         MODELS[name] = WhisperModel(name, device="cpu", compute_type="int8")
-    segments, _ = MODELS[name].transcribe(audio, language="es", task=task, vad_filter=True,
+    segments, _ = MODELS[name].transcribe(audio, language="es", task=task, vad_filter=vad,
                                           condition_on_previous_text=False, word_timestamps=task == "transcribe")
     return [{"start": s.start, "end": s.end, "text": s.text.strip(),
              "words": [{"start": w.start, "end": w.end, "word": w.word} for w in (s.words or [])]} for s in segments]
@@ -109,13 +111,20 @@ def run(song_id, force=False, results_dir=RESULTS, stems=STEMS):
         print(f"SKIP song {song_id}: no vocals stem (stems/{song_id:02d}/local/vocals.mp3, lead.mp3 or coro.mp3; run local first)")
         return
     print(f"song {song_id}: vocals from {', '.join(p.name for p in files)}, model {model_name()} (first run downloads it)")
-    lines = add_english(lines_of(transcribe(audio, "transcribe")), transcribe(audio, "translate"))
+    spanish, note = transcribe(audio, "transcribe"), ""
+    if spanish:
+        english = transcribe(audio, "translate")
+    else:   # EO-15: the voice filter heard nothing (it can drop a whole stem), so try again without it
+        print(f"song {song_id}: the voice filter heard nothing, trying again without it")
+        spanish, note = transcribe(audio, "transcribe", vad=False), " (voice filter off)"
+        english = transcribe(audio, "translate", vad=False)
+    lines = add_english(lines_of(spanish), english)
     lines = [{"start": round(float(ln["start"]), 2), "end": round(float(ln["end"]), 2), "text": ln["text"],
               "en": ln["en"]} for ln in lines]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"id": song_id, "source": "whisper", "model": model_name(), "language": "es",
                                "lines": lines}, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"DONE song {song_id}: {out.name}, {len(lines)} lines, {sum(bool(ln['en']) for ln in lines)} with English")
+    print(f"DONE song {song_id}: {out.name}, {len(lines)} lines, {sum(bool(ln['en']) for ln in lines)} with English{note}")
 
 
 def main():
