@@ -9,7 +9,7 @@ How the pieces talk to each other in the browser:
 - the song map (overview) sends "eo-seek" too, to the "1" of the 8-count tapped, and its playhead follows "eo-time"
 - the play button stays reachable: a mini player (play or pause, time, −2×8) is pinned to the bottom of the screen while the player is scrolled out of view
 - a lane with levels (one per 8-count) is drawn as blocks, darker where it plays louder; without levels, on/off spans
-- the lyrics card follows "eo-time" (line sung now, its English, the next line); a tapped line sends "eo-seek"
+- the lyrics card follows "eo-time" (1 line before, the line sung now, 3 after; English bold, Spanish grey); a tapped line sends "eo-seek"
 - a player in a hidden tab ignores "eo-seek" and "eo-mix", so the Song tab and Draw can each have a player
 - the lanes (mute and solo) call Python's mix_layers() and send an "eo-mix" event; the player swaps to that mix
 - the count card (shift the "1") and the answer grid send a click event to Python with trigger()
@@ -345,24 +345,37 @@ def lyric_at(lines, t):
     return now, nxt
 
 
+LYRIC_BEFORE, LYRIC_AFTER = 1, 3     # lines on screen around the one sung now: more lines, more time to read
+
+
+def lyric_line(ln, cls):
+    # One lyric row: the English (bold) on top, the Spanish (grey) under it; with no English, the Spanish on top
+    if ln is None:
+        return f'<button class="eo-ly-line {cls} blank" data-t=""><b>&nbsp;</b><span>&nbsp;</span></button>'
+    en, es = ln.get("en", "").strip(), ln["text"]
+    return (f'<button class="eo-ly-line {cls}" data-t="{ln["start"]}"><b>{esc(en or es)}</b>'
+            f'<span>{esc(es) if en else "&nbsp;"}</span></button>')
+
+
 def lyrics_html(lyrics, t=0.0):
-    # Calm lyrics card under the player: the line sung now (Spanish, large), its English under it, the next line faded.
-    # lyrics is data/results/NN_lyrics.json ({"lines": [{"start", "end", "text", "en"}]}) or None. Tap a line: play from it.
+    # Lyrics card under the player: a short scroll of lines, the one sung now dark, the one before and the next ones
+    # faded, so you can read ahead. English bold, Spanish grey under it. Tap a line: play from it.
+    # lyrics is data/results/NN_lyrics.json ({"lines": [{"start", "end", "text", "en"}]}) or None.
     lines = (lyrics or {}).get("lines") or []
     if not lines:
         return ('<div class="eo eo-card eo-lyrics empty"><div class="eo-ly-head"><span>Lyrics</span></div>'
                 '<div class="eo-ly-none eo-muted">No lyrics yet for this song.</div></div>')
-    now, nxt = lyric_at(lines, t)
-    cur = lines[now] if now is not None else None
-    nl = lines[nxt] if nxt is not None else None
+    now, _ = lyric_at(lines, t)
+    i = bisect.bisect_right([ln["start"] for ln in lines], t) - 1
+    rows = ""
+    for k in range(i - LYRIC_BEFORE, i + LYRIC_AFTER + 1):
+        ln = lines[k] if 0 <= k < len(lines) else None
+        rows += lyric_line(ln, "now" if k == now and k == i else "past" if k <= i else "next")
     data = json.dumps([[round(ln["start"], 2), round(ln["end"], 2), ln["text"], ln.get("en", "")] for ln in lines],
                       ensure_ascii=False)
     return (f'<div class="eo eo-card eo-lyrics" data-lines="{esc(data)}">'
             f'<div class="eo-ly-head"><span>Lyrics</span><span class="eo-chip soft">auto · may be wrong</span></div>'
-            f'<button class="eo-ly-now{"" if cur else " rest"}" data-t="{cur["start"] if cur else ""}">'
-            f'<span class="eo-ly-es">{esc(cur["text"]) if cur else "♪"}</span>'
-            f'<span class="eo-ly-en">{esc(cur.get("en", "")) if cur else ""}</span></button>'
-            f'<button class="eo-ly-next" data-t="{nl["start"] if nl else ""}">{esc(nl["text"]) if nl else ""}</button></div>')
+            f'<div class="eo-ly-list">{rows}</div></div>')
 
 
 def practice_header_html(logo_url, done, total):
@@ -660,20 +673,25 @@ function load() {                                    // read the lines again whe
   if (d !== key) { key = d; lines = d ? JSON.parse(d) : []; shown = ''; }
   return b;
 }
+const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function row(k, cls) {                               // same row as lyric_line in Python
+  const ln = lines[k];
+  if (!ln) return '<button class="eo-ly-line ' + cls + ' blank" data-t=""><b>&nbsp;</b><span>&nbsp;</span></button>';
+  const en = (ln[3] || '').trim();
+  return '<button class="eo-ly-line ' + cls + '" data-t="' + ln[0] + '"><b>' + esc(en || ln[2]) + '</b><span>' +
+         (en ? esc(ln[2]) : '&nbsp;') + '</span></button>';
+}
 function show(t) {
   const b = load(); if (!b || !lines.length) return;
   let i = lines.length - 1; while (i >= 0 && lines[i][0] > t) i--;
-  const now = i >= 0 && t <= lines[i][1] + 1.5 ? i : -1, nxt = i + 1 < lines.length ? i + 1 : -1;
-  if (now + '|' + nxt === shown) return;               // same lines as before: leave them
-  shown = now + '|' + nxt;
-  const n = b.querySelector('.eo-ly-now'), x = b.querySelector('.eo-ly-next');
-  n.classList.toggle('rest', now < 0);
-  n.dataset.t = now < 0 ? '' : lines[now][0];
-  n.querySelector('.eo-ly-es').textContent = now < 0 ? '\u266A' : lines[now][2];
-  n.querySelector('.eo-ly-en').textContent = now < 0 ? '' : lines[now][3];
-  x.dataset.t = nxt < 0 ? '' : lines[nxt][0];
-  x.textContent = nxt < 0 ? '' : lines[nxt][2];
-  n.classList.remove('fresh'); void n.offsetWidth; n.classList.add('fresh');   // soft fade-in of the new line
+  const now = i >= 0 && t <= lines[i][1] + 1.5 ? i : -1;
+  if (i + '|' + now === shown) return;                 // same lines as before: leave them
+  const moved = shown !== '' && shown.split('|')[0] !== String(i);
+  shown = i + '|' + now;
+  let html = '';
+  for (let k = i - 1; k <= i + 3; k++) html += row(k, k === now ? 'now' : k <= i ? 'past' : 'next');
+  const list = b.querySelector('.eo-ly-list'); list.innerHTML = html;
+  if (moved) { list.classList.remove('fresh'); void list.offsetWidth; list.classList.add('fresh'); }   // soft slide up
 }
 window.addEventListener('eo-time', (e) => { if (element.offsetParent) show(e.detail.t); });   // a hidden tab stays still
 element.addEventListener('click', (e) => {          // tap a line: play from just before it

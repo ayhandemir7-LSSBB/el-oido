@@ -141,19 +141,21 @@ footer {{ display: none !important; }}
 .eo-mini .eo-btn {{ margin: 0; }}
 .gradio-container {{ padding-bottom: 84px !important; }}
 
-.eo-lyrics {{ padding: 10px 14px 12px; text-align: center; }}
-.eo-ly-head {{ display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: {MUTED}; text-align: left; }}
-.eo-lyrics button {{ display: block; width: 100%; text-align: center; }}
-.eo-ly-now {{ min-height: 76px; padding: 10px 0 4px; display: flex !important; flex-direction: column; justify-content: center; gap: 4px; }}
-.eo-ly-es {{ font-size: 20px; line-height: 1.3; font-weight: 600; }}
-.eo-ly-en {{ font-size: 15px; line-height: 1.35; color: {MUTED}; font-style: italic; }}
-.eo-ly-now.rest .eo-ly-es {{ color: {ACCENT_LINE}; font-size: 22px; }}
-.eo-ly-next {{ font-size: 14px; line-height: 1.35; color: {MUTED}; opacity: 0.6; min-height: 19px; padding-top: 4px; }}
-.eo-ly-now.fresh {{ animation: eo-ly-in 0.35s ease-out; }}
-@keyframes eo-ly-in {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: none; }} }}
-.eo-ly-none {{ padding: 14px 0 6px; font-size: 14px; }}
-@media (min-width: 900px) {{ .eo-ly-es {{ font-size: 24px; }} .eo-ly-en {{ font-size: 17px; }} .eo-ly-now {{ min-height: 92px; }} }}
-@media (prefers-reduced-motion: reduce) {{ .eo-ly-now.fresh {{ animation: none; }} }}
+.eo-lyrics {{ padding: 10px 14px 10px; }}
+.eo-ly-head {{ display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: {MUTED}; }}
+.eo-ly-list {{ padding-top: 6px; }}
+.eo-ly-line {{ display: block; width: 100%; text-align: left; padding: 5px 8px; border-radius: 8px; opacity: 0.4; }}
+.eo-ly-line b {{ display: block; font-size: 15px; line-height: 1.3; font-weight: 700; color: {TEXT}; }}
+.eo-ly-line span {{ display: block; font-size: 12.5px; line-height: 1.3; color: {MUTED}; }}
+.eo-ly-line.next {{ opacity: 0.6; }}
+.eo-ly-line.now {{ opacity: 1; background: {ACCENT_TINT}; }}
+.eo-ly-line.blank {{ visibility: hidden; }}
+.eo-ly-list.fresh {{ animation: eo-ly-in 0.3s ease-out; }}
+@keyframes eo-ly-in {{ from {{ transform: translateY(8px); }} to {{ transform: none; }} }}
+.eo-ly-none {{ padding: 14px 0 6px; font-size: 14px; text-align: center; }}
+@media (prefers-reduced-motion: reduce) {{ .eo-ly-list.fresh {{ animation: none; }} }}
+/* laptop: the side column (moments, standouts, choreo) scrolls inside its own box, so it never stretches the page */
+@media (min-width: 900px) {{ .eo-side .eo-moments {{ max-height: 460px; overflow-y: auto; }} }}
 .eo-play {{ flex: none; width: 52px; height: 52px; border-radius: 50% !important; background: {ACCENT} !important; color: #FFFFFF !important; display: flex; align-items: center; justify-content: center; }}
 .eo-play .pause, .eo-player.playing .eo-play .go {{ display: none; }}
 .eo-player.playing .eo-play .pause {{ display: block; }}
