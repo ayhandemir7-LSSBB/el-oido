@@ -1,0 +1,860 @@
+{
+ "id": 8,
+ "events": [
+  {
+   "id": "e001",
+   "time": 17.995,
+   "end": 18.367,
+   "bar": 7,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e002",
+   "time": 19.04,
+   "end": 19.412,
+   "bar": 7,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e003",
+   "time": 20.434,
+   "end": 20.782,
+   "bar": 8,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e004",
+   "time": 22.523,
+   "end": 22.872,
+   "bar": 8,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e005",
+   "time": 23.243,
+   "end": 23.591,
+   "bar": 9,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e006",
+   "time": 24.636,
+   "end": 24.985,
+   "bar": 9,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e007",
+   "time": 26.749,
+   "end": 27.098,
+   "bar": 10,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e008",
+   "time": 28.143,
+   "end": 28.491,
+   "bar": 10,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e009",
+   "time": 30.232,
+   "end": 30.581,
+   "bar": 11,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e010",
+   "time": 31.626,
+   "end": 31.974,
+   "bar": 12,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e011",
+   "time": 32.856,
+   "end": null,
+   "bar": 12,
+   "count": "4&",
+   "type": "hit",
+   "strength": 0.5,
+   "lanes": [
+    "coro",
+    "lead",
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Big hit",
+   "detail": "coro, lead, maracas, timbal together (+3.4 dB)"
+  },
+  {
+   "id": "e012",
+   "time": 32.996,
+   "end": 33.367,
+   "bar": 12,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e013",
+   "time": 36.479,
+   "end": 36.827,
+   "bar": 13,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e014",
+   "time": 37.872,
+   "end": 38.197,
+   "bar": 14,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e015",
+   "time": 38.893,
+   "end": 39.242,
+   "bar": 14,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e016",
+   "time": 44.373,
+   "end": 44.722,
+   "bar": 16,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e017",
+   "time": 45.743,
+   "end": 46.092,
+   "bar": 17,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e018",
+   "time": 48.181,
+   "end": 48.53,
+   "bar": 18,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e019",
+   "time": 50.921,
+   "end": 51.27,
+   "bar": 19,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e020",
+   "time": 51.966,
+   "end": 52.315,
+   "bar": 19,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e021",
+   "time": 52.64,
+   "end": 52.988,
+   "bar": 19,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e022",
+   "time": 55.751,
+   "end": 56.076,
+   "bar": 20,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e023",
+   "time": 63.576,
+   "end": 63.925,
+   "bar": 23,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e024",
+   "time": 69.335,
+   "end": 69.66,
+   "bar": 25,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e025",
+   "time": 74.35,
+   "end": 74.699,
+   "bar": 27,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e026",
+   "time": 80.782,
+   "end": 81.131,
+   "bar": 30,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e027",
+   "time": 86.192,
+   "end": 86.518,
+   "bar": 32,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e028",
+   "time": 90.836,
+   "end": 91.162,
+   "bar": 33,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e029",
+   "time": 95.48,
+   "end": 95.806,
+   "bar": 35,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e030",
+   "time": 105.395,
+   "end": 105.744,
+   "bar": 39,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e031",
+   "time": 106.765,
+   "end": 107.114,
+   "bar": 39,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e032",
+   "time": 109.111,
+   "end": 109.436,
+   "bar": 40,
+   "count": "6",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 7",
+   "land_count": 7
+  },
+  {
+   "id": "e033",
+   "time": 122.717,
+   "end": 123.043,
+   "bar": 45,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e034",
+   "time": 125.318,
+   "end": 125.643,
+   "bar": 46,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e035",
+   "time": 126.642,
+   "end": 126.99,
+   "bar": 47,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e036",
+   "time": 128.964,
+   "end": 129.312,
+   "bar": 48,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e037",
+   "time": 133.909,
+   "end": 134.235,
+   "bar": 50,
+   "count": "1",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 2",
+   "land_count": 2
+  },
+  {
+   "id": "e038",
+   "time": 134.56,
+   "end": 134.885,
+   "bar": 50,
+   "count": "3",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 4",
+   "land_count": 4
+  },
+  {
+   "id": "e039",
+   "time": 136.533,
+   "end": 146.75,
+   "bar": 51,
+   "count": "1",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; coro, lead play"
+  },
+  {
+   "id": "e040",
+   "time": 136.858,
+   "end": 146.75,
+   "bar": 51,
+   "count": "2",
+   "type": "bass_out",
+   "strength": 1.0,
+   "lanes": [
+    "bass"
+   ],
+   "source": "guess",
+   "label": "Bass out",
+   "detail": "bass out for 30 beats"
+  },
+  {
+   "id": "e041",
+   "time": 139.854,
+   "end": 140.295,
+   "bar": 52,
+   "count": "3&",
+   "type": "stop",
+   "strength": 1.0,
+   "lanes": [
+    "bass",
+    "coro",
+    "maracas",
+    "timbal",
+    "lead",
+    "other"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 1.4 beats"
+  },
+  {
+   "id": "e042",
+   "time": 145.171,
+   "end": 145.659,
+   "bar": 54,
+   "count": "3",
+   "type": "stop",
+   "strength": 1.0,
+   "lanes": [
+    "bass",
+    "coro",
+    "maracas",
+    "timbal",
+    "lead",
+    "other"
+   ],
+   "source": "guess",
+   "label": "Full stop",
+   "detail": "everything quiet for 1.5 beats"
+  },
+  {
+   "id": "e043",
+   "time": 149.258,
+   "end": 149.583,
+   "bar": 55,
+   "count": "8",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 1",
+   "land_count": 1
+  },
+  {
+   "id": "e044",
+   "time": 155.133,
+   "end": 155.458,
+   "bar": 58,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e045",
+   "time": 155.783,
+   "end": 156.108,
+   "bar": 58,
+   "count": "4",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 5",
+   "land_count": 5
+  },
+  {
+   "id": "e046",
+   "time": 159.359,
+   "end": 159.684,
+   "bar": 59,
+   "count": "7",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 8",
+   "land_count": 8
+  },
+  {
+   "id": "e047",
+   "time": 163.886,
+   "end": 164.235,
+   "bar": 61,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e048",
+   "time": 168.112,
+   "end": 168.438,
+   "bar": 63,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e049",
+   "time": 169.064,
+   "end": 169.39,
+   "bar": 63,
+   "count": "5",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 6",
+   "land_count": 6
+  },
+  {
+   "id": "e050",
+   "time": 170.69,
+   "end": 171.015,
+   "bar": 64,
+   "count": "2",
+   "type": "roll",
+   "strength": 0.62,
+   "lanes": [
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Roll",
+   "detail": "timbal roll, lands on 3",
+   "land_count": 3
+  },
+  {
+   "id": "e051",
+   "time": 179.003,
+   "end": 188.198,
+   "bar": 67,
+   "count": "4",
+   "type": "break",
+   "strength": 1.0,
+   "lanes": [
+    "maracas",
+    "timbal"
+   ],
+   "source": "guess",
+   "label": "Rhythm break",
+   "detail": "maracas, timbal out; coro, lead play"
+  }
+ ],
+ "rejected": [],
+ "thresholds": {
+  "STOP_DB": -25,
+  "STOP_MIN_BEATS": 0.5,
+  "BREAK_DROP_DB": -15,
+  "BREAK_MIN_BEATS": 2,
+  "MELODIC_ON_DB": -30,
+  "BASS_SILENT_DB": -30,
+  "BASS_OUT_MIN_BEATS": 4,
+  "ONSET_DELTA": 0.1,
+  "HIT_WINDOW_MS": 60,
+  "HIT_MIN_LANES": 3,
+  "HIT_JUMP_DB": 3,
+  "HIT_BRASS_JUMP_DB": 1.5,
+  "HIT_LOCAL_BEATS": 8,
+  "HIT_MIN_GAP_BEATS": 1,
+  "BIG_HIT_LANES": 6,
+  "HIT_FULL_DB": 10,
+  "LEVEL_FULL_DB": 30,
+  "ROLL_HITS_PER_BEAT": 3,
+  "ROLL_MIN_BEATS": 1
+ },
+ "counts_per_type": {
+  "stop": 2,
+  "break": 2,
+  "bass_out": 1,
+  "hit": 1,
+  "roll": 45
+ },
+ "labels": "times measured from audio; strength and types are guesses until reviewed"
+}

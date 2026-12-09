@@ -1,0 +1,115 @@
+{
+ "id": 8,
+ "layers": {
+  "local": {
+   "bass": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 80.3
+   },
+   "coro": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 51.44
+   },
+   "drums": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 72.85
+   },
+   "guitar": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 85.32
+   },
+   "kit_crash": {
+    "rating": "drop",
+    "source": "default",
+    "active_pct": 0.11
+   },
+   "kit_hh": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 31.06
+   },
+   "kit_kick": {
+    "rating": "drop",
+    "source": "default",
+    "active_pct": 11.24
+   },
+   "kit_ride": {
+    "rating": "drop",
+    "source": "default",
+    "active_pct": 0.02
+   },
+   "kit_snare": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 35.94
+   },
+   "kit_toms": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 29.75
+   },
+   "lead": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 42.4
+   },
+   "other": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 14.79
+   },
+   "piano": {
+    "rating": "drop",
+    "source": "silent",
+    "active_pct": 0.0
+   },
+   "vocals": {
+    "rating": "keep",
+    "source": "default",
+    "active_pct": 79.49
+   }
+  },
+  "cloud": {}
+ },
+ "guitar_pitch_hz": 83.8,
+ "coro_vocals_corr": 0.429,
+ "bass_merged": true,
+ "lanes": {
+  "bass": [
+   "stems/08/local/bass.mp3",
+   "stems/08/local/guitar.mp3"
+  ],
+  "coro": [
+   "stems/08/local/coro.mp3"
+  ],
+  "maracas": [
+   "stems/08/local/kit_hh.mp3"
+  ],
+  "timbal": [
+   "stems/08/local/kit_snare.mp3",
+   "stems/08/local/kit_toms.mp3"
+  ],
+  "lead": [
+   "stems/08/local/lead.mp3"
+  ],
+  "other": [
+   "stems/08/local/other.mp3"
+  ]
+ },
+ "mix_lanes": [
+  "bass",
+  "coro",
+  "maracas",
+  "timbal",
+  "lead",
+  "other"
+ ],
+ "solo_lanes": [],
+ "flags": [],
+ "check_layers": false,
+ "labels": "active_pct, guitar_pitch_hz and coro_vocals_corr are measured; ratings with source default or silent are guesses"
+}
