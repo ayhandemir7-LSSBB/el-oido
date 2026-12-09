@@ -338,7 +338,7 @@ def choreo(at, song_recs, choreo_recs, maps, base_url):
         link = f.get("Song") or []
         row = {"idea": f.get("Idea", ""), "song": song_of.get(link[0]) if link else None, "bar": f.get("Bar"),
                "count": f.get("Count", ""), "move_idea": f.get("Move idea", ""), "status": f.get("Status", ""),
-               "play": f.get("Play", "")}
+               "play": f.get("Play", ""), "rec": r["id"]}   # rec: the Airtable record id (EO-14 edits by it)
         if not row["play"] and row["song"] is not None and row["bar"] is not None:
             m = by_id.get(row["song"])
             t, why = (None, f"song {row['song']} has no map") if m is None else choreo_time(m, row["bar"], row["count"])

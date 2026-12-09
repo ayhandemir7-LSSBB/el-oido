@@ -110,10 +110,10 @@ def standout_events(song_id, p):
 
 
 def choreo_events(m, p):
-    # Ayhan's Choreo rows for this song (patterns.json), placed on the map's beats
+    # Ayhan's Choreo rows for this song (patterns.json), placed on the map's beats; Status "dropped" is hidden (EO-14)
     out = []
     for r in p.get("choreo", []):
-        if r.get("song") != m["id"] or r.get("bar") is None:
+        if r.get("song") != m["id"] or r.get("bar") is None or (r.get("status") or "").lower() == "dropped":
             continue
         t, _ = pt.choreo_time(m, r["bar"], r["count"])
         if t is not None:

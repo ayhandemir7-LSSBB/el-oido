@@ -2,6 +2,7 @@
 EO-12 "Add a song" (a closed fold at the bottom of Song): save a new song, run the pipeline in n8n, follow its steps.
 EO-13 lyrics under the player (data/results/NN_lyrics.json, git-ignored), Song in two columns on a laptop (eo-main |
 eo-side, stacked on a phone in the same order), Quiz and Tap "1" phone-wide (eo-narrow), new songs without cloud layers.
+EO-14 "Edit choreo" (a closed fold under Choreo notes in Song): add, edit and drop a choreo idea in Airtable.
 
 Run from the repo root:  caffeinate -i .venv/bin/python practice/app.py   (caffeinate keeps the Mac awake)
 Laptop: http://localhost:7860 · phone on the home Wi-Fi: APP_BASE_URL · login with APP_PASSWORD (any user name).
@@ -31,6 +32,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(HERE))              # so "ui" and "drills" import from practice/
 import beats as bt
+import choreo_edit as ce                   # EO-14 add, edit and drop a choreo idea in Airtable
 import drills as dr
 import layers as ly                        # EO-05 layer flags (data/layer_flags.csv)
 import run_step as rs                      # EO-09 the 7 steps and data/run_log.csv
@@ -52,6 +54,7 @@ UPLOAD_EXT = [".mp3", ".m4a"]              # Add a song: file types it takes
 MIN_S = 30                                 # Add a song: a song must be longer than this (seconds)
 CLOUD_RUNS = len(sc.MODELS)                # MVSep runs split_cloud.py makes for a new song (read from the script)
 RUNS = {}                                  # song id -> how the last Add a song run ended
+NEW_IDEA = "new"                           # Edit choreo: the picker's value for "New idea"
 FINISH = threading.Lock()                  # one finish per run (the reply thread or the timer, whichever comes first)
 
 
@@ -480,6 +483,61 @@ def on_tick(req, log=rs.LOG, runner=run_patterns, songs_csv=songs.SONGS_CSV):
             gr.Tabs(selected="tap") if unsure else keep)
 
 
+# ---------- Edit choreo (EO-14) ----------
+
+def idea_choices(song_id):
+    # The Edit choreo picker: "New idea", then this song's ideas (not dropped) from patterns.json
+    return [("New idea", NEW_IDEA)] + [(f"bar {r['bar']} count {r['count']} · {r['idea']}", r["rec"])
+                                       for r in ce.song_ideas(song_id, dr.load_patterns())]
+
+
+def edit_reset(song_id):
+    # (picker, idea, move idea, bar, count, status, note): an empty form for this song
+    return gr.update(choices=idea_choices(song_id), value=NEW_IDEA), "", "", None, "", "idea", ""
+
+
+def on_idea(song_id, pick):
+    # Picking an idea fills the form; "New idea" empties it
+    r = next((r for r in ce.song_ideas(song_id, dr.load_patterns()) if r["rec"] == pick), None)
+    if r is None:
+        return "", "", None, "", "idea", ""
+    return r["idea"], r["move_idea"], r["bar"], str(r["count"]), r["status"] if r["status"] in ce.STATUSES else "idea", ""
+
+
+def on_spot(song_id, evt: gr.EventData):
+    # "Use current spot": bar and count of the player's time now (both stay editable)
+    data = getattr(evt, "_data", None) or {}
+    if data.get("action") != "spot":
+        return gr.update(), gr.update(), gr.update()
+    bar, count = ui.bar_count(dr.load_map(song_id), float(data.get("t") or 0))
+    if bar < 1:
+        return gr.update(), gr.update(), 'Move after the first "1", then tap Use current spot again.'
+    return bar, str(count), ""
+
+
+def after_write(song_id, rec, message):
+    # (note, Choreo notes list, picker) after a save or drop; the song map and moments stay as they are
+    m = dr.load_map(song_id)
+    return (message, event_list(m, dr.choreo_events(m, dr.load_patterns())),
+            gr.update(choices=idea_choices(song_id), value=rec or NEW_IDEA))
+
+
+def on_save_idea(song_id, pick, idea, move, bar, count, status):
+    # Save: a new record for "New idea", else an update of the picked one
+    row = {"idea": idea, "move_idea": move, "bar": bar, "count": count, "status": status}
+    rec, message = ce.save(ce.connect(), row, dr.load_map(song_id), None if pick == NEW_IDEA else pick,
+                           APP_BASE_URL, dr.RESULTS / "patterns.json")
+    return after_write(song_id, rec, message) if rec else (message, gr.update(), gr.update())
+
+
+def on_drop_idea(song_id, pick):
+    # Drop: Status "dropped" in Airtable, then the idea is hidden here and the form is empty again
+    rec, message = ce.drop(ce.connect(), None if pick == NEW_IDEA else pick, dr.RESULTS / "patterns.json")
+    if not rec:
+        return (message, *[gr.update()] * 7)
+    return (*after_write(song_id, None, message), "", "", None, "", "idea")
+
+
 # ---------- The page ----------
 
 def build_demo():
@@ -510,6 +568,20 @@ def build_demo():
                         standouts = ui.make_moments(dict(first, events=[]))     # filled when the page opens (on_load)
                         gr.Markdown("**Choreo notes**")
                         choreo = ui.make_moments(dict(first, events=[]))
+                        # EO-14: add, edit and drop a choreo idea in Airtable (Status dropped = hidden in the app)
+                        with gr.Accordion("Edit choreo", open=False):
+                            cpick = gr.Dropdown(choices=idea_choices(ids[0]), value=NEW_IDEA, label="Idea to edit")
+                            cidea = gr.Textbox(label="Idea")
+                            cmove = gr.Textbox(label="Move idea", lines=2)
+                            cspot = ui.make_spot()
+                            with gr.Row():
+                                cbar = gr.Number(label="Bar")
+                                ccount = gr.Textbox(label="Count (1 to 8, & allowed)")
+                            cstatus = gr.Radio(ce.STATUSES, value="idea", label="Status")
+                            with gr.Row():
+                                csave = gr.Button("Save", variant="primary")
+                                cdrop = gr.Button("Drop")
+                            cnote = gr.Markdown()
                         similar = gr.Markdown()
                         with gr.Accordion("Count map (text)", open=False):
                             the_text = gr.Markdown(map_text(ids[0]))
@@ -534,9 +606,14 @@ def build_demo():
                             timer = gr.Timer(3, active=False)        # polls data/run_log.csv while a run is on
                 view = [current, picker, head, lanes, player, lyrics, overview, count, moments, standouts, choreo, similar,
                         shift_note, the_text]
-                picker.input(song_view, picker, view)
+                form = [cpick, cidea, cmove, cbar, ccount, cstatus, cnote]   # EO-14: emptied for each song opened
+                picker.input(song_view, picker, view).then(edit_reset, current, form)
                 count.click(on_shift, current, shift_note)
-                demo.load(on_load, None, view)
+                demo.load(on_load, None, view).then(edit_reset, current, form)
+                cpick.input(on_idea, [current, cpick], form[1:])
+                cspot.click(on_spot, current, [cbar, ccount, cnote])
+                csave.click(on_save_idea, [current, cpick, cidea, cmove, cbar, ccount, cstatus], [cnote, choreo, cpick])
+                cdrop.click(on_drop_idea, [current, cpick], [cnote, choreo, cpick, cidea, cmove, cbar, ccount, cstatus])
 
             with gr.Tab("Draw"):
                 drawn = gr.State(None)

@@ -89,6 +89,8 @@ Three ways to run:
 
 **Add a song** (practice app, the closed fold at the bottom of Song): saves the file and calls Run song. "Include cloud layers" starts unticked, so a new song runs with `skip_cloud` true (no MVSep credits); tick it before Run to include them. Retry repeats the run with the same choice.
 
+**Edit choreo** (practice app, the closed fold under Choreo notes in Song): add, edit and drop a choreo idea for the open song, saved straight to the Airtable Choreo table (Idea, Song, Bar, Count, Move idea, Status, Play). "Use current spot" fills Bar and Count from where the music is; both stay editable. Drop sets Status "dropped": the idea is hidden in the app and stays in Airtable (set another Status there to bring it back). API calls: about 1 per save or drop (1 more for a song's first save after the app starts); the free plan has 1,000 a month. Without `AIRTABLE_TOKEN` nothing is saved. Ideas typed in Airtable show in the fold after `src/patterns.py` runs again.
+
 ## Your fixes win
 Re-runs always use your fixes over the guesses.
 
