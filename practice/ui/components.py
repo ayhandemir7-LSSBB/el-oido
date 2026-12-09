@@ -12,7 +12,7 @@ How the pieces talk to each other in the browser:
 - the lyrics card follows "eo-time" (1 line before, the line sung now, 3 after; English bold, Spanish grey); a tapped line sends "eo-seek"
 - a player in a hidden tab ignores "eo-seek" and "eo-mix", so the Song tab and Draw can each have a player
 - the lanes (mute and solo) call Python's mix_layers() and send an "eo-mix" event; the player swaps to that mix
-- the count card (shift the "1") and the answer grid send a click event to Python with trigger()
+- the count card (shift the "1"), the answer grid and the "Use current spot" button send a click event to Python with trigger()
 """
 import bisect
 import html
@@ -376,6 +376,12 @@ def lyrics_html(lyrics, t=0.0):
     return (f'<div class="eo eo-card eo-lyrics" data-lines="{esc(data)}">'
             f'<div class="eo-ly-head"><span>Lyrics</span><span class="eo-chip soft">auto · may be wrong</span></div>'
             f'<div class="eo-ly-list">{rows}</div></div>')
+
+
+def spot_html(label="Use current spot"):
+    # A button for forms: it sends the player's time now to Python (evt.action == "spot", evt.t in seconds)
+    return (f'<div class="eo eo-spot"><button class="eo-btn" data-action="spot">{esc(label)}</button>'
+            f'<span class="eo-mono eo-muted">at <b>0:00</b></span></div>')
 
 
 def practice_header_html(logo_url, done, total):
@@ -747,6 +753,24 @@ def make_lanes(m, t=0.0, mix_layers=None):
 
 def make_player(m, audio_url, t=0.0):
     return _block(player_html(m, audio_url, t), PLAYER_JS)
+
+
+SPOT_JS = """
+let last = 0;
+window.addEventListener('eo-time', (e) => {          // keep the time of the player in the open tab
+  if (!element.offsetParent) return;
+  last = e.detail.t; const b = element.querySelector('.eo-spot b');
+  if (b) b.textContent = Math.floor(last / 60) + ':' + String(Math.floor(last % 60)).padStart(2, '0');
+});
+element.addEventListener('click', (e) => {
+  if (e.target.closest('[data-action="spot"]')) trigger('click', { action: 'spot', t: last });
+});
+"""
+
+
+def make_spot(label="Use current spot"):
+    # .click(fn) receives gr.EventData with evt.action == "spot" and evt.t (seconds); ui.bar_count(m, t) gives bar, count
+    return _block(spot_html(label), SPOT_JS)
 
 
 def make_count(m, t=0.0):

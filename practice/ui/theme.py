@@ -152,6 +152,8 @@ footer {{ display: none !important; }}
 .eo-ly-line.blank {{ visibility: hidden; }}
 .eo-ly-list.fresh {{ animation: eo-ly-in 0.3s ease-out; }}
 @keyframes eo-ly-in {{ from {{ transform: translateY(8px); }} to {{ transform: none; }} }}
+.eo-spot {{ display: flex; align-items: center; gap: 10px; font-size: 13px; }}
+.eo-spot .eo-btn {{ margin: 0; }}
 .eo-ly-none {{ padding: 14px 0 6px; font-size: 14px; text-align: center; }}
 @media (prefers-reduced-motion: reduce) {{ .eo-ly-list.fresh {{ animation: none; }} }}
 /* laptop: the side column (moments, standouts, choreo) scrolls inside its own box, so it never stretches the page */
